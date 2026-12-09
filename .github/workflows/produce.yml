@@ -47,8 +47,17 @@ jobs:
             out/**/*_qc.json
           retention-days: 14
           if-no-files-found: ignore
+      - name: Save scene previews to the repo
+        run: |
+          shopt -s nullglob
+          for f in out/*/*_sheet.jpg out/*/*_thumb.jpg; do
+            id=$(basename "$(dirname "$f")"); mkdir -p "previews/$id"; cp "$f" "previews/$id/"
+          done
       - name: Open a review issue per story
         run: |
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          shopt -s nullglob
+          for f in out/*/review.md; do sed -i "s#this run's Actions page#[this run's Actions page]($RUN_URL)#; s#(\.\./blob/main/#(${{ github.server_url }}/${{ github.repository }}/blob/main/#g" "$f"; done
           shopt -s nullglob
           for f in out/*/review.md; do
             id=$(basename "$(dirname "$f")")

@@ -35,7 +35,16 @@ def whisper_words(audio: Path, text: str) -> list[dict] | None:
         return None
     if _model is None:
         _model = WhisperModel("base.en", device="cpu", compute_type="int8")
-    segs, _ = _model.transcribe(str(audio), word_timestamps=True, initial_prompt=text[:200], language="en")
+    # Decode the WAV ourselves (16 kHz mono float32) so we don't depend on PyAV's API, which changes between versions.
+    import wave
+    import numpy as np
+    with wave.open(str(audio)) as w:
+        sr = w.getframerate()
+        a = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype("float32") / 32768
+    if sr != 16000:
+        n = int(len(a) * 16000 / sr)
+        a = np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype("float32")
+    segs, _ = _model.transcribe(a, word_timestamps=True, initial_prompt=text[:200], language="en")
     heard = [{"word": w.word.strip(), "start": w.start, "end": w.end} for s in segs for w in (s.words or [])]
     return heard or None
 

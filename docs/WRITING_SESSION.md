@@ -16,7 +16,7 @@ Each run:
    Never invent facts, quotes or sources. Do not copy article wording.
 4. Write `stories/<yyyy-mm-dd>-<slug>/pack.json` following `ddl/pack.py` and the example in
    `tests/fixtures/pipeline-test-pack.json`:
-   * Long: 6-9 minutes (about 900-1300 words), hook in the first 10 seconds, context, what happened,
+   * Long: 6-9 minutes. The voice reads about 135 words a minute, so write 850-1,200 words, hook in the first 10 seconds, context, what happened,
      why people care, what's next, a satisfying ending. No "smash that subscribe".
    * Short: written separately, 90-140 words, immediate hook, one idea, strong last line.
    * One visual per scene, chosen for what that sentence says. Use at least 5 visual types in a long

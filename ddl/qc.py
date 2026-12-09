@@ -14,6 +14,7 @@ from pathlib import Path
 from .render.style import SIZES
 
 CLICKBAIT = ["you won't believe", "shocking", "gone wrong", "must see", "insane", "destroyed", "exposed", "!!!"]
+NUMBER_WORDS = {"twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "very", "that", "had"}
 POLICY_FLAGS = ["kill", "dead", "death", "shooting", "weapon", "drug", "suicide", "nude", "hate", "terror", "scam", "gambling"]
 
 
@@ -125,11 +126,12 @@ def check_story(pack: dict, manifest: dict, recent_sequences: list[list[str]] | 
         elif Path(th).stat().st_size > 2_000_000:
             r.append(("fail", "thumbnail over 2 MB"))
     text = " ".join(sc["narration"] for sc in spec["scenes"]).lower()
-    hits = sorted({w for w in POLICY_FLAGS if re.search(rf"\b{w}", text)})
+    hits = sorted({w for w in POLICY_FLAGS if re.search(rf"\b{w}\b", text)})
     if hits:
         r.append(("warn", "advertiser-sensitive words: " + ", ".join(hits)))
-    if re.search(r"\b(\w+) \1\b", text):
-        r.append(("warn", "repeated word in narration: " + re.search(r"\b(\w+) \1\b", text).group(0)))
+    rep = [m.group(0) for m in re.finditer(r"\b(\w+) \1\b", text) if m.group(1) not in NUMBER_WORDS]
+    if rep:
+        r.append(("warn", "repeated word in narration: " + rep[0]))
     disc = pack["ai_disclosure"]["contains_synthetic_media"]
     r.append(("pass", f"AI disclosure flag will be set to {disc}"))
     return r

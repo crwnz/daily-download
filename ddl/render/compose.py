@@ -168,14 +168,32 @@ def render_format(pack: dict, fmt: str, work: Path, out_dir: Path, *, pillar=Non
     subprocess.run(cmd, check=True)
 
     thumb = render_thumbnail(pack, fmt, scene_assets, accent, out_dir) if fmt == "long" else None
+    sheet = contact_sheet(final, [(s["start"] + s["end"]) / 2 for s in scene_log], out_dir / f"{pack['id']}_{fmt}_sheet.jpg", fmt)
     manifest = {"story": pack["id"], "format": fmt, "video": str(final), "thumbnail": str(thumb) if thumb else None,
-                "duration": round(total_frames / FPS, 2), "scenes": scene_log, "words": len(timeline_words),
+                "duration": round(total_frames / FPS, 2), "scenes": scene_log, "sheet": str(sheet), "words": len(timeline_words),
                 "chapters": chapters(scene_log) if fmt == "long" else []}
     from .. import metadata
     manifest["metadata"] = metadata.build(pack, manifest)
     manifest["description"] = manifest["metadata"]["description"]
     (out_dir / f"{pack['id']}_{fmt}.json").write_text(json.dumps(manifest, indent=2))
     return manifest
+
+
+def contact_sheet(video: Path, times: list[float], out: Path, fmt: str) -> Path:
+    """One small frame from the middle of every scene, in a grid: a 5-second visual review of the whole video."""
+    tw = 384 if fmt == "long" else 216
+    th = tw * 9 // 16 if fmt == "long" else tw * 16 // 9
+    cols = 4 if fmt == "long" else 6
+    rows = math.ceil(len(times) / cols)
+    sheet = Image.new("RGB", (cols * tw, rows * th), (0, 0, 0))
+    for i, t in enumerate(times):
+        png = out.with_suffix(f".{i}.png")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1",
+                        "-vf", f"scale={tw}:{th}", str(png)], check=True)
+        sheet.paste(Image.open(png).convert("RGB"), ((i % cols) * tw, (i // cols) * th))
+        png.unlink()
+    sheet.save(out, quality=80)
+    return out
 
 
 def chapters(scene_log: list[dict]) -> list[dict]:

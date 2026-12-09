@@ -153,6 +153,11 @@ def review_markdown(p: dict, results: dict) -> str:
         L.append(f"### {fmt.title()} ({m['duration']:.0f}s) {'passed QC' if q['passed'] else 'FAILED QC'}")
         if r["video_id"]:
             L.append(f"Watch (private): https://studio.youtube.com/video/{r['video_id']}/edit")
+        else:
+            L.append("Watch: download the `videos` file from this run's Actions page (YouTube not connected yet).")
+        sheet = Path(m.get("sheet") or "")
+        if sheet.name:
+            L.append(f"![{fmt} scenes](../blob/main/previews/{p['id']}/{sheet.name}?raw=true)")
         L.append(f"**Title:** {m['metadata']['title']}")
         L += [f"- {c['level'].upper()}: {c['message']}" for c in q["checks"] if c["level"] != "pass"] or ["- all checks passed"]
         L.append("")
