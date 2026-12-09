@@ -1,0 +1,54 @@
+name: Agent Town
+# Rebuilds the dashboard whenever a pipeline workflow starts or finishes, plus every 6 hours.
+# Only reads state; never commits, never joins the "state" concurrency group.
+on:
+  workflow_run:
+    workflows: ["Trends", "Produce", "Approve or reject", "Analytics", "Tests"]
+    types: [requested, completed]
+  schedule:
+    - cron: "40 */6 * * *"
+  workflow_dispatch:
+concurrency:
+  group: dashboard
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CF_PROJECT: ${{ vars.DASHBOARD_CF_PROJECT || 'daily-download-town' }}
+      # Set the repo variable DASHBOARD_FULL=true only if the Cloudflare site is locked with Cloudflare Access.
+      FULL: ${{ vars.DASHBOARD_FULL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pyyaml google-api-python-client google-auth
+      - name: Build (private view, kept as a download on this run)
+        run: python -m ddl.dashboard --out site/private/index.html --json site/private/dashboard.json
+      - name: Build (public view, aggregates and published videos only)
+        run: python -m ddl.dashboard --public --out site/public/index.html --json ""
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-town
+          path: site/private/
+          retention-days: 7
+      - name: Deploy to Cloudflare Pages (free; skipped until the Cloudflare secrets exist)
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          dir=site/public
+          if [ "$FULL" = "true" ]; then dir=site/private; rm -f site/private/dashboard.json; fi
+          npx --yes wrangler@4 pages project create "$CF_PROJECT" --production-branch=main >/dev/null 2>&1 || true
+          npx --yes wrangler@4 pages deploy "$dir" --project-name="$CF_PROJECT" --branch=main --commit-dirty=true

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Agent Town · The Daily Download</title>
+<meta name="claude:search" content="A dark, playful pipeline dashboard drawn as a small town where each automated worker (trend scout, scriptwriter, fact-checker, voice, video editor, QC, uploader, analyst, manager, test runner) has a building and a character showing live status. Shows channel stats, views by platform, a production line of stories and an activity feed. Like a status page or ops board styled as a village.">
+<style>
+/*__FONTS__*/
+:root{
+  --ink:#0C0E12;--ground:#11141a;--card:#151920;--card2:#1b2029;--line:#262c37;
+  --paper:#F4F4F0;--muted:#9AA0A8;--dim:#6b727c;
+  --mint:#7CF0BE;--amber:#FFC454;--blue:#78BEFF;--red:#FF7A7A;
+  --s-long:#36B07D;--s-shorts:#CC8C25;--s-tiktok:#4F9BE0;
+  --serif:'Instrument Serif',Georgia,serif;--grot:'Archivo',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--paper);font-family:var(--grot);-webkit-font-smoothing:antialiased;min-height:100vh;
+  background-image:radial-gradient(circle at 20% -10%,rgba(124,240,190,.08),transparent 40%),radial-gradient(circle at 100% 0,rgba(120,190,255,.06),transparent 35%)}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 22px 60px}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400}
+.grot{font-family:var(--grot);font-weight:900;font-stretch:125%;text-transform:uppercase}
+.muted{color:var(--muted)}
+a{color:var(--mint)}
+
+/* header */
+header{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+header img{width:72px;height:40px;border-radius:8px}
+header h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:46px;line-height:1}
+header h1 b{font-family:var(--grot);font-style:normal;font-weight:900;font-stretch:125%;font-size:20px;letter-spacing:.02em;
+  text-transform:uppercase;color:var(--mint);vertical-align:middle;margin-left:10px}
+.hdr-right{margin-left:auto;text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+
+/* KPI row */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .v{font-family:var(--grot);font-weight:800;font-stretch:110%;font-size:30px;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
+
+section{margin-bottom:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sec-h h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px}
+.sec-h .mono{color:var(--muted)}
+
+/* town */
+.town{position:relative;border-radius:20px;border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(#0f1218,#12161d);padding:26px 18px 18px}
+.sky{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 8%,#fff8,transparent),radial-gradient(1px 1px at 33% 4%,#fff6,transparent),
+  radial-gradient(1px 1px at 58% 10%,#fff7,transparent),radial-gradient(1px 1px at 81% 6%,#fff5,transparent),radial-gradient(1.5px 1.5px at 92% 12%,#fff9,transparent),radial-gradient(1px 1px at 4% 15%,#fff5,transparent)}
+.plots{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px 12px}
+.road{grid-column:1/-1;height:26px;margin:2px -18px;background:repeating-linear-gradient(90deg,transparent 0 22px,#3a414d 22px 40px) center/100% 2px no-repeat,#181c24;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.road .cart{position:absolute;top:3px;font-size:16px;animation:drive 16s linear infinite}
+@keyframes drive{from{left:-40px}to{left:100%}}
+.plot{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px 12px;cursor:pointer;
+  transition:transform .15s,border-color .15s;display:flex;flex-direction:column;min-width:0}
+.plot:hover,.plot:focus-visible{transform:translateY(-2px);border-color:#3a4250;outline:none}
+.plot.sel{border-color:var(--mint)}
+.scene{position:relative;height:112px;margin:0 -4px 6px}
+.scene svg{position:absolute;left:0;right:0;bottom:0;margin:auto}
+.scene .bld{width:100%;height:112px;right:14%}
+.scene .buddy{position:absolute;bottom:0;left:auto;right:4%;margin:0;width:50px;height:58px;filter:drop-shadow(0 3px 0 #0006)}
+.working .buddy{animation:bob .9s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.trouble .buddy{animation:shake .5s ease-in-out infinite}
+@keyframes shake{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.smoke{position:absolute;width:10px;height:10px;border-radius:50%;background:#9aa0a855;opacity:0}
+.working .smoke{animation:puff 2.4s ease-out infinite}
+.working .smoke:nth-child(2){animation-delay:.8s}.working .smoke:nth-child(3){animation-delay:1.6s}
+@keyframes puff{0%{opacity:.8;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(8px,-34px) scale(1.8)}}
+.zz{position:absolute;right:4px;top:14px;font-family:var(--mono);font-size:13px;color:var(--muted);opacity:0}
+.asleep .zz{animation:zz 3s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,6px)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-18px)}}
+.bubble{position:absolute;right:46px;top:8px;background:var(--amber);color:#111;font-weight:900;font-size:13px;border-radius:10px;padding:1px 7px;display:none}
+.waiting .bubble{display:block;animation:bob 1.4s ease-in-out infinite}
+.trouble .bubble{display:block;background:var(--red)}
+.who{display:flex;align-items:baseline;gap:6px;min-width:0}
+.who b{font-family:var(--grot);font-weight:900;font-stretch:115%;text-transform:uppercase;font-size:15px;letter-spacing:.02em}
+.who span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{display:flex;align-items:center;gap:6px;margin:6px 0 4px}
+.status .mono{font-size:10.5px}
+.note{font-size:12px;color:var(--muted);line-height:1.35;min-height:32px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.mini div{font-size:11px;color:var(--muted)}
+.mini div b{color:var(--paper);font-family:var(--mono);font-weight:700;font-size:12px;margin-left:3px}
+
+/* drawer */
+.drawer{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:none}
+.drawer.open{display:block}
+.drawer h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px}
+.drawer .grid{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;margin-top:10px}
+@media (max-width:760px){.drawer .grid{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}
+.kv dt{color:var(--muted)}
+.kv dd{font-family:var(--mono);font-size:12.5px}
+
+/* feed */
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.feed{list-style:none;max-height:430px;overflow:auto}
+.feed li{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid #1f242d;font-size:13.5px;line-height:1.35}
+.feed li:last-child{border:0}
+.feed .ic{font-size:16px;text-align:center}
+.feed .t{font-family:var(--mono);font-size:10.5px;color:var(--dim);white-space:nowrap;padding-top:2px}
+.feed .by{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:6px}
+.feed .bad{color:var(--red)}.feed .good .txt{color:var(--paper)}
+.feed li.empty,.empty{display:block;color:var(--muted);font-size:13px;padding:10px 0}
+
+/* belt */
+.belt{display:grid;grid-template-columns:repeat(7,minmax(110px,1fr));gap:8px;overflow-x:auto}
+.stage{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:120px}
+.stage .mono{color:var(--muted);font-size:10px;display:flex;justify-content:space-between}
+.token{margin-top:8px;background:var(--card);border:1px solid #2f3643;border-left:3px solid var(--mint);border-radius:8px;padding:7px 8px;font-size:12px;line-height:1.3}
+.token .f{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4px;text-transform:uppercase}
+.belt-note{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* platforms */
+.plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.plat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.plat.off{opacity:.55;border-style:dashed}
+.plat .h{display:flex;align-items:center;gap:8px}
+.plat .sw{width:10px;height:10px;border-radius:3px}
+.plat .v{font-family:var(--grot);font-weight:800;font-stretch:110%;font-size:26px;margin-top:8px;font-variant-numeric:tabular-nums}
+.plat .s{font-size:12px;color:var(--muted)}
+.chart-wrap{position:relative}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:8px;align-items:center;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 9px;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:#0b0d11;border:1px solid #333b48;border-radius:10px;padding:8px 10px;font-size:12px;display:none;min-width:150px;z-index:5;box-shadow:0 6px 20px #0008}
+.tip .r{display:flex;justify-content:space-between;gap:12px;margin-top:3px}
+.tip .r b{font-family:var(--mono)}
+table.data{width:100%;border-collapse:collapse;font-size:12.5px;display:none}
+table.data.show{display:table}
+table.data th,table.data td{text-align:right;padding:5px 8px;border-bottom:1px solid #1f242d;font-family:var(--mono)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.connect{border:1px dashed #3a4250;border-radius:12px;padding:16px;font-size:13.5px;color:var(--muted);line-height:1.5}
+
+.trend{list-style:none}
+.trend li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #1f242d;font-size:13px;align-items:baseline}
+.trend li b{font-family:var(--mono);color:var(--amber);font-size:12px;min-width:36px}
+footer{color:var(--dim);font-size:12px;margin-top:30px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+
+@media (max-width:1100px){.plots{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.plots{grid-template-columns:repeat(2,1fr)}header h1{font-size:36px}.wrap{padding:18px 12px 40px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="__LOGO__" alt="The Daily Download logo">
+    <h1>Agent Town<b>The Daily Download</b></h1>
+    <div class="hdr-right">
+      <div class="pills" id="summary"></div>
+      <div class="mono muted" id="updated"></div>
+    </div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <div class="sec-h"><h2>The town</h2><span class="mono">tap a building to see what they've been up to</span></div>
+    <div class="town"><div class="sky"></div><div class="plots" id="plots"></div></div>
+    <div class="drawer" id="drawer"></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>Views by platform</h2><span class="mono">last 28 days</span></div>
+    <div class="plats" id="plats"></div>
+    <div class="panel" id="chartPanel"></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>Production line</h2><span class="mono">where each story is</span></div>
+    <div class="panel" id="beltPanel"></div>
+  </section>
+
+  <section>
+    <div class="cols">
+      <div>
+        <div class="sec-h"><h2>Town crier</h2><span class="mono">latest activity</span></div>
+        <div class="panel"><ul class="feed" id="feed"></ul></div>
+      </div>
+      <div id="trendBox"></div>
+    </div>
+  </section>
+
+  <footer><span id="foot"></span><span>Built by GitHub Actions · free hosting · no secrets on this page</span></footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => n == null ? "–" : n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"")+"M" : n >= 1e4 ? (n/1e3).toFixed(1).replace(/\.0$/,"")+"K" : Number(n).toLocaleString();
+const NOW = Date.now();
+function ago(t){ if(!t) return "never"; const s=(NOW-new Date(t))/1000;
+  if(s<0){const m=-s/60; return m<60?`in ${Math.round(m)}m`:m<2880?`in ${Math.round(m/60)}h`:`in ${Math.round(m/1440)}d`;}
+  if(s<90) return "just now"; if(s<3600) return Math.round(s/60)+"m ago"; if(s<172800) return Math.round(s/3600)+"h ago"; return Math.round(s/86400)+"d ago"; }
+
+const STATUS = {
+  working:{c:"var(--blue)",  l:"Working",      i:"⚙"},
+  idle:   {c:"var(--mint)",  l:"All good", i:"✓"},
+  waiting:{c:"var(--amber)", l:"Needs you",    i:"!"},
+  trouble:{c:"var(--red)",   l:"Trouble",      i:"✕"},
+  asleep: {c:"var(--dim)",   l:"Asleep",       i:"z"},
+};
+const LOOK = {   // building + buddy colours and a prop per role
+  scout:    {c:"#78BEFF", prop:"🔭", roof:"tower"},
+  writer:   {c:"#FFC454", prop:"✍️", roof:"cottage"},
+  factcheck:{c:"#B9A7FF", prop:"📚", roof:"columns"},
+  voice:    {c:"#FF9AC1", prop:"🎙️", roof:"booth"},
+  editor:   {c:"#7CF0BE", prop:"🎬", roof:"studio"},
+  qc:       {c:"#FFDD7A", prop:"🔍", roof:"gate"},
+  poster:   {c:"#FF8F6B", prop:"📮", roof:"post"},
+  analyst:  {c:"#8FE3FF", prop:"📈", roof:"dome"},
+  manager:  {c:"#F4F4F0", prop:"🏛️", roof:"hall"},
+  inspector:{c:"#A8B3C2", prop:"🔧", roof:"shed"},
+};
+
+function building(kind, c){
+  const base = `<rect x="18" y="52" width="84" height="56" rx="4" fill="#1e2430" stroke="#2c3340"/>
+    <rect x="30" y="66" width="14" height="14" rx="2" fill="${c}" opacity=".85"/><rect x="52" y="66" width="14" height="14" rx="2" fill="${c}" opacity=".35"/>
+    <rect x="74" y="66" width="14" height="14" rx="2" fill="${c}" opacity=".6"/><rect x="48" y="88" width="20" height="20" rx="2" fill="#0f1218"/>`;
+  const roofs = {
+    tower:`<rect x="44" y="14" width="32" height="40" fill="#1e2430" stroke="#2c3340"/><polygon points="38,16 60,0 82,16" fill="${c}"/><rect x="54" y="22" width="12" height="12" rx="6" fill="${c}" opacity=".9"/>`,
+    cottage:`<polygon points="12,54 60,22 108,54" fill="${c}"/><rect x="82" y="22" width="10" height="20" fill="#2c3340"/>`,
+    columns:`<polygon points="12,52 60,30 108,52" fill="${c}"/><rect x="22" y="52" width="4" height="56" fill="${c}" opacity=".5"/><rect x="94" y="52" width="4" height="56" fill="${c}" opacity=".5"/>`,
+    booth:`<rect x="14" y="40" width="92" height="14" rx="7" fill="${c}"/><circle cx="60" cy="30" r="9" fill="none" stroke="${c}" stroke-width="3"/><rect x="58" y="36" width="4" height="6" fill="${c}"/>`,
+    studio:`<rect x="14" y="40" width="92" height="12" fill="${c}"/><g fill="#0f1218"><rect x="20" y="42" width="8" height="8"/><rect x="40" y="42" width="8" height="8"/><rect x="60" y="42" width="8" height="8"/><rect x="80" y="42" width="8" height="8"/></g>`,
+    gate:`<rect x="14" y="34" width="14" height="74" fill="${c}"/><rect x="92" y="34" width="14" height="74" fill="${c}"/><rect x="14" y="34" width="92" height="12" fill="${c}"/>`,
+    post:`<polygon points="12,54 60,28 108,54" fill="${c}"/><rect x="50" y="36" width="20" height="12" rx="2" fill="#0f1218"/><polyline points="50,36 60,44 70,36" fill="none" stroke="${c}" stroke-width="2"/>`,
+    dome:`<path d="M20 54 A40 34 0 0 1 100 54 Z" fill="${c}"/><rect x="62" y="14" width="34" height="9" rx="3" transform="rotate(-28 62 22)" fill="#cfd6df"/>`,
+    hall:`<polygon points="12,52 60,22 108,52" fill="${c}"/><rect x="56" y="6" width="2" height="18" fill="#cfd6df"/><polygon points="58,6 72,10 58,14" fill="var(--mint)"/>`,
+    shed:`<polygon points="14,54 106,40 106,54" fill="${c}"/><circle cx="34" cy="44" r="6" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="3 2"/>`,
+  };
+  return `<svg class="bld" viewBox="0 0 120 112" aria-hidden="true">${roofs[kind]||""}${base}</svg>`;
+}
+function buddy(c, status){
+  const eyes = status==="asleep"
+    ? `<line x1="15" y1="27" x2="23" y2="27" stroke="#111" stroke-width="2.5" stroke-linecap="round"/><line x1="31" y1="27" x2="39" y2="27" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>`
+    : `<circle cx="20" cy="27" r="2.6" fill="#111"/><circle cx="35" cy="27" r="2.6" fill="#111"/>`;
+  const mouth = status==="trouble" ? `<path d="M21 41 q6 -5 12 0" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/>`
+    : status==="asleep" ? `<circle cx="27" cy="40" r="2" fill="#111"/>` : `<path d="M21 38 q6 5 12 0" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  // a little bean with the channel's D-shaped glasses
+  return `<svg class="buddy" viewBox="0 0 54 62" aria-hidden="true">
+    <rect x="5" y="8" width="44" height="52" rx="20" fill="${c}"/>
+    <path d="M12 20 h6 a7 7 0 0 1 0 14 h-6 z M30 20 h6 a7 7 0 0 1 0 14 h-6 z" fill="#ffffff" fill-opacity=".55" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M25 25 q2.5 -2 5 0" stroke="#111" stroke-width="2" fill="none"/><line x1="5" y1="22" x2="12" y2="23" stroke="#111" stroke-width="2.2" stroke-linecap="round"/><line x1="43" y1="23" x2="49" y2="21" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+    ${eyes}${mouth}</svg>`;
+}
+
+function render(){
+  if(!DATA){ document.body.innerHTML = "<p style='padding:40px'>No data yet.</p>"; return; }
+  const A = DATA.agents, P = DATA.pipeline, ch = DATA.channel;
+  // header
+  const counts = {}; A.forEach(a => counts[a.status]=(counts[a.status]||0)+1);
+  $("#summary").innerHTML = ["working","waiting","trouble","idle","asleep"].filter(k=>counts[k]).map(k =>
+    `<span class="pill"><span class="dot" style="background:${STATUS[k].c}"></span>${counts[k]} ${STATUS[k].l}</span>`).join("");
+  $("#updated").textContent = "updated " + ago(DATA.generated_at) + " · " + new Date(DATA.generated_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"});
+
+  // KPIs
+  const daily = DATA.daily || [];
+  const v28 = daily.length ? daily.reduce((s,d)=>s+(d.yt_long||0)+(d.yt_shorts||0)+(d.yt_other||0),0) : null;
+  const subs28 = daily.length ? daily.reduce((s,d)=>s+(d.subs||0),0) : null;
+  const k = [
+    ["Subscribers", ch ? fmt(ch.subscribers) : "–", ch ? (subs28!=null?`+${fmt(subs28)} in 28 days`:"") : "connect analytics"],
+    ["Total views", ch ? fmt(ch.views) : "–", ch ? `${fmt(ch.videos)} videos on the channel` : "YouTube not connected yet"],
+    ["Views, 28 days", fmt(v28), "long-form + Shorts"],
+    ["Live or scheduled", fmt(P.published), `${fmt(P.uploads)} uploads total`],
+    ["Waiting on you", fmt(P.awaiting_review), P.awaiting_review ? "review in YouTube Studio, then /approve" : "inbox zero"],
+  ];
+  $("#kpis").innerHTML = k.map(([l,v,s]) => `<div class="kpi"><div class="mono muted">${l}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join("");
+
+  // town
+  const icons = ["🚚","🛵","🚐"];
+  const plots = A.map((a,i) => {
+    const L = LOOK[a.id] || {c:"#ccc",prop:"•",roof:"shed"}, S = STATUS[a.status] || STATUS.idle;
+    const mini = a.stats.slice(0,3).map(s => `<div>${esc(s.label)}<b>${esc(typeof s.value==="number"?fmt(s.value):s.value)}</b></div>`).join("");
+    return `<div class="plot ${a.status}" tabindex="0" role="button" data-id="${a.id}" aria-label="${esc(a.name)}, ${esc(a.job)}: ${S.l}">
+      <div class="scene">${building(L.roof, L.c)}
+        <span class="smoke" style="left:30%;top:6px"></span><span class="smoke" style="left:30%;top:6px"></span><span class="smoke" style="left:30%;top:6px"></span>
+        ${buddy(L.c, a.status)}<span class="bubble">${a.status==="trouble"?"!!":"!"}</span><span class="zz">z z</span>
+        <span style="position:absolute;left:4px;bottom:4px;font-size:20px">${L.prop}</span></div>
+      <div class="who"><b>${esc(a.name)}</b><span>${esc(a.job)}</span></div>
+      <div class="status"><span class="dot" style="background:${S.c}"></span><span class="mono" style="color:${S.c}">${S.i} ${S.l}</span><span class="mono muted" style="margin-left:auto">${ago(a.last)}</span></div>
+      <div class="note">${esc(a.note || (a.recent[0] ? a.recent[0].text : a.building))}</div>
+      <div class="mini">${mini}</div></div>` + (i===4 ? `<div class="road"><span class="cart" aria-hidden="true">${icons[0]}</span><span class="cart" style="animation-delay:-8s" aria-hidden="true">${icons[1]}</span></div>` : "");
+  }).join("");
+  $("#plots").innerHTML = plots;
+  document.querySelectorAll(".plot").forEach(el => {
+    const open = () => showAgent(el.dataset.id);
+    el.addEventListener("click", open); el.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();open();} });
+  });
+
+  // platforms
+  $("#plats").innerHTML = DATA.platforms.map(p => {
+    const sw = {yt_long:"var(--s-long)",yt_shorts:"var(--s-shorts)",tiktok:"var(--s-tiktok)"}[p.key] || "var(--dim)";
+    return `<div class="plat ${p.live?"":"off"}"><div class="h"><span class="sw" style="background:${sw}"></span><span class="mono">${esc(p.name)} · ${esc(p.sub)}</span></div>
+      <div class="v">${p.live ? fmt(p.views_28d) : "—"}</div>
+      <div class="s">${p.live ? (p.views_28d==null ? "waiting for analytics" : `views · ${fmt(p.minutes_28d)} min watched · ${fmt(p.videos)} videos live`) : "slot reserved, plug in later"}</div></div>`;
+  }).join("");
+  chart(daily);
+
+  // feed
+  const byId = Object.fromEntries(A.map(a=>[a.id,a]));
+  $("#feed").innerHTML = DATA.feed.length ? DATA.feed.slice(0,30).map(e => `<li class="${e.kind}"><span class="ic">${(LOOK[e.agent]||{}).prop||"•"}</span>
+      <span><span class="by">${esc((byId[e.agent]||{}).name||e.agent)}</span><span class="txt ${e.kind==="bad"?"bad":""}">${esc(e.text)}</span></span><span class="t">${ago(e.t)}</span></li>`).join("")
+    : `<li class="empty">Quiet so far. Activity shows up here after the first runs.</li>`;
+
+  // belt
+  const st = DATA.stages, names = {written:"Written",voiced:"Voiced",rendered:"Rendered",uploaded_private:"Private upload",approved:"Approved",scheduled:"Scheduled",published:"Published"};
+  const cols = st.map((s,i) => {
+    const items = DATA.belt.filter(b => b.status===s);
+    return `<div class="stage"><div class="mono"><span>${names[s]||s}</span><span>${items.length||""}</span></div>${items.map(b =>
+      `<div class="token" style="border-left-color:${i>=5?"var(--mint)":i>=3?"var(--amber)":"var(--blue)"}">${esc(b.title.length>80?b.title.slice(0,78)+"…":b.title)}${b.formats.length?`<div class="f">${b.formats.join(" + ")}</div>`:""}</div>`).join("")}</div>`;
+  }).join("");
+  const other = DATA.belt.filter(b => b.stage < 0);
+  const hidden = Object.entries(DATA.belt_hidden||{}).map(([s,n])=>`${n} ${(names[s]||s).toLowerCase()}`).join(", ");
+  $("#beltPanel").innerHTML = `<div class="belt">${cols}</div>` +
+    (other.length ? `<div class="belt-note">Off the line: ${other.map(b=>esc(b.title.slice(0,50))+" ("+esc(b.status.replace("_"," "))+")").join("; ")}</div>` : "") +
+    (hidden ? `<div class="belt-note">Not yet public: ${esc(hidden)}.</div>` : "") +
+    (!DATA.belt.length && !hidden ? `<div class="belt-note">No stories yet.</div>` : "");
+  if (DATA.shortlist && DATA.shortlist.length) {
+    $("#trendBox").innerHTML = `<div class="sec-h"><h2>Scout's shortlist</h2><span class="mono">top trending topics</span></div>
+      <div class="panel"><ul class="trend">${DATA.shortlist.map(t=>`<li><b>${t.score}</b><span>${esc(t.title)}</span></li>`).join("")}</ul></div>`;
+  }
+  $("#foot").textContent = DATA.public ? "Public view: aggregate numbers and published videos only." : "Private view: includes unreleased stories. Don't host this version publicly.";
+}
+
+function showAgent(id){
+  const a = DATA.agents.find(x=>x.id===id), d = $("#drawer"), S = STATUS[a.status]||STATUS.idle;
+  const closing = d.classList.contains("open") && d.dataset.id===id;
+  document.querySelectorAll(".plot").forEach(p=>p.classList.toggle("sel", !closing && p.dataset.id===id));
+  if (closing){ d.classList.remove("open"); d.dataset.id=""; return; }
+  d.dataset.id = id; d.classList.add("open");
+  d.innerHTML = `<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h3>${esc(a.name)}, ${esc(a.job.toLowerCase())}</h3>
+      <span class="mono muted">${esc(a.building)}</span><span class="pill" style="margin-left:auto"><span class="dot" style="background:${S.c}"></span>${S.l}</span></div>
+    <div class="grid"><dl class="kv"><dt>Shift</dt><dd>${esc(a.schedule)}</dd><dt>Last active</dt><dd>${ago(a.last)}</dd>
+      ${a.stats.map(s=>`<dt>${esc(s.label)}</dt><dd>${esc(typeof s.value==="number"?fmt(s.value):s.value)}</dd>`).join("")}
+      ${a.note?`<dt>Right now</dt><dd style="font-family:var(--grot);font-size:13px">${esc(a.note)}</dd>`:""}</dl>
+      <ul class="feed" style="max-height:none">${a.recent.length ? a.recent.map(e=>`<li><span class="ic">${S.i==="✕"&&e.kind==="bad"?"⚠️":"•"}</span><span class="${e.kind==="bad"?"bad":""}">${esc(e.text)}</span><span class="t">${ago(e.t)}</span></li>`).join("") : `<li class="empty">No activity recorded yet.</li>`}</ul></div>`;
+  d.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function chart(daily){
+  const box = $("#chartPanel");
+  const has = daily.some(d => (d.yt_long||0)+(d.yt_shorts||0) > 0);
+  if (!daily.length || !has) {
+    box.innerHTML = `<div class="connect"><b style="color:var(--paper)">Daily views will chart here</b> once videos are live.
+      ${daily.length ? "The channel is connected; there just aren't any views in the last 28 days yet." :
+       "The analyst reads them from the YouTube Analytics API with the same YouTube secrets the uploader uses, split into long-form and Shorts. TikTok and Reels have reserved slots."}</div>`;
+    return;
+  }
+  const W = 1000, H = 240, pad = {l:44,r:8,t:10,b:26}, n = daily.length, bw = (W-pad.l-pad.r)/n;
+  const max = Math.max(1, ...daily.map(d => (d.yt_long||0)+(d.yt_shorts||0)));
+  const nice = (()=>{const p=10**Math.floor(Math.log10(max)); for(const m of [1,2,2.5,5,10]) if(m*p>=max) return m*p; return 10*p;})();
+  const y = v => pad.t + (H-pad.t-pad.b) * (1 - v/nice);
+  const grid = [0, .5, 1].map(f => `<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(nice*f)}" y2="${y(nice*f)}" stroke="#252b35"/><text x="${pad.l-8}" y="${y(nice*f)+4}" text-anchor="end" fill="#6b727c" font-size="11" font-family="JetBrains Mono">${fmt(nice*f)}</text>`).join("");
+  const bars = daily.map((d,i) => {
+    const x = pad.l + i*bw + 2, w = Math.max(2, bw-4), L = d.yt_long||0, S = d.yt_shorts||0;
+    const yL = y(L), yS = y(L+S), base = y(0);
+    let s = "";
+    if (L) s += `<rect x="${x}" y="${yL}" width="${w}" height="${base-yL}" rx="${S?0:3}" fill="var(--s-long)"/>`;
+    if (S) s += `<rect x="${x}" y="${yS}" width="${w}" height="${Math.max(0,yL-yS-(L?2:0))}" rx="3" fill="var(--s-shorts)"/>`;
+    const lab = (i % Math.ceil(n/7) === 0) ? `<text x="${x+w/2}" y="${H-8}" text-anchor="middle" fill="#6b727c" font-size="11" font-family="JetBrains Mono">${new Date(d.day+"T00:00").toLocaleDateString([], {month:"short",day:"numeric"})}</text>` : "";
+    return `<g>${s}${lab}<rect class="hit" data-i="${i}" x="${pad.l+i*bw}" y="${pad.t}" width="${bw}" height="${H-pad.t-pad.b}" fill="transparent"/></g>`;
+  }).join("");
+  box.innerHTML = `<div class="legend"><span><i style="background:var(--s-long)"></i>Long-form</span><span><i style="background:var(--s-shorts)"></i>Shorts</span>
+      <span class="muted">Daily YouTube views</span><button id="tblBtn">Show table</button></div>
+    <div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Daily YouTube views, long-form and Shorts, last 28 days">${grid}${bars}</svg><div class="tip" id="tip"></div></div>
+    <table class="data" id="tbl"><thead><tr><th>Day</th><th>Long-form</th><th>Shorts</th><th>Total</th></tr></thead><tbody>${daily.map(d=>`<tr><td>${d.day}</td><td>${fmt(d.yt_long||0)}</td><td>${fmt(d.yt_shorts||0)}</td><td>${fmt((d.yt_long||0)+(d.yt_shorts||0))}</td></tr>`).join("")}</tbody></table>`;
+  $("#tblBtn").onclick = () => { const t=$("#tbl"); t.classList.toggle("show"); $("#tblBtn").textContent = t.classList.contains("show")?"Hide table":"Show table"; };
+  const tip = $("#tip"), wrap = box.querySelector(".chart-wrap");
+  box.querySelectorAll(".hit").forEach(r => {
+    r.addEventListener("mouseenter", () => { const d = daily[+r.dataset.i];
+      tip.innerHTML = `<div class="mono muted">${new Date(d.day+"T00:00").toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"})}</div>
+        <div class="r"><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--s-long);margin-right:5px"></i>Long-form</span><b>${fmt(d.yt_long||0)}</b></div>
+        <div class="r"><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--s-shorts);margin-right:5px"></i>Shorts</span><b>${fmt(d.yt_shorts||0)}</b></div>
+        <div class="r"><span>Total</span><b>${fmt((d.yt_long||0)+(d.yt_shorts||0))}</b></div>`;
+      tip.style.display = "block"; r.setAttribute("fill","#ffffff08"); });
+    r.addEventListener("mousemove", e => { const b = wrap.getBoundingClientRect(); let x = e.clientX-b.left+14; if (x > b.width-170) x -= 190; tip.style.left = x+"px"; tip.style.top = (e.clientY-b.top-20)+"px"; });
+    r.addEventListener("mouseleave", () => { tip.style.display = "none"; r.setAttribute("fill","transparent"); });
+  });
+}
+render();
+</script>
+</body>
+</html>
