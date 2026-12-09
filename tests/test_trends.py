@@ -35,3 +35,15 @@ def test_upsert_dedupes(cfg, con):
     score.upsert(con, score.cluster(items), cfg)
     score.upsert(con, score.cluster(items), cfg)
     assert con.execute("SELECT COUNT(*) FROM topics").fetchone()[0] == 1
+
+
+def test_fresh_items_drops_old_and_audio():
+    from datetime import datetime, timedelta, timezone
+    from ddl.cli import fresh_items
+    new = datetime.now(timezone.utc).isoformat()
+    old = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
+    items = [Item("A brand new chip launch today", "rss:A", "https://x.com/a", published=new),
+             Item("An old post from last month", "rss:A", "https://x.com/b", published=old),
+             Item("Podcast episode about chips today", "rss:B", "https://www.bbc.co.uk/sounds/play/x", published=new),
+             Item("Tech Life", "rss:B", "https://x.com/c", published=new)]
+    assert [i.title for i in fresh_items(items, 96)] == ["A brand new chip launch today"]

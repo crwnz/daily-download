@@ -29,10 +29,11 @@ def cmd_trends(args) -> int:
     con = db.connect()
     with db.run_log(con, "trends") as detail:
         items = collect.collect_all(c)
+        items = fresh_items(items, c["scoring"].get("max_age_hours", 96))
         topics = score.cluster(items)
         rows = score.upsert(con, topics, c)
         top = [r for r in rows if r["status"] in ("new", "shortlisted")][: args.top]
-        for r in top[:5]:
+        for r in top[:3]:
             r["gdelt_articles_24h"] = collect.gdelt_coverage(r["title"])
         detail.update(items=len(items), topics=len(topics))
     state = ROOT / "state"
@@ -47,6 +48,29 @@ def cmd_trends(args) -> int:
     (state / "shortlist.md").write_text("\n".join(lines))
     print(f"{len(items)} items -> {len(topics)} topics; top: {top[0]['title'] if top else 'none'}")
     return 0
+
+
+SKIP_URL = ("bbc.co.uk/sounds", "/podcast", "/video/", "/live/")
+
+
+def fresh_items(items, max_age_hours: float):
+    """Drop stale feed entries (feeds often list years of posts), audio/video pages and bare titles."""
+    from datetime import datetime, timedelta, timezone
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=max_age_hours)
+    keep = []
+    for i in items:
+        if i.url and any(s in i.url for s in SKIP_URL):
+            continue
+        if len(i.title.split()) < 4 and i.source != "wikipedia":
+            continue
+        if i.published:
+            try:
+                if datetime.fromisoformat(i.published.replace("Z", "+00:00")) < cutoff:
+                    continue
+            except ValueError:
+                pass
+        keep.append(i)
+    return keep
 
 
 def cmd_validate(args) -> int:

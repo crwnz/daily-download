@@ -124,7 +124,7 @@ def gdelt_coverage(query: str, timespan: str = "24h") -> int:
     try:
         r = http.get("https://api.gdeltproject.org/api/v2/doc/doc",
                      params={"query": q, "mode": "artlist", "format": "json", "maxrecords": 250, "timespan": timespan},
-                     retries=2)
+                     retries=1)
         return len(r.json().get("articles", []))
     except Exception as exc:  # noqa: BLE001
         log.info("gdelt skipped for %r: %s", query, exc)
