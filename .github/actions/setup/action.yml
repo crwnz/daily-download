@@ -18,4 +18,7 @@ runs:
         pip install -q -r requirements.txt
     - if: inputs.media == 'true'
       shell: bash
-      run: pip install -q --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-media.txt
+      run: |
+        # CPU-only torch first (the default PyPI build pulls gigabytes of GPU libraries we don't need)
+        pip install --progress-bar off torch --index-url https://download.pytorch.org/whl/cpu
+        pip install --progress-bar off -r requirements-media.txt
