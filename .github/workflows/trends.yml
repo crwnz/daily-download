@@ -1,0 +1,19 @@
+name: Trends
+on:
+  schedule:
+    - cron: "15 */6 * * *"      # four times a day
+  workflow_dispatch:
+concurrency: state
+permissions:
+  contents: write
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: python -m ddl.cli trends
+      - uses: ./.github/actions/commit-state
+        with:
+          message: "Trends: update shortlist"

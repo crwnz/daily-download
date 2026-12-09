@@ -1,0 +1,64 @@
+name: Produce
+on:
+  push:
+    branches: [main]
+    paths: ["stories/**/pack.json"]
+  workflow_dispatch:
+    inputs:
+      stories:
+        description: "Story ids to (re)produce, space separated. Empty = all new or changed."
+        required: false
+concurrency: state
+permissions:
+  contents: write
+  issues: write
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      DDL_TTS: kokoro
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          media: "true"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-models-v1
+      - id: run
+        env:
+          STORIES: ${{ github.event.inputs.stories }}
+        run: python -m ddl.cli produce $STORIES || echo "some_failed=true" >> "$GITHUB_OUTPUT"
+      - name: Keep the videos for 14 days (download from this run's page)
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: |
+            out/**/*.mp4
+            out/**/*.jpg
+            out/**/*_qc.json
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Open a review issue per story
+        run: |
+          shopt -s nullglob
+          for f in out/*/review.md; do
+            id=$(basename "$(dirname "$f")")
+            title="[review] $id"
+            existing=$(gh issue list --state open --search "\"$title\" in:title" --json number -q '.[0].number')
+            if [ -n "$existing" ]; then gh issue comment "$existing" --body-file "$f";
+            else gh issue create --title "$title" --body-file "$f" --label review || gh issue create --title "$title" --body-file "$f"; fi
+          done
+      - uses: ./.github/actions/commit-state
+        with:
+          message: "Produce: update state"
+      - if: steps.run.outputs.some_failed == 'true'
+        run: echo "::warning::At least one story failed QC or validation. See its review issue." && exit 1

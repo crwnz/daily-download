@@ -1,0 +1,46 @@
+{
+  "id": "pipeline-self-test",
+  "series": "the_download",
+  "topic": "How The Daily Download makes a video (pipeline self-test)",
+  "why_now": "Internal test pack. Contains no news claims; never published.",
+  "angle": "Exercise every visual type and both formats.",
+  "confidence": "high",
+  "unresolved": [],
+  "sources": [
+    {"id": "s1", "url": "https://support.google.com/youtube/answer/1311392", "publisher": "YouTube Help", "primary": true},
+    {"id": "s2", "url": "https://help.pexels.com/hc/en-us/articles/360042295174", "publisher": "Pexels Help", "primary": true}
+  ],
+  "claims": [
+    {"text": "YouTube does not monetize image slideshows with minimal narrative.", "status": "confirmed", "sources": ["s1"]},
+    {"text": "Pexels allows commercial use without attribution.", "status": "confirmed", "sources": ["s2"]}
+  ],
+  "pronunciations": {"GIF": "jif"},
+  "ai_disclosure": {"contains_synthetic_media": false, "reason": "Narration is synthetic but no realistic people or events are depicted."},
+  "formats": {
+    "long": {
+      "title_options": ["Pipeline self-test: every scene type"],
+      "description": "Internal render test.",
+      "tags": ["test"],
+      "thumbnail": {"text": "Every scene type"},
+      "scenes": [
+        {"id": "s01", "chapter": "Intro", "narration": "This is a test of the Daily Download pipeline, and every word you hear should line up with what you see.", "visual": {"type": "title", "headline": "Every word lines up with what you see", "caption": "Pipeline test"}},
+        {"id": "s02", "narration": "Here is a number counting up while the narration mentions it, followed by a label.", "sources": ["s1"], "visual": {"type": "stat", "value": "4,000", "label": "watch hours needed for ads"}},
+        {"id": "s03", "chapter": "The rules", "narration": "YouTube's own policy says slideshows with little narrative do not earn money.", "sources": ["s1"], "visual": {"type": "quote", "quote": "Image slideshows, templated storylines, or scrolling text with minimal or no narrative", "attribution": "YouTube channel monetization policies"}},
+        {"id": "s04", "narration": "So each video needs three things. Original research. Original graphics. And a real point of view.", "visual": {"type": "list", "headline": "What every video needs", "items": ["Original research", "Original graphics", "A real point of view"]}},
+        {"id": "s05", "chapter": "The data", "narration": "Charts draw themselves from left to right, and the newest bar is highlighted in the accent color.", "sources": ["s1"], "visual": {"type": "chart", "chart": {"title": "Example chart", "kind": "bar", "labels": ["Mon", "Tue", "Wed", "Thu"], "values": [3, 5, 4, 8], "source": "Test data"}}},
+        {"id": "s06", "narration": "Timelines reveal each date as it is spoken: first in twenty twenty, then twenty twenty five, and now.", "visual": {"type": "timeline", "events": [{"date": "2020", "text": "First event"}, {"date": "2025", "text": "Second event"}, {"date": "Now", "text": "Today"}]}},
+        {"id": "s07", "narration": "Comparisons show the old way first, then the new way when the narration gets to it.", "visual": {"type": "compare", "left": {"title": "Old way", "points": ["Manual editing", "Random stock clips"]}, "right": {"title": "New way", "points": ["Word-timed scenes", "Licensed or original visuals"]}}},
+        {"id": "s08", "narration": "And stock footage scenes carry a lower third naming what we are looking at.", "visual": {"type": "stock", "query": "server room", "caption": "Licensed b-roll goes here"}}
+      ]
+    },
+    "short": {
+      "title_options": ["Pipeline self-test Short"],
+      "description": "Internal render test.",
+      "scenes": [
+        {"id": "h01", "narration": "Every word you hear lines up with what you see.", "visual": {"type": "title", "headline": "Every word lines up"}},
+        {"id": "h02", "narration": "Three things matter. Research. Graphics. A point of view.", "visual": {"type": "list", "items": ["Research", "Graphics", "A point of view"]}},
+        {"id": "h03", "narration": "That is the whole test.", "sources": ["s1"], "visual": {"type": "stat", "value": "100%", "label": "original"}}
+      ]
+    }
+  }
+}

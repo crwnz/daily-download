@@ -1,0 +1,15 @@
+# Free, permitted sources. Add a feed by appending an entry; credibility is 0-1.
+rss:
+  - {name: The Verge,        url: "https://www.theverge.com/rss/index.xml",               credibility: 0.8}
+  - {name: Ars Technica,     url: "https://feeds.arstechnica.com/arstechnica/index",     credibility: 0.85}
+  - {name: TechCrunch,       url: "https://techcrunch.com/feed/",                        credibility: 0.8}
+  - {name: Wired,            url: "https://www.wired.com/feed/rss",                      credibility: 0.8}
+  - {name: BBC Technology,   url: "https://feeds.bbci.co.uk/news/technology/rss.xml",    credibility: 0.9}
+  - {name: MIT Tech Review,  url: "https://www.technologyreview.com/feed/",              credibility: 0.85}
+  - {name: 404 Media,        url: "https://www.404media.co/rss/",                        credibility: 0.75}
+  - {name: OpenAI News,      url: "https://openai.com/news/rss.xml",                     credibility: 0.95, official: true}
+  - {name: Google Blog,      url: "https://blog.google/rss/",                            credibility: 0.95, official: true}
+hacker_news: {enabled: true, top_n: 60, credibility: 0.6}
+wikipedia_pageviews: {enabled: true, project: en.wikipedia, top_n: 200}
+gdelt: {enabled: true, timespan: 24h}
+youtube_chart: {enabled: true, region: US, category_id: 28}   # 28 = Science & Technology; needs YT_API_KEY or OAuth

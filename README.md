@@ -1,0 +1,42 @@
+# The Daily Download
+
+A free, cloud-run pipeline for a faceless YouTube channel about tech, AI and internet stories.
+It finds stories, researches and writes them (with sources), voices them, builds word-timed
+videos for long-form and Shorts, checks them, and uploads them to YouTube **as private**.
+Nothing goes public until you approve it.
+
+## How it works
+
+| Step | Where it runs | Cost |
+|---|---|---|
+| Find and score trending stories (4x a day) | GitHub Actions `Trends` | free |
+| Pick stories, research, write script + Short, fact-check | Scheduled Claude session, commits `stories/<id>/pack.json` | your existing Claude plan |
+| Voice (Kokoro), word timing (Whisper), visuals (Pixabay, Wikimedia Commons, original graphics), render, QC | GitHub Actions `Produce` | free |
+| Upload as private, open a review issue | GitHub Actions `Produce` | free |
+| You watch it in YouTube Studio and comment `/approve` on the issue | you, on GitHub (phone works) | free |
+| Publish or schedule | GitHub Actions `Approve or reject` | free |
+| Analytics at 24h / 72h / 7 days | GitHub Actions `Analytics` | free |
+
+## Folders
+
+```
+config/        channel.yaml (pillars, series, scoring), sources.yaml (feeds)
+ddl/           the Python package
+  trends/      collectors + scoring
+  render/      scene graphics, backgrounds, composer
+  pack.py      story pack format + validation
+  voice.py     narration (per scene, cached)
+  align.py     word timings
+  assets.py    licensed visuals + rights info
+  qc.py        automated quality checks
+  metadata.py  title, description, credits, chapters
+  youtube.py   private upload, approval-gated publish, analytics
+  cli.py       `python -m ddl.cli ...`
+stories/       one folder per story, each with pack.json (written by the writing session)
+state/         SQLite database + current shortlist (committed by the workflows; this is the backup)
+assets/music/  music beds you add (YouTube Audio Library), one is picked per video
+docs/          setup guide, writing-session instructions, adding sources
+tests/         `python -m pytest -q`
+```
+
+Start with **[docs/SETUP.md](docs/SETUP.md)**.

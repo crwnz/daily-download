@@ -1,0 +1,44 @@
+name: Approve or reject
+on:
+  issue_comment:
+    types: [created]
+concurrency: state
+permissions:
+  contents: write
+  issues: write
+jobs:
+  decide:
+    # Only the repository owner can approve, and only on review issues.
+    if: >
+      startsWith(github.event.issue.title, '[review] ') &&
+      github.event.comment.user.login == github.repository_owner &&
+      (startsWith(github.event.comment.body, '/approve') || startsWith(github.event.comment.body, '/changes') || startsWith(github.event.comment.body, '/reject'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      DDL_ALLOW_PUBLISH: ${{ vars.DDL_ALLOW_PUBLISH }}
+      GH_TOKEN: ${{ github.token }}
+      COMMENT: ${{ github.event.comment.body }}
+      TITLE: ${{ github.event.issue.title }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          media: "true"
+      - id: d
+        run: |
+          story="${TITLE#\[review\] }"
+          if out=$(python -m ddl.cli decide "$story" "$COMMENT" --by "${{ github.event.comment.user.login }}" 2>&1); then
+            gh issue comment "$ISSUE" --body "Done: \`\`\`$out\`\`\`"
+            case "$COMMENT" in /approve*|/reject*) gh issue close "$ISSUE";; esac
+          else
+            gh issue comment "$ISSUE" --body "Could not apply that: \`\`\`$out\`\`\`"
+            exit 1
+          fi
+      - uses: ./.github/actions/commit-state
+        with:
+          message: "Decision on ${{ github.event.issue.title }}"

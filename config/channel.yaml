@@ -1,0 +1,39 @@
+channel:
+  name: The Daily Download
+  promise: "The stories reshaping tech and the internet, explained."
+  audience: "Curious 18-40 year olds who follow tech news but want the why."
+  language: en
+
+# Launch pillars. Parked pillars are scored low on channel fit so they rarely win.
+pillars:
+  ai_tech:        {label: "AI and technology", active: true, keywords: [ai, openai, anthropic, google, apple, microsoft, nvidia, chip, robot, model, smartphone, software, app, gpu, quantum, cyber, hack, privacy]}
+  internet:       {label: "Internet culture and platforms", active: true, keywords: [viral, tiktok, youtube, reddit, meme, creator, influencer, social, platform, x.com, twitter, instagram, streaming]}
+  business:       {label: "Tech business and money", active: true, keywords: [startup, ipo, layoffs, acquisition, valuation, earnings, antitrust, lawsuit, billion, ceo, regulation, price]}
+  science:        {label: "Science and discoveries", active: false, keywords: [nasa, space, discovery, study, scientists, physics, rocket, telescope, climate]}
+  gaming:         {label: "Gaming and entertainment", active: false, keywords: [game, nintendo, playstation, xbox, steam, movie, netflix]}
+  sports:         {label: "Sports", active: false, keywords: [nba, nfl, fifa, league, championship]}
+
+series:
+  the_download:   {format: long,  aspect: "16:9", target_seconds: [360, 540], per_week: 1}
+  sixty_second:   {format: short, aspect: "9:16", target_seconds: [30, 58],  per_week: 5}
+  deep_download:  {format: long,  aspect: "16:9", target_seconds: [420, 600], per_week: 0, evergreen: true}
+
+# 0-100 topic score. Weights must sum to 100.
+scoring:
+  weights:
+    channel_fit: 20
+    velocity: 15
+    explainability: 15
+    credibility: 15
+    visual_feasibility: 10
+    saturation_inverse: 10
+    advertiser_safety: 10
+    freshness: 5
+  floors:            # a topic below any floor is rejected whatever its total
+    channel_fit: 0.4
+    credibility: 0.5
+    advertiser_safety: 0.5
+  max_age_hours: 96
+
+# Phrases that make a topic unsafe for ads or off-brand. Matched case-insensitively.
+blocklist: [shooting, murder, suicide, rape, porn, terror attack, massacre, child abuse]
