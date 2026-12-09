@@ -338,7 +338,7 @@ class CompareOverlay(Overlay):
             if not a:
                 continue
             if self.portrait:
-                x0, y0, w = self.pad, int(self.h * (0.18 + 0.36 * i)), self.w - 2 * self.pad
+                x0, y0, w = self.pad, int(self.h * (0.12 + 0.3 * i)), self.w - 2 * self.pad
             else:
                 x0, y0, w = self.pad + i * (self.w - 2 * self.pad) // 2 + (30 if i else 0), int(self.h * 0.22), (self.w - 2 * self.pad) // 2 - 30
             d.rectangle([x0, y0, x0 + w, y0 + 6], fill=(self.accent if i else INK) + (a,))

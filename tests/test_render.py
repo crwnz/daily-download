@@ -42,3 +42,13 @@ def test_short_renders_and_passes_qc(pack, tmp_path, cfg):
     rep = qc.run(pack, {**m, "description": m["metadata"]["description"]}, cfg["series"]["sixty_second"])
     fails = {c["message"].split()[0] for c in rep["checks"] if c["level"] == "fail"}
     assert fails <= {"loudness", "longest"}, rep
+
+
+def test_alignment_survives_misheard_words():
+    from ddl import align
+    words = "Cloudflare moved its deadline to twenty twenty seven".split()
+    heard = [{"word": w, "start": i * 0.5, "end": i * 0.5 + 0.4} for i, w in
+             enumerate("cloud flare moved its deadline to 2027".split())]
+    out = align._match(words, heard)
+    assert out is not None and [o["word"] for o in out] == words
+    assert all(out[i]["start"] <= out[i + 1]["start"] for i in range(len(out) - 1))

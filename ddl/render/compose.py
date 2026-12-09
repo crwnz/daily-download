@@ -37,7 +37,7 @@ def write_captions(words: list[dict], path: Path, fmt: str, accent) -> None:
     w, h = SIZES[fmt]
     short = fmt == "short"
     size = 84 if short else 58
-    margin_v = int(h * 0.30) if short else 70
+    margin_v = int(h * 0.17) if short else 70
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
@@ -183,7 +183,7 @@ def contact_sheet(video: Path, times: list[float], out: Path, fmt: str) -> Path:
     """One small frame from the middle of every scene, in a grid: a 5-second visual review of the whole video."""
     tw = 384 if fmt == "long" else 216
     th = tw * 9 // 16 if fmt == "long" else tw * 16 // 9
-    cols = 4 if fmt == "long" else 6
+    cols = 4 if fmt == "long" else min(6, max(1, len(times)))
     rows = math.ceil(len(times) / cols)
     sheet = Image.new("RGB", (cols * tw, rows * th), (0, 0, 0))
     for i, t in enumerate(times):
