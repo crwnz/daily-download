@@ -141,7 +141,7 @@ class Set3D:
             z = 1 + 0.035 * min(1.0, t_scene / 12.0)
             w, hh = img.size
             cw, ch = w / z, hh / z
-            cx, cy = w / 2, hh * 0.45
+            cx, cy = w / 2, min(max(hh * 0.45, ch / 2), hh - ch / 2)
             img = img.resize(img.size, Image.BICUBIC, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
         if img.size != self.size:
             img = img.resize(self.size, Image.LANCZOS)
