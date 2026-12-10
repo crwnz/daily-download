@@ -7,6 +7,8 @@ on:
 permissions:
   contents: write
 concurrency: cast-voices
+env:
+  CAST_ONLY: "gavelini"   # comma-separated keys to (re)do; empty = every voice not yet committed
 jobs:
   list:
     runs-on: ubuntu-latest
@@ -17,7 +19,7 @@ jobs:
         with:
           ref: claude/3d-studio   # latest head, so voices a previous run already committed are skipped
       - id: k
-        run: echo "keys=$(python3 -c "import json,os;print(json.dumps([k for k in json.load(open('voices/cast.json')) if not k.startswith('_') and not os.path.exists(f'voices/cast/{k}_intro.mp3')]))")" >> "$GITHUB_OUTPUT"
+        run: echo "keys=$(python3 -c "import json,os;print(json.dumps([k for k in json.load(open('voices/cast.json')) if not k.startswith('_') and not os.path.exists(f'voices/cast/{k}_intro.mp3') and (not os.environ.get('CAST_ONLY') or k in os.environ['CAST_ONLY'].split(','))]))")" >> "$GITHUB_OUTPUT"
   voice:
     needs: list
     if: needs.list.outputs.keys != '[]'
@@ -49,7 +51,7 @@ jobs:
         run: |
           python -m venv /tmp/cb && . /tmp/cb/bin/activate
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts soundfile
+          pip install -q chatterbox-tts
           export OMP_NUM_THREADS=4
           python tools/cast_voices.py perform ${{ matrix.key }}
       - uses: actions/upload-artifact@v4

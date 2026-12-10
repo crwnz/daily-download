@@ -50,7 +50,7 @@ def _sentences(text: str) -> list[str]:
 
 
 def perform(keys):
-    import soundfile as sf
+    import subprocess
     import torch
     import torchaudio as ta
     from chatterbox.tts import ChatterboxTTS
@@ -58,11 +58,9 @@ def perform(keys):
     tts = ChatterboxTTS.from_pretrained(device="cpu")
     for key in keys:
         c = CAST[key]
-        audio, sr = sf.read(DESIGN / f"{key}.wav", dtype="float32")
-        if audio.ndim > 1:
-            audio = audio.mean(axis=1)
-        ref = Path(f"/tmp/ref_{key}.wav")      # Chatterbox wants a short reference: the first ~9 s
-        sf.write(ref, audio[: int(9 * sr)], sr)
+        ref = Path(f"/tmp/ref_{key}.wav")      # Chatterbox wants a short reference: the first ~9 s, 24 kHz mono 16-bit
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(DESIGN / f"{key}.wav"), "-t", "9", "-ac", "1",
+                        "-ar", "24000", "-sample_fmt", "s16", str(ref)], check=True)
         ex = float(c.get("ex", 0.6))
         cfg = 0.3 if ex >= 0.7 else 0.45          # lower cfg slows the pace a bit when the read is big
         for part in ("intro", "short"):
