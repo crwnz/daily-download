@@ -79,12 +79,9 @@ def desk(size: tuple) -> Image.Image:
     d.polygon([(w * 0.06, top), (w * 0.94, top), (w * 0.99, top + h * 0.05), (w * 0.01, top + h * 0.05)], fill=(226, 232, 238, 255))
     d.rectangle([w * 0.01, top + h * 0.05, w * 0.99, h], fill=(22, 30, 48, 255))
     d.rectangle([w * 0.01, top + h * 0.05, w * 0.99, top + h * 0.06], fill=MINT + (255,))
-    lg = logo(int(w * 0.10))
-    img.alpha_composite(lg, ((w - lg.width) // 2, int(top + h * 0.09)))
-    f = font(max(14, int(h * 0.032)), "black")
-    txt = "THE DAILY DOWNLOAD"
-    tw = d.textlength(txt, font=f)
-    d.text(((w - tw) / 2, top + h * 0.09 + lg.height + h * 0.015), txt, font=f, fill=INK + (255,))
+    lg = logo(int(w * 0.09))                     # logos at the desk's ends keep the centre clear for captions
+    for x in (int(w * 0.05), int(w * 0.95) - lg.width):
+        img.alpha_composite(lg, (x, int(top + h * 0.10)))
     return img
 
 

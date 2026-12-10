@@ -68,7 +68,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     num = _ass_color(CAPTION_NUM)
     grow = 116 if short else 106
     per = 3 if short else 5
-    lines = []
+    events = []
     groups, cur = [], []
     for wd in words:                       # never let a caption line run across a scene cut
         if cur and wd.get("scene") != cur[-1].get("scene"):
@@ -97,7 +97,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 else:
                     parts.append(txt)
             pop = "{\\fscx82\\fscy82\\t(0,90,\\fscx100\\fscy100)}" if j == 0 else ""
-            lines.append(f"Dialogue: 0,{ts(st)},{ts(en)},Cap,,0,0,0,,{pop}{' '.join(parts)}")
+            events.append([st, en, f"{pop}{' '.join(parts)}"])
+    events.sort(key=lambda e: e[0])
+    for a, b in zip(events, events[1:]):       # never two caption lines on screen at once
+        a[1] = min(a[1], b[0])
+    lines = [f"Dialogue: 0,{ts(st)},{ts(en)},Cap,,0,0,0,,{txt}" for st, en, txt in events if en - st >= 0.01]
     path.write_text(head + "\n".join(lines) + "\n")
 
 
