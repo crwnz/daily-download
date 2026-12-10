@@ -155,10 +155,77 @@ def character(out: Path, key: str, samples: int, quick: bool, cams: list[str]):
             print(f"[bake] {key}@{seat} {name}: {time.time() - t0:.0f}s", flush=True)
 
 
+# The whole cast around one big round desk (a horseshoe open to camera), for "Meet the team" and thumbnails.
+ROUND_VIEWS = {
+    "round_wide": ((1920, 1080), (0, -16.0, 9.5), (0, 12.0, 0.8), 30),
+    "round_low": ((1920, 1080), (0, -9.0, 4.5), (0, 18.0, 2.0), 30),
+    "round_tall": ((1080, 1920), (0, -8.0, 13.0), (0, 13.0, 0.5), 22),
+}
+
+
+def roundtable(out: Path, samples: int):
+    import math
+    sc, sets, set_objs, chairs = _setup(samples)
+    keep = {"floor", "floor_ring", "led_wall", "wall_header"}
+    for o in set_objs:
+        if o.type == "LIGHT" or o.name in keep:
+            continue
+        o.hide_render = True
+    for o in set_objs:                      # push the video wall back behind the big table
+        if o.name in ("led_wall", "wall_header"):
+            o.location.y += 24
+            o.scale = (1.5, 1.5, 1.0)
+    cy, rad = 14.0, 13.0
+    desk_m = kit.material("round_desk", (245, 245, 248), rough=0.2, coat=0.8)
+    front_m = kit.material("round_desk_front", (24, 24, 30), rough=0.4)
+    led = kit.emission("round_led", (255, 214, 10), 8)
+    top = kit.cylinder("round_top", rad - 1.3, 0.16, seg=128)
+    top.location = (0, cy, studio3d.DESK_TOP)
+    kit.link(top); kit.assign(top, desk_m)
+    hole = kit.cylinder("round_hole", rad - 4.3, 0.2, seg=128)
+    hole.location = top.location
+    kit.link(hole); kit.assign(hole, front_m)
+    skirt = kit.cylinder("round_skirt", rad - 1.45, studio3d.DESK_TOP - studio3d.FLOOR_Z, seg=128)
+    skirt.location = (0, cy, (studio3d.DESK_TOP + studio3d.FLOOR_Z) / 2)
+    kit.link(skirt); kit.assign(skirt, front_m)
+    ring = kit.tube("round_led_ring", [((rad - 1.32) * math.cos(a), cy + (rad - 1.32) * math.sin(a), studio3d.DESK_TOP - 0.12)
+                                       for a in [2 * math.pi * i / 128 for i in range(128)]], 0.05, closed=True)
+    kit.link(ring); kit.assign(ring, led)
+    from .. import ROOT
+    from PIL import Image as _I
+    logo_p = ROOT / "assets" / "brand" / "logo-lockup.png"
+    if logo_p.exists():
+        lw, lh = _I.open(logo_p).size
+        lg = kit.plane("round_logo", 12.0, 12.0 * lh / lw, loc=(0, cy, studio3d.DESK_TOP + 0.12), rot=(math.radians(-90), 0, 0))
+        kit.assign(lg, kit.image_alpha_emission("round_logo", str(logo_p), 2.0))
+    keys = list(CAST)
+    n = len(keys)
+    for i, key in enumerate(keys):
+        a = math.radians(-130 + 260 * i / (n - 1))          # horseshoe: the gap faces the camera
+        x, y = rad * math.sin(a), cy + rad * math.cos(a)
+        tx, ty = 0.0, cy - 6.0                              # everyone turns toward the open side
+        turn = math.degrees(math.atan2(tx - x, -(ty - y)))
+        CAST[key]((x, y, 0), turn=turn).pose(mouth="rest")
+    kit.area_light("round_key", (0, -6, 16), (0, cy, 0), 9000, 14, (255, 248, 240))
+    kit.area_light("round_back", (0, cy + 16, 12), (0, cy, 2), 6000, 12, (150, 180, 255))
+    kit.area_light("round_l", (-18, cy - 4, 9), (0, cy, 2), 3500, 8, (255, 214, 120))
+    kit.area_light("round_r", (18, cy - 4, 9), (0, cy, 2), 3500, 8, (255, 120, 150))
+    (out / "round").mkdir(parents=True, exist_ok=True)
+    for name, (res, loc, target, lens) in ROUND_VIEWS.items():
+        sc.render.resolution_x, sc.render.resolution_y = res
+        sc.render.film_transparent = False
+        _border(None, res)
+        cam = kit.camera(f"cam_{name}", loc, target, lens, dof_target=None, fstop=8.0)
+        sc.camera = cam
+        _render(out / "round" / f"{name}.jpg", "jpg")
+        print(f"[bake] {name}", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="assets/3d")
     ap.add_argument("--plates", action="store_true")
+    ap.add_argument("--roundtable", action="store_true")
     ap.add_argument("--chars", default="")
     ap.add_argument("--cams", default=",".join(CAMS))
     ap.add_argument("--samples", type=int, default=40)
@@ -167,6 +234,8 @@ def main():
     out = Path(a.out)
     if a.plates:
         plates(out, a.samples)
+    if a.roundtable:
+        roundtable(out, a.samples)
     for key in filter(None, a.chars.split(",")):
         character(out, key, a.samples, a.quick, a.cams.split(","))
 

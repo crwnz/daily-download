@@ -24,9 +24,9 @@ jobs:
       - id: c
         run: |
           if [ -n "${{ github.event.inputs.chars }}" ]; then
-            echo "chars=$(python3 -c "import json,sys; print(json.dumps(['__plates__'] + sys.argv[1].split(',')))" "${{ github.event.inputs.chars }}")" >> "$GITHUB_OUTPUT"
+            echo "chars=$(python3 -c "import json,sys; print(json.dumps(['__plates__', '__round__'] + sys.argv[1].split(',')))" "${{ github.event.inputs.chars }}")" >> "$GITHUB_OUTPUT"
           else
-            echo "chars=$(python3 -c "import re,json; s=open('ddl/render3d/cast3d.py').read(); print(json.dumps(['__plates__'] + re.findall(r'\"([a-z]+)\": [A-Z][a-z]+', s[s.index('CAST = {'):])))")" >> "$GITHUB_OUTPUT"
+            echo "chars=$(python3 -c "import re,json; s=open('ddl/render3d/cast3d.py').read(); print(json.dumps(['__plates__', '__round__'] + re.findall(r'\"([a-z]+)\": [A-Z][a-z]+', s[s.index('CAST = {'):])))")" >> "$GITHUB_OUTPUT"
           fi
   bake:
     needs: list
@@ -49,6 +49,8 @@ jobs:
       - run: |
           if [ "${{ matrix.part }}" = "__plates__" ]; then
             python -m ddl.render3d.bake --out out3d --plates --samples 64
+          elif [ "${{ matrix.part }}" = "__round__" ]; then
+            python -m ddl.render3d.bake --out out3d --roundtable --samples 96
           else
             python -m ddl.render3d.bake --out out3d --chars "${{ matrix.part }}" --samples 32
           fi
