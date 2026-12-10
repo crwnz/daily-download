@@ -1,0 +1,76 @@
+name: Cast voices
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/3d-studio]
+    paths: ["tools/cast_voices.py", ".github/workflows/cast-voices.yml"]
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      keys: ${{ steps.k.outputs.keys }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: k
+        run: echo "keys=$(python3 -c "import json;print(json.dumps([k for k in json.load(open('voices/cast.json')) if not k.startswith('_')]))")" >> "$GITHUB_OUTPUT"
+  voice:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        key: ${{ fromJson(needs.list.outputs.keys) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox libsox-dev > /dev/null
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-cast-voices-v1
+      - name: Design the voice (Qwen3-TTS VoiceDesign, from the text description)
+        run: |
+          python -m venv /tmp/qw && . /tmp/qw/bin/activate
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile
+          python tools/cast_voices.py design ${{ matrix.key }}
+      - name: Perform the lines (Chatterbox classic, exaggeration)
+        run: |
+          python -m venv /tmp/cb && . /tmp/cb/bin/activate
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts
+          python tools/cast_voices.py perform ${{ matrix.key }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ matrix.key }}
+          path: |
+            voices/design/${{ matrix.key }}.wav
+            voices/cast/${{ matrix.key }}_*.wav
+  commit:
+    needs: voice
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voice-*
+          path: /tmp/v
+      - name: Commit mp3s to this branch
+        run: |
+          mkdir -p voices/design voices/cast
+          for f in $(find /tmp/v -name '*.wav'); do
+            sub=$(basename "$(dirname "$f")"); [ "$sub" = design ] || sub=cast
+            ffmpeg -v error -y -i "$f" -b:a 128k "voices/$sub/$(basename "${f%.wav}").mp3"
+          done
+          git config user.name "daily-download-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add voices/design voices/cast
+          git commit -m "Cast voices: designed refs + performances [skip ci]" && git pull --rebase -q && git push

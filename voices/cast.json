@@ -1,9 +1,237 @@
 {
-  "_about": "The character cast. Every voice is synthetic: each character's timbre comes from a Kokoro (Apache-2.0) preset voice, then Chatterbox (MIT) performs the lines with expression. No real person's voice is cloned.",
-  "ava":    {"name": "Ava",   "role": "anchor, warm and quick",            "base": "af_heart",  "ref_line": "Good evening, I'm Ava. Tonight we are looking at a scam that is landing in millions of phones, and I promise, it is easier to spot than you think."},
-  "max":    {"name": "Max",   "role": "co-anchor, dry and deadpan",        "base": "am_michael", "ref_line": "And I'm Max. I have read a lot of scam texts this week. Some of them were almost impressive. Almost. Let's get into it."},
-  "phil":   {"name": "Phil the Phisher", "role": "the scammer, sleazy and overconfident", "base": "am_puck", "ref_line": "Heyyy there, friend! Big news, huge news, you have been selected. Just click the link, it's totally safe, trust me, would I lie to you?"},
-  "reggie": {"name": "Sir Reginald", "role": "the fancy fake-royalty scammer",   "base": "bm_george", "ref_line": "Greetings, dear friend. I am a gentleman of considerable fortune, and I require only a small fee to release your enormous inheritance."},
-  "nana":   {"name": "Nana June", "role": "sharp grandma who has seen every scam", "base": "bf_isabella", "ref_line": "Oh honey, I have been getting these since before you were born. Let me tell you exactly what I do with them."},
-  "hype":   {"name": "The Announcer", "role": "over-the-top trailer voice",   "base": "am_fenrir", "ref_line": "In a world where every text could be a trap, two anchors stand between you and the scammers."}
+ "_about": "Scam or Nah cast. Every character and voice is original: voices are designed from text descriptions (Qwen3-TTS VoiceDesign, Apache-2.0) and performed with Chatterbox (MIT). No real person's voice or likeness is cloned or imitated.",
+ "gavelini": {
+  "name": "Giudice Gavelini",
+  "look": "a wooden gavel for a head, judge's wig, huge white mustache",
+  "vibe": "dramatic old-school judge who treats every scam like a murder trial",
+  "voice": "An elderly man with a booming, theatrical baritone, slow and grand, like a dramatic courtroom judge, rich and resonant, rolling his R's slightly.",
+  "ex": 0.7,
+  "intro": "ORDER! Order in the news center! I am Giudice Gavelini. Forty years on the bench, and I have never, EVER, let a scam walk free. When I bring down this gavel... it's over.",
+  "short": "Gavelini. Judge. Gavel. ORDER!"
+ },
+ "lockarella": {
+  "name": "Lockarella Sussi",
+  "look": "a gold padlock with lashes, pink bow, siren earrings; her shackle pops up when something is sus",
+  "vibe": "sassy best friend who can smell a scam from three tabs away",
+  "voice": "A young woman with a bright, sassy, fast-talking voice, playful and confident, lots of attitude and vocal fry, like a gossiping best friend.",
+  "ex": 0.8,
+  "intro": "Hiii, I'm Lockarella! Your bestie, your padlock, your sus detector. If my lock pops open? [gasp] Babe. That's sus. Don't click that.",
+  "short": "Lockarella! If my lock pops, it's SUS, babe."
+ },
+ "phishino": {
+  "name": "Phishino Hookarino",
+  "look": "a blue fish in a cheap red jacket with a gold chain and a big fishing hook through his lip",
+  "vibe": "reformed scammer who explains every trick from the inside; 'trust me bro'",
+  "voice": "A smooth-talking, sleazy young man, fast and slippery, overconfident salesman energy, slightly nasal, always sounds like he's winking.",
+  "ex": 0.75,
+  "intro": "Heyyy, Phishino here. Yeah, yeah, the hook. Long story. I used to send the scam texts, okay? Now I tell you how they work. Trust me, bro. [laugh] No, really. This time you can trust me.",
+  "short": "Phishino. Ex-scammer. Trust me, bro."
+ },
+ "velvetto": {
+  "name": "Velvetto Microfoni",
+  "look": "a vintage chrome microphone head with a giant pompadour and lush mustache, burgundy suit",
+  "vibe": "vain 70s anchorman in love with his own voice",
+  "voice": "A middle-aged man with a deep, velvety, pompous broadcaster voice, exaggerated and self-important, savoring every word like a classic 1970s news anchor.",
+  "ex": 0.65,
+  "intro": "Good evening. I'm Velvetto Microfoni, and yes, the hair is real. I have read the news for thirty years, and the news has never looked this good. Good night, and don't get scammed.",
+  "short": "Velvetto Microfoni. The voice. The hair. The news."
+ },
+ "tonno": {
+  "name": "Tonno Reporterino",
+  "look": "a silver tuna in a trench coat and PRESS fedora, holding a microphone",
+  "vibe": "deadpan field reporter, totally monotone, nothing surprises him",
+  "voice": "A man with a flat, nasal, completely monotone reporter voice, deadpan and unimpressed, speaking in short clipped sentences with no emotion at all.",
+  "ex": 0.25,
+  "intro": "Tonno Reporterino. Live. On the scene. Behind me, a scam. It is very bad. Back to you.",
+  "short": "Tonno. Live on the scene. It's bad. Back to you."
+ },
+ "thunderini": {
+  "name": "Tornado Thunderini",
+  "look": "a storm cloud head with a lightning-bolt quiff, electric blue suit",
+  "vibe": "over-the-top weatherman who forecasts scams like hurricanes",
+  "voice": "An energetic man with a loud, excitable, over-the-top TV weatherman voice, huge rising intonation, dramatic and hyped.",
+  "ex": 0.85,
+  "intro": "Tornado Thunderini with your scam forecast! Today: a ninety percent chance of fake delivery texts, with scattered crypto giveaways by the afternoon! Bring an umbrella. And a password manager!",
+  "short": "Thunderini! Today's forecast: SCAMS, with a chance of more scams!"
+ },
+ "pallonetto": {
+  "name": "Sporto Pallonetto",
+  "look": "a basketball head with a red sweatband, referee stripes and a giant foam finger",
+  "vibe": "loud sports announcer doing play-by-play on scammers",
+  "voice": "A loud, gravelly male sports announcer voice, shouting with huge energy, fast play-by-play delivery, hyped like the final seconds of a big game.",
+  "ex": 0.9,
+  "intro": "Sporto Pallonetto, coming at you LIVE! The scammer fakes left, sends a link, and... BLOCKED! What a defense! That is how you play the game, folks!",
+  "short": "Pallonetto! The scammer shoots... BLOCKED!"
+ },
+ "breakina": {
+  "name": "Breakina Alertina",
+  "look": "a red siren dome head on a silver base, sharp black anchor suit",
+  "vibe": "breaking-news anchor; everything is URGENT",
+  "voice": "A woman with an urgent, crisp, high-intensity breaking-news anchor voice, fast and serious, punching every word like it's an emergency.",
+  "ex": 0.7,
+  "intro": "This just in! I'm Breakina Alertina, and this is BREAKING news. Everything is breaking news. Your toast? Breaking. Your fridge? Breaking. That text from a number you don't know? Definitely breaking.",
+  "short": "BREAKING: I'm Breakina. Everything is breaking news."
+ },
+ "trafficone": {
+  "name": "Trafficone Elicottero",
+  "look": "a striped orange traffic cone with a pilot headset",
+  "vibe": "traffic-copter reporter shouting over imaginary rotor noise",
+  "voice": "A man shouting over loud helicopter noise, choppy and breathless, a radio traffic reporter voice, enthusiastic and a bit frantic.",
+  "ex": 0.75,
+  "intro": "Trafficone up in the chopper! Looking down at the information superhighway, and wow, we've got a major pileup of fake toll texts on the left lane! Avoid that link, folks!",
+  "short": "Trafficone from the chopper: major scam pileup ahead!"
+ },
+ "perla": {
+  "name": "Perla Glamourina",
+  "look": "a glossy pink pearl with a big blonde blowout, diamond earrings, pink tweed suit",
+  "vibe": "sassy rich reporter; scams are so beneath her",
+  "voice": "A wealthy, sassy young woman with a posh, drawn-out, slightly bored valley-girl voice, dripping with attitude and luxury.",
+  "ex": 0.7,
+  "intro": "Hi, I'm Perla. Like, the pearl. Obviously. My daddy owns three yachts and none of them have ever clicked a fake link. Scams are just so... tacky. Ew.",
+  "short": "Perla. Rich, gorgeous, never scammed. Ew."
+ },
+ "flamingotti": {
+  "name": "Flamingotti Notturno",
+  "look": "a pink flamingo in teal aviators and a white linen suit, neon-sunset vibe",
+  "vibe": "deadpan, deep-voiced night-shift guy; calm, low-key, says very little",
+  "voice": "A man with a very deep, low, gravelly voice, calm and flat, quiet and unbothered, short sentences, a late-night neon-city mood.",
+  "ex": 0.3,
+  "intro": "Flamingotti. Night shift. I've seen things. Fake banks. Fake prizes. Fake friends. I don't panic. I just don't click.",
+  "short": "Flamingotti. I don't panic. I don't click."
+ },
+ "vaultazzo": {
+  "name": "Big Vaultazzo",
+  "look": "a steel bank-vault head with a dial nose, fedora, pinstripe suit",
+  "vibe": "street-smart tough guy who protects your money",
+  "voice": "A tough, gravelly, street-smart man with a gruff old-movie tough-guy voice, punchy and blunt, a little menacing but funny.",
+  "ex": 0.7,
+  "intro": "Name's Vaultazzo. I keep your money safe. Somebody texts you sayin' you won a prize you never entered? That's a scam, yo. Don't make me come down there.",
+  "short": "Vaultazzo. That's a scam, yo!"
+ },
+ "firewallo": {
+  "name": "Firewallo Brickolini",
+  "look": "a green turtle with a brick-wall shell and sunglasses pushed up",
+  "vibe": "chill surfer dude who blocks everything",
+  "voice": "A super relaxed, laid-back surfer dude voice, slow and drawly, friendly and sleepy, saying 'bro' and 'dude' a lot.",
+  "ex": 0.4,
+  "intro": "Duuude. Firewallo here. I'm basically a wall, bro. Spam calls? Blocked. Sketchy links? Blocked. My cousin's mixtape? Also blocked. Stay chill, stay safe.",
+  "short": "Firewallo. Blocked, bro."
+ },
+ "nonna": {
+  "name": "Nonna Spamghetti",
+  "look": "a pasta bowl with a spaghetti bun and meatball, big glasses",
+  "vibe": "savage grandma who has seen every scam since the fax machine",
+  "voice": "An elderly woman with a warm but sharp, crackly grandma voice, sarcastic and savage, slow then suddenly fast when she roasts someone.",
+  "ex": 0.7,
+  "intro": "I'm Nonna Spamghetti. I've been getting scam letters since before you had teeth. A prince wants my bank details? Sweetheart, the only thing I'm sending him is a wooden spoon.",
+  "short": "Nonna Spamghetti. Send gift cards? Send nothing, sweetheart."
+ },
+ "capibarra": {
+  "name": "Capibarra Captchino",
+  "look": "a capybara with a checkbox hat",
+  "vibe": "zen, unbothered, speaks very slowly; nothing rattles him",
+  "voice": "A very calm, slow, soft-spoken man, peaceful and sleepy, meditative, long pauses, gentle and kind.",
+  "ex": 0.25,
+  "intro": "Hello. I am Capibarra. Breathe in. Breathe out. A text says your account is locked. Breathe in. It is not. Breathe out. Delete it.",
+  "short": "Capibarra. Breathe. Don't click."
+ },
+ "cookini": {
+  "name": "Cookini",
+  "look": "a chocolate chip cookie head, pink suit",
+  "vibe": "clingy tracking cookie who desperately wants to be accepted",
+  "voice": "A needy, high-pitched, eager young voice, clingy and over-friendly, talking fast and desperate for approval.",
+  "ex": 0.85,
+  "intro": "Hi! I'm Cookini! Will you accept me? Please? Just accept all? I'll follow you everywhere! Every tab! Every site! Forever! [laugh] Is that weird? That's weird. Accept me anyway!",
+  "short": "Cookini! Accept me? Please? PLEASE?"
+ },
+ "hotspotto": {
+  "name": "Hotspotto",
+  "look": "a white Wi-Fi router head with three antennas and blinking lights",
+  "vibe": "hyper free-Wi-Fi router, way too eager to connect",
+  "voice": "A hyperactive, fast, buzzy young voice, overexcited and jittery, words tumbling out, like too much caffeine.",
+  "ex": 0.9,
+  "intro": "Hotspotto! Free Wi-Fi! Free Wi-Fi! Connect to me! No password! Totally safe! Okay, fine, public Wi-Fi isn't always safe, use a VPN, but CONNECT TO ME!",
+  "short": "Hotspotto! Free Wi-Fi! Probably safe! CONNECT!"
+ },
+ "bitcoino": {
+  "name": "Bitcoino Pumpetto",
+  "look": "a gold coin head with a backwards snapback",
+  "vibe": "reformed crypto bro; 'to the moon... jk, it's a scam'",
+  "voice": "A cocky young man with a hype crypto-bro voice, confident and loud, fast talking, constantly pitching.",
+  "ex": 0.8,
+  "intro": "Yo, Bitcoino! Guaranteed returns, ten thousand percent, to the moooon! ...Is what scammers say. Real talk? Nobody can guarantee returns. If they do, that's your sign.",
+  "short": "Bitcoino. Guaranteed returns? That's a scam, bro."
+ },
+ "bananino": {
+  "name": "Bananino Spoofini",
+  "look": "a banana phone with a coiled cord",
+  "vibe": "goofy prankster who shows how caller ID gets faked",
+  "voice": "A goofy, playful, sing-song cartoon voice, silly and bouncy, constantly giggling.",
+  "ex": 0.85,
+  "intro": "Ring ring! Hello, it's... your bank! [laugh] Just kidding, it's Bananino! Caller ID can be faked, so if your 'bank' calls, hang up and call the number on your card. Ring ring!",
+  "short": "Bananino! Ring ring, it's NOT your bank!"
+ },
+ "trofeo": {
+  "name": "Trofeo Tremendoso",
+  "look": "a gold trophy cup head with handles",
+  "vibe": "hype bragger; everything is tremendous, the best",
+  "voice": "A boastful, booming man with a big, exaggerated, braggy showman voice, repeating superlatives, very proud of himself.",
+  "ex": 0.8,
+  "intro": "Trofeo Tremendoso! Champion co-host. Gold-plated. I have spotted more scams than anyone in this building. I keep a trophy for every one. This is a trophy. I AM a trophy. Tremendous!",
+  "short": "Trofeo. Tremendous scam spotter. The best!"
+ },
+ "unicornio": {
+  "name": "Unicornio Startuppo",
+  "look": "a white unicorn with a rainbow horn, grey hoodie and earbuds",
+  "vibe": "tech-billionaire wannabe posting 'visionary' takes at 3 AM",
+  "voice": "A young man with a fast, smug, startup-founder voice, buzzword-heavy, intense and a little robotic, very self-serious.",
+  "ex": 0.6,
+  "intro": "Unicornio. Founder. Visionary. It's three AM and I'm disrupting scams. Step one: never share your one-time code. Step two: there is no step two. Step three: raise a seed round.",
+  "short": "Unicornio. Never share your one-time code. Disruptive."
+ },
+ "ringella": {
+  "name": "Ringella Lightella",
+  "look": "a glowing ring-light head with a phone in hand",
+  "vibe": "unbothered influencer, never stressed",
+  "voice": "A calm, airy young woman, softly sarcastic, totally unbothered influencer voice, slow and breathy, slight vocal fry.",
+  "ex": 0.4,
+  "intro": "Hey besties, it's Ringella. Today's vibe? Unbothered. A brand DM'd me a 'collab' that needs my password? Delete. Block. Glow up. Link in bio. Not that one.",
+  "short": "Ringella. Unbothered. Unscammed. Link in bio. Not that one."
+ },
+ "patatino": {
+  "name": "Zio Patatino",
+  "look": "a potato in a tinfoil hat",
+  "vibe": "conspiracy uncle who thinks EVERYTHING is a scam (sometimes he's right)",
+  "voice": "A paranoid, raspy middle-aged man, whispering then suddenly shouting, conspiratorial and jumpy.",
+  "ex": 0.85,
+  "intro": "Psst. Zio Patatino. They don't want you to know this. The birds? Scam. The moon? Suspicious. That text saying you owe a toll? Okay that one actually IS a scam. I told you!",
+  "short": "Zio Patatino. EVERYTHING is a scam! ...Okay, not everything."
+ },
+ "kettlebello": {
+  "name": "Kettlebello Gainzini",
+  "look": "a black kettlebell head with a yellow sweatband",
+  "vibe": "overly intense fitness coach",
+  "voice": "An extremely intense, loud, motivational gym coach voice, barking short commands, panting, pumped up.",
+  "ex": 0.9,
+  "intro": "Kettlebello! Drop and give me twenty... unique passwords! Protect your password like your gains! Two-factor? That's leg day! NEVER skip it!",
+  "short": "Kettlebello! Protect your password like your GAINS!"
+ },
+ "screamatto": {
+  "name": "Screamatto",
+  "look": "a game-controller head with an RGB headset",
+  "vibe": "chaotic streamer who yells at everything",
+  "voice": "A chaotic teenage gamer voice, screaming and laughing, fast and loud, cracking voice, unhinged energy.",
+  "ex": 0.95,
+  "intro": "YOOO it's SCREAMATTO! Chat, CHAT, someone said free skins if I log in on their site! [laugh] NO! That's a scam! Never type your login on a link someone sends you! GG scammers!",
+  "short": "SCREAMATTO! Free skins? NO! SCAM!"
+ },
+ "arrghini": {
+  "name": "Capitano Arrghini",
+  "look": "a black cannonball with an eyepatch, tricorn hat, big red beard and a hook hand",
+  "vibe": "one-eyed pirate who hunts scam 'treasure' and says arrgh a lot",
+  "voice": "A gruff, hearty old pirate voice, raspy and loud, rolling R's, booming laugh, theatrical sea-captain energy.",
+  "ex": 0.85,
+  "intro": "Arrgh! Capitano Arrghini, scourge of the seven scams! A map to free treasure, ye say? Arrgh, that be a phishing link, matey! The only treasure here be yer password. Guard it!",
+  "short": "Arrghini! Free treasure? That be a SCAM, matey!"
+ }
 }

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/3d-studio]
-    paths: ["tools/voice_lab.py", "voices/cast.json", ".github/workflows/voice-lab.yml"]
+    paths: ["tools/voice_lab.py", ".github/workflows/voice-lab.yml"]
 permissions:
   contents: write
 jobs:
