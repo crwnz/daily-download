@@ -1,0 +1,62 @@
+# Ad slot for long videos ("a word from our sponsor").
+# Every entry with kind: parody is an obviously made-up joke brand. They are NOT real
+# companies, products or paid promotions; the on-screen card always says "PARODY AD".
+# To run a real sponsor later: add an entry with kind: real, then set paid_promotion: true
+# on the upload (YouTube's paid-promotion flag) and keep the spoken + on-screen disclosure.
+slot:
+  enabled: true
+  position: middle          # after the scene nearest the halfway mark
+  max_seconds: 30
+  label_parody: "PARODY AD · NOT A REAL PRODUCT"
+  label_real: "PAID PROMOTION"
+sponsors:
+  - id: trustmebro-vpn
+    kind: parody
+    name: "TrustMeBro VPN"
+    pitch: "The only VPN that routes your data straight to a guy named Kevin. Encryption? Never heard of her."
+    best_with: [phishino, unicornio, screamatto]
+  - id: password-123-premium
+    kind: parody
+    name: "Password123 Premium"
+    pitch: "Upgrade to Password1234. That's one extra number. Hackers HATE this one weird trick."
+    best_with: [kettlebello, trofeo, patatino]
+  - id: giftcard-gourmet
+    kind: parody
+    name: "Gift Card Gourmet"
+    pitch: "Pay the IRS, your grandson and the prince of somewhere in delicious, untraceable gift cards. (No real agency ever asks for this. That's the joke.)"
+    best_with: [nonna, gavelini, vaultazzo]
+  - id: clickhere-energy
+    kind: parody
+    name: "CLICK HERE! Energy Drink"
+    pitch: "Tastes like urgency. Every can comes with a link you must open in the next ten minutes."
+    best_with: [screamatto, hotspotto, pallonetto]
+  - id: totally-legit-bank
+    kind: parody
+    name: "Totally Legit Bank of Banks"
+    pitch: "We'll text you from a random number to confirm your account. Just send us your PIN, your mother's maiden name, and your vibes."
+    best_with: [velvetto, perla, bananino]
+  - id: moonrocket-coin
+    kind: parody
+    name: "MoonRocket Coin"
+    pitch: "Guaranteed 10,000 percent returns, says a celebrity who has never heard of us."
+    best_with: [bitcoino, unicornio, trofeo]
+  - id: free-wifi-sandwich
+    kind: parody
+    name: "Free Wi-Fi Sandwich"
+    pitch: "A sandwich that's also an open hotspot. Delicious. Unencrypted. Probably fine."
+    best_with: [hotspotto, ringella, cookini]
+  - id: cookies-unlimited
+    kind: parody
+    name: "Accept All Cookies Bakery"
+    pitch: "Our cookies follow you home. And to work. And to your other tabs."
+    best_with: [cookini, capibarra, ringella]
+  - id: storm-insurance
+    kind: parody
+    name: "Thunderini's Weather-Proof Insurance"
+    pitch: "Covers everything except weather, fraud, and things that happen."
+    best_with: [thunderini, tonno, trafficone]
+  - id: neon-nights-sunglasses
+    kind: parody
+    name: "Neon Nights Sunglasses"
+    pitch: "So dark you can't see the scam coming. Or anything. Please don't drive."
+    best_with: [cocosunset, perla, velvetto]

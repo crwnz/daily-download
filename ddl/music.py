@@ -228,3 +228,56 @@ def build_tracks(work: Path, seconds: float, *, seed: int, pillar=None, sting_at
     if button_at is not None:
         put(c.button(), button_at, 0.7)
     return bed, write_wav(work / "sfx.wav", sfx[: int(seconds * SR)])
+
+
+# ---------------------------------------------------------------- Scam or Nah verdict sounds (synthesised)
+
+def gavel(knocks: int = 2, seed: int = 0) -> np.ndarray:
+    """A wooden gavel: a sharp transient plus a few decaying wood modes, with a small room."""
+    rng = np.random.default_rng(seed)
+    hit_len = int(0.45 * SR)
+    t = np.arange(hit_len) / SR
+    modes = [(155, 22, 1.0), (388, 35, 0.7), (812, 55, 0.45), (1460, 80, 0.25), (2630, 120, 0.12)]
+    hit = sum(a * np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) * np.exp(-d * t) for f, d, a in modes)
+    click = rng.normal(0, 1, hit_len) * np.exp(-t * 260)
+    hit = hit + 0.8 * _onepole(click, 0.35)
+    hit /= np.abs(hit).max() + 1e-9
+    gap = int(0.24 * SR)
+    out = np.zeros(gap * (knocks - 1) + hit_len)
+    for k in range(knocks):
+        g = 1.0 if k == knocks - 1 else 0.75
+        out[k * gap:k * gap + hit_len] += hit * g
+    out = _reverb_loop(out, seconds=0.5, mix=0.18, seed=seed)
+    return out / (np.abs(out).max() + 1e-9) * 0.9
+
+
+def verdict_scam() -> np.ndarray:
+    """Low, buzzy 'wrong answer' honk that drops in pitch."""
+    n = int(0.9 * SR)
+    t = np.arange(n) / SR
+    f = 150 * np.exp(-t * 0.6)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    sig = sum(np.sin(k * ph) / k for k in range(1, 9)) + 0.6 * sum(np.sin(k * ph * 1.01) / k for k in range(1, 9))
+    sig *= _env(n, 0.01, 0.25)
+    return sig / (np.abs(sig).max() + 1e-9) * 0.55
+
+
+def verdict_nah() -> np.ndarray:
+    """Bright two-note 'all good' chime."""
+    n = int(1.0 * SR)
+    t = np.arange(n) / SR
+    a = (np.sin(2 * np.pi * 1046.5 * t) + 0.4 * np.sin(2 * np.pi * 2093 * t)) * np.exp(-t * 7)
+    b = np.zeros(n)
+    k = int(0.12 * SR)
+    b[k:] = (np.sin(2 * np.pi * 1568 * t[:n - k]) + 0.3 * np.sin(2 * np.pi * 3136 * t[:n - k])) * np.exp(-t[:n - k] * 4)
+    out = 0.5 * a + 0.6 * b
+    return out / (np.abs(out).max() + 1e-9) * 0.5
+
+
+def boing(seed: int = 0) -> np.ndarray:
+    """Cartoon spring for the padlock's shackle popping open."""
+    n = int(0.5 * SR)
+    t = np.arange(n) / SR
+    f = 220 + 180 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 4) + 160 * t
+    sig = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5)
+    return sig * 0.5

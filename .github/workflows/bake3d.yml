@@ -1,0 +1,82 @@
+name: Bake 3D studio
+# Renders the Scam or Nah set and every character's pose layers with Blender (bpy, CPU),
+# one job per character in parallel, then publishes them as one release asset that the
+# Produce workflow downloads (keeps ~50 MB of renders out of git history).
+on:
+  workflow_dispatch:
+    inputs:
+      chars:
+        description: "Comma-separated character keys (empty = everyone)"
+        required: false
+  push:
+    branches: [claude/3d-studio]
+    paths: ["ddl/render3d/**", "assets/brand/**", ".github/workflows/bake3d.yml"]
+permissions:
+  contents: write
+concurrency: bake3d
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      chars: ${{ steps.c.outputs.chars }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          if [ -n "${{ github.event.inputs.chars }}" ]; then
+            echo "chars=$(python3 -c "import json,sys; print(json.dumps(['__plates__'] + sys.argv[1].split(',')))" "${{ github.event.inputs.chars }}")" >> "$GITHUB_OUTPUT"
+          else
+            echo "chars=$(python3 -c "import re,json; s=open('ddl/render3d/cast3d.py').read(); print(json.dumps(['__plates__'] + re.findall(r'\"([a-z]+)\": [A-Z][a-z]+', s[s.index('CAST = {'):])))")" >> "$GITHUB_OUTPUT"
+          fi
+  bake:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: ${{ fromJson(needs.list.outputs.chars) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter fonts-dejavu-core libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy
+      - run: |
+          if [ "${{ matrix.part }}" = "__plates__" ]; then
+            python -m ddl.render3d.bake --out out3d --plates --samples 64
+          else
+            python -m ddl.render3d.bake --out out3d --chars "${{ matrix.part }}" --samples 32
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bake-${{ matrix.part }}
+          path: out3d
+          retention-days: 3
+  publish:
+    needs: bake
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bake-*
+          path: parts
+      - name: Merge into one tarball
+        run: |
+          mkdir -p studio3d
+          for d in parts/bake-*; do cp -r "$d"/. studio3d/; done
+          find studio3d -type f | wc -l
+          tar -czf studio3d.tar.gz studio3d
+          ls -la studio3d.tar.gz
+      - name: Publish as release asset "studio3d"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete studio3d --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create studio3d studio3d.tar.gz -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "3D studio layers" --notes "Pre-rendered set plates and character pose layers (auto-generated)." --prerelease
