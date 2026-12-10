@@ -23,8 +23,9 @@ def build(pack: dict, manifest: dict) -> dict:
     if pack.get("affiliate"):
         parts.append("Some links above are affiliate links. If you buy through them we may earn a commission, "
                      "at no extra cost to you.\n" + "\n".join(f"- {a.get('label', '')}: {a.get('url', '')}" for a in pack["affiliate"]))
-    parts.append("Narrated with a synthetic voice. Visuals are licensed stock, public sources credited above, "
-                 "or original graphics made by The Daily Download.")
+    parts.append("Hosted by Ava and Max, animated characters with synthetic (AI) voices. Visuals are licensed stock, "
+                 "public sources credited above, or original graphics made by The Daily Download. Music and sound "
+                 "effects are original.")
     desc = "\n\n".join(parts)
     if len(desc.encode()) > 5000:
         desc = desc.encode()[:4990].decode(errors="ignore") + "…"

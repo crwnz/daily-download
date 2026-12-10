@@ -154,7 +154,7 @@ def review_markdown(p: dict, results: dict) -> str:
         if r["video_id"]:
             L.append(f"Watch (private): https://studio.youtube.com/video/{r['video_id']}/edit")
         else:
-            L.append("Watch: download the `videos` file from this run's Actions page (YouTube not connected yet).")
+            L.append("Watch: download the `videos` file from this run's Actions page (not uploaded to YouTube).")
         sheet = Path(m.get("sheet") or "")
         if sheet.name:
             L.append(f"![{fmt} scenes](../blob/main/previews/{p['id']}/{sheet.name}?raw=true)")

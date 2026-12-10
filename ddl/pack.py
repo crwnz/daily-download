@@ -12,7 +12,7 @@ from pathlib import Path
 
 import jsonschema
 
-VISUAL_TYPES = ["title", "stat", "quote", "list", "chart", "stock", "image", "timeline", "compare"]
+VISUAL_TYPES = ["title", "stat", "quote", "list", "chart", "stock", "image", "timeline", "compare", "desk"]
 
 SCENE = {
     "type": "object",
@@ -24,6 +24,7 @@ SCENE = {
         "sources": {"type": "array", "items": {"type": "string"}},
         "on_screen_text": {"type": "string"},
         "chapter": {"type": "string"},
+        "host": {"enum": ["ava", "max"]},
         "visual": {
             "type": "object",
             "required": ["type"],
@@ -45,6 +46,8 @@ SCENE = {
                 "left": {"type": "object"}, "right": {"type": "object"},
                 "caption": {"type": "string"},
                 "accent": {"type": "string"},
+                "shot": {"enum": ["single", "two"]},
+                "screen": {"type": "string"},
             },
         },
     },
@@ -131,7 +134,7 @@ def validate(pack: dict) -> list[str]:
             v = sc["visual"]
             need = {"stat": ["value"], "quote": ["quote", "attribution"], "list": ["items"], "chart": ["chart"],
                     "stock": ["query"], "image": ["image_url", "image_license"], "timeline": ["events"],
-                    "compare": ["left", "right"], "title": ["headline"]}[v["type"]]
+                    "compare": ["left", "right"], "title": ["headline"], "desk": []}[v["type"]]
             for k in need:
                 if not v.get(k):
                     errs.append(f"{fmt}/{sc['id']}: {v['type']} visual needs {k!r}")
@@ -141,6 +144,6 @@ def validate(pack: dict) -> list[str]:
         if fmt == "long" and len(set(types)) < 4:
             errs.append(f"long: only {len(set(types))} visual types; use at least 4 so it isn't a slideshow")
         words = sum(len(s["narration"].split()) for s in f["scenes"])
-        if fmt == "short" and words > 160:
-            errs.append(f"short: {words} words is too long for under 60 seconds")
+        if fmt == "short" and words > 125:
+            errs.append(f"short: {words} words is too long; keep Shorts to 85-120 words (30-50 seconds)")
     return errs

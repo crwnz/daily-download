@@ -12,34 +12,187 @@
     "Conflict of interest: Anthropic makes the AI model that drafted this script. Script includes criticism of Anthropic's rollout for balance."
   ],
   "sources": [
-    {"id": "s1", "url": "https://openai.com/index/joint-statement-post-quantum-cryptography", "publisher": "Joint industry statement (OpenAI copy)", "published": "2026-12-02", "primary": true},
-    {"id": "s2", "url": "https://aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning", "publisher": "Al Jazeera", "published": "2026-12-03"},
-    {"id": "s3", "url": "https://siliconangle.com/2026/12/03/tech-giants-ai-labs-back-push-to-accelerate-post-quantum-cryptography-adoption/", "publisher": "SiliconANGLE", "published": "2026-12-03"},
-    {"id": "s4", "url": "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually", "publisher": "MIT Technology Review", "published": "2026-12-01"},
-    {"id": "s5", "url": "https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc", "publisher": "Al Jazeera", "published": "2026-12-01"},
-    {"id": "s6", "url": "https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/", "publisher": "Breaking Defense", "published": "2026-12-02"},
-    {"id": "s7", "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards", "publisher": "NIST", "published": "2024-08-13", "primary": true},
-    {"id": "s8", "url": "https://quantumcomputingreport.com/nist-releases-final-ir-8547-establishing-definitive-post-quantum-cryptography-transition-timeline-and-deprecation-schedules/", "publisher": "Quantum Computing Report (on NIST IR 8547)", "published": "2026-10-28"},
-    {"id": "s9", "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3498776", "publisher": "NSA, CISA and NIST", "published": "2023-08-21", "primary": true}
+    {
+      "id": "s1",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+      "publisher": "Joint industry statement (OpenAI copy)",
+      "published": "2026-12-02",
+      "primary": true
+    },
+    {
+      "id": "s2",
+      "url": "https://aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning",
+      "publisher": "Al Jazeera",
+      "published": "2026-12-03"
+    },
+    {
+      "id": "s3",
+      "url": "https://siliconangle.com/2026/12/03/tech-giants-ai-labs-back-push-to-accelerate-post-quantum-cryptography-adoption/",
+      "publisher": "SiliconANGLE",
+      "published": "2026-12-03"
+    },
+    {
+      "id": "s4",
+      "url": "https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+      "publisher": "MIT Technology Review",
+      "published": "2026-12-01"
+    },
+    {
+      "id": "s5",
+      "url": "https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc",
+      "publisher": "Al Jazeera",
+      "published": "2026-12-01"
+    },
+    {
+      "id": "s6",
+      "url": "https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/",
+      "publisher": "Breaking Defense",
+      "published": "2026-12-02"
+    },
+    {
+      "id": "s7",
+      "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+      "publisher": "NIST",
+      "published": "2024-08-13",
+      "primary": true
+    },
+    {
+      "id": "s8",
+      "url": "https://quantumcomputingreport.com/nist-releases-final-ir-8547-establishing-definitive-post-quantum-cryptography-transition-timeline-and-deprecation-schedules/",
+      "publisher": "Quantum Computing Report (on NIST IR 8547)",
+      "published": "2026-10-28"
+    },
+    {
+      "id": "s9",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3498776",
+      "publisher": "NSA, CISA and NIST",
+      "published": "2023-08-21",
+      "primary": true
+    }
   ],
   "claims": [
-    {"text": "Anthropic said it found an algorithm that solves some math problems underlying ML-KEM and ML-DSA faster than known methods, but only for very large key sizes, with no practical real-world consequence.", "status": "confirmed", "sources": ["s4", "s5"]},
-    {"text": "Anthropic said it used unreleased AI models and published results across four papers.", "status": "reported", "sources": ["s5"]},
-    {"text": "Anthropic called the results a limited signal that weaknesses in structured lattices could be found in the future.", "status": "confirmed", "sources": ["s4", "s5"]},
-    {"text": "A 21-expert Cryptography Incident Review Group described the attack's scale as 'galactic'.", "status": "reported", "sources": ["s4"]},
-    {"text": "Chris Peikert said breaking the encryption this way would need a perfectly efficient galaxy-sized computer.", "status": "reported", "sources": ["s5"]},
-    {"text": "Damien Stehle of PQShield criticised Anthropic's rollout as chaotic.", "status": "reported", "sources": ["s5", "s2"]},
-    {"text": "On Dec 2, 2026 the NSA urged national security system operators to immediately accelerate the move to post-quantum cryptography.", "status": "confirmed", "sources": ["s6", "s2"]},
-    {"text": "The NSA said adversaries are already collecting encrypted information to decrypt once capabilities become available.", "status": "confirmed", "sources": ["s6", "s9"]},
-    {"text": "US agencies said recent advances do not present an immediate and widespread threat to encryption.", "status": "confirmed", "sources": ["s2", "s3"]},
-    {"text": "At least eight companies including Amazon, Apple, Google, Microsoft, OpenAI, Anthropic, Cloudflare and Oracle backed the guidance and urged migration as soon as possible.", "status": "confirmed", "sources": ["s1", "s2", "s3"]},
-    {"text": "Cloudflare moved its post-quantum deadline from 2029 to the end of 2027.", "status": "reported", "sources": ["s3"]},
-    {"text": "NIST finalized FIPS 203, 204 and 205 (ML-KEM, ML-DSA, SLH-DSA) on Aug 13, 2024.", "status": "confirmed", "sources": ["s7"]},
-    {"text": "NIST IR 8547 deprecates RSA and elliptic-curve algorithms after 2030 and disallows them after 2035.", "status": "reported", "sources": ["s8"]},
-    {"text": "Former NSA official Rob Joyce called it a strategic call to arms, not a tactical emergency.", "status": "reported", "sources": ["s6"]}
+    {
+      "text": "Anthropic said it found an algorithm that solves some math problems underlying ML-KEM and ML-DSA faster than known methods, but only for very large key sizes, with no practical real-world consequence.",
+      "status": "confirmed",
+      "sources": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "text": "Anthropic said it used unreleased AI models and published results across four papers.",
+      "status": "reported",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "text": "Anthropic called the results a limited signal that weaknesses in structured lattices could be found in the future.",
+      "status": "confirmed",
+      "sources": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "text": "A 21-expert Cryptography Incident Review Group described the attack's scale as 'galactic'.",
+      "status": "reported",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "text": "Chris Peikert said breaking the encryption this way would need a perfectly efficient galaxy-sized computer.",
+      "status": "reported",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "text": "Damien Stehle of PQShield criticised Anthropic's rollout as chaotic.",
+      "status": "reported",
+      "sources": [
+        "s5",
+        "s2"
+      ]
+    },
+    {
+      "text": "On Dec 2, 2026 the NSA urged national security system operators to immediately accelerate the move to post-quantum cryptography.",
+      "status": "confirmed",
+      "sources": [
+        "s6",
+        "s2"
+      ]
+    },
+    {
+      "text": "The NSA said adversaries are already collecting encrypted information to decrypt once capabilities become available.",
+      "status": "confirmed",
+      "sources": [
+        "s6",
+        "s9"
+      ]
+    },
+    {
+      "text": "US agencies said recent advances do not present an immediate and widespread threat to encryption.",
+      "status": "confirmed",
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "At least eight companies including Amazon, Apple, Google, Microsoft, OpenAI, Anthropic, Cloudflare and Oracle backed the guidance and urged migration as soon as possible.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "Cloudflare moved its post-quantum deadline from 2029 to the end of 2027.",
+      "status": "reported",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "text": "NIST finalized FIPS 203, 204 and 205 (ML-KEM, ML-DSA, SLH-DSA) on Aug 13, 2024.",
+      "status": "confirmed",
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "text": "NIST IR 8547 deprecates RSA and elliptic-curve algorithms after 2030 and disallows them after 2035.",
+      "status": "reported",
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "text": "Former NSA official Rob Joyce called it a strategic call to arms, not a tactical emergency.",
+      "status": "reported",
+      "sources": [
+        "s6"
+      ]
+    }
   ],
-  "pronunciations": {"ML-KEM": "M L Kem", "ML-DSA": "M L D S A", "SLH-DSA": "S L H D S A", "NIST": "nist", "Peikert": "PIE-kert", "Stehle": "STAY-lay", "Cloudflare": "cloud flare", "RSA": "R S A", "NSA": "N S A"},
-  "ai_disclosure": {"contains_synthetic_media": false, "reason": "Synthetic narration only; no realistic depictions of people or events."},
+  "pronunciations": {
+    "ML-KEM": "M L Kem",
+    "ML-DSA": "M L D S A",
+    "SLH-DSA": "S L H D S A",
+    "NIST": "nist",
+    "Peikert": "PIE-kert",
+    "Stehle": "STAY-lay",
+    "Cloudflare": "cloud flare",
+    "RSA": "R S A",
+    "NSA": "N S A"
+  },
+  "ai_disclosure": {
+    "contains_synthetic_media": false,
+    "reason": "Synthetic narration only; no realistic depictions of people or events."
+  },
   "formats": {
     "long": {
       "title_options": [
@@ -48,40 +201,384 @@
         "The Encryption Scare of December 2026, Explained"
       ],
       "description": "In the first week of December 2026, an AI lab published a theoretical attack on the encryption meant to protect us from quantum computers. Then the NSA, and at least eight of the biggest tech companies, told everyone to adopt that same encryption faster. Here's why that isn't a contradiction, what 'harvest now, decrypt later' means, and what changes for you.",
-      "tags": ["post-quantum cryptography", "encryption", "quantum computing", "NSA", "NIST", "AI", "cybersecurity", "ML-KEM"],
-      "thumbnail": {"text": "The crack that made Big Tech hurry"},
+      "tags": [
+        "post-quantum cryptography",
+        "encryption",
+        "quantum computing",
+        "NSA",
+        "NIST",
+        "AI",
+        "cybersecurity",
+        "ML-KEM"
+      ],
+      "thumbnail": {
+        "text": "The crack that made Big Tech hurry"
+      },
       "scenes": [
-        {"id": "l01", "chapter": "The week encryption got weird", "narration": "In the first week of December, an AI lab announced it had found a crack in the encryption that's supposed to protect us from quantum computers.", "sources": ["s4", "s5"], "visual": {"type": "title", "headline": "A crack in tomorrow's encryption", "caption": "December 2026"}},
-        {"id": "l02", "narration": "Two days later, the NSA and some of the biggest names in tech told everyone to switch to that exact encryption. And to do it faster.", "sources": ["s1", "s6"], "visual": {"type": "compare", "left": {"title": "December 1", "points": ["AI lab finds a theoretical attack", "on post-quantum encryption"]}, "right": {"title": "December 2 and 3", "points": ["NSA: move to it immediately", "Big Tech: as soon as possible"]}}},
-        {"id": "l03", "narration": "That sounds backwards. It isn't. And the reason why tells you a lot about what's actually protecting your bank login, your messages, and every website you visit.", "visual": {"type": "stock", "query": "person using smartphone banking app close up", "fallback_queries": ["laptop login screen", "hands typing on laptop at night"], "caption": "What's really at stake"}},
-        {"id": "l04", "chapter": "The lock on the internet", "narration": "Start with the lock most of the internet uses today. It's built on math like RSA and elliptic curves: problems that are easy to set up and practically impossible for normal computers to undo.", "visual": {"type": "stock", "query": "data center server racks blue light", "fallback_queries": ["network cables server room", "fiber optic cables"], "caption": "Today's encryption: RSA and elliptic curves"}},
-        {"id": "l05", "narration": "The problem is quantum computers. A big enough one could undo that math. NIST has warned they could break the encryption that protects just about everything we do online.", "sources": ["s7"], "visual": {"type": "quote", "quote": "Could break the current encryption that provides security and privacy for just about everything we do online", "attribution": "NIST, August 2024"}},
-        {"id": "l06", "narration": "Nobody has a quantum computer that can do that yet. So why the rush? Because of a strategy security agencies have been warning about for years.", "visual": {"type": "stock", "query": "quantum computer chandelier cryostat", "fallback_queries": ["laboratory cold equipment", "physics laboratory"], "caption": "Not built yet"}},
-        {"id": "l07", "chapter": "Harvest now, decrypt later", "narration": "It's called harvest now, decrypt later. In the NSA's words this week: adversaries are already collecting encrypted information, to decrypt once the capabilities become available.", "sources": ["s6", "s9"], "visual": {"type": "quote", "quote": "Adversaries are already collecting encrypted information to decrypt once the capabilities become available.", "attribution": "NSA, December 2026"}},
-        {"id": "l08", "narration": "So anything that has to stay secret for ten or twenty years, like medical records, state secrets, or trade secrets, is at risk the day it's sent, not the day the quantum computer arrives.", "visual": {"type": "list", "headline": "Secrets with a long shelf life", "items": ["Medical records", "Government secrets", "Business plans and trade secrets"]}},
-        {"id": "l09", "chapter": "The new lock", "narration": "That's why NIST finalized three new standards back in August twenty twenty four. ML-KEM for encryption, and ML-DSA and SLH-DSA for digital signatures. Most of them are built on math called lattices.", "sources": ["s7"], "visual": {"type": "timeline", "events": [{"date": "Aug 2024", "text": "NIST finalizes ML-KEM, ML-DSA, SLH-DSA"}, {"date": "Oct 2026", "text": "NIST sets the phase-out schedule"}, {"date": "Dec 2026", "text": "NSA: accelerate now"}]}},
-        {"id": "l10", "narration": "And NIST's transition plan says the old algorithms get deprecated after twenty thirty and disallowed after twenty thirty five.", "sources": ["s8"], "visual": {"type": "stat", "value": "2035", "label": "RSA and elliptic curves disallowed under NIST's transition plan"}},
-        {"id": "l11", "chapter": "What the AI actually found", "narration": "Now, the scare. Anthropic said its unreleased AI models found a faster way to solve some of the lattice problems underneath ML-KEM and ML-DSA.", "sources": ["s4", "s5"], "visual": {"type": "stock", "query": "abstract geometric lattice grid", "fallback_queries": ["mathematics chalkboard equations", "abstract network grid"], "caption": "The lattice problems behind the new standards"}},
-        {"id": "l12", "narration": "But there's a catch the size of a galaxy. The speedup only works on keys far larger than anyone uses. A panel of twenty one cryptographers called the attack's scale galactic.", "sources": ["s4"], "visual": {"type": "stat", "value": "21", "label": "cryptographers who reviewed it and called the attack's scale 'galactic'"}},
-        {"id": "l13", "narration": "Cryptographer Chris Peikert put it more vividly: you'd need a perfectly efficient computer the size of a galaxy. Anthropic itself said there's no practical, real world consequence, and that it still rates these standards among the strongest available.", "sources": ["s5", "s4"], "visual": {"type": "stock", "query": "galaxy stars night sky milky way", "fallback_queries": ["starry night sky", "space nebula"], "caption": "A galaxy-sized computer"}},
-        {"id": "l14", "narration": "Not everyone loved how it was handled. Damien Stehle of the encryption firm PQShield called the rollout chaotic, after days of online rumors that AI had broken encryption outright.", "sources": ["s5", "s2"], "visual": {"type": "quote", "quote": "Chaotic", "attribution": "Damien Stehle, PQShield, on how the findings were rolled out"}},
-        {"id": "l15", "chapter": "Why switch faster", "narration": "So why switch faster? Because the old lock is the one with the real, known weakness. A big enough quantum computer breaks RSA with far less effort than this new attack would need on lattices.", "sources": ["s4"], "visual": {"type": "compare", "left": {"title": "Old lock: RSA, elliptic curves", "points": ["Known quantum attack", "Data being harvested now"]}, "right": {"title": "New lock: ML-KEM, ML-DSA", "points": ["Theoretical dent only", "Needs galaxy-scale computing"]}}},
-        {"id": "l16", "narration": "The other signal is speed. If AI can turn up new math against encryption in weeks, the safest move is to stop leaning on the systems we already know are vulnerable.", "visual": {"type": "title", "headline": "AI is speeding up codebreaking research"}},
-        {"id": "l17", "narration": "That's the case the agencies made. They said this isn't an immediate, widespread threat to encryption, but the upgrade can't wait. Former NSA official Rob Joyce called it a strategic call to arms, not a tactical emergency.", "sources": ["s2", "s3", "s6"], "visual": {"type": "quote", "quote": "This is a strategic call to arms. It is not a tactical emergency.", "attribution": "Rob Joyce, former NSA official"}},
-        {"id": "l18", "chapter": "What changes for you", "narration": "And companies are moving. Cloudflare, which sits in front of a huge share of websites, reportedly pulled its post quantum deadline forward from twenty twenty nine to the end of twenty twenty seven.", "sources": ["s3"], "visual": {"type": "timeline", "events": [{"date": "2029", "text": "Cloudflare's original target"}, {"date": "End of 2027", "text": "New target, as reported"}]}},
-        {"id": "l19", "narration": "For you, mostly nothing to do except keep your browser, phone, and apps updated. The new encryption arrives quietly through those updates.", "visual": {"type": "list", "headline": "What you can do", "items": ["Keep your browser updated", "Keep your phone updated", "Update the apps you trust with secrets"]}},
-        {"id": "l20", "narration": "The bigger story is that AI just became a serious codebreaking tool, and the internet's lock is being changed while we watch. This time, the warning came early. The question is whether everyone moves before it's needed.", "visual": {"type": "stock", "query": "city skyline at night network lights", "fallback_queries": ["city lights timelapse night", "earth at night from space"], "caption": "The lock is changing"}}
+        {
+          "id": "l01",
+          "chapter": "The week encryption got weird",
+          "narration": "In the first week of December, an AI lab announced it had found a crack in the encryption that's supposed to protect us from quantum computers.",
+          "sources": [
+            "s4",
+            "s5"
+          ],
+          "visual": {
+            "type": "title",
+            "headline": "A crack in tomorrow's encryption",
+            "caption": "December 2026"
+          }
+        },
+        {
+          "id": "l02",
+          "narration": "Two days later, the NSA and some of the biggest names in tech told everyone to switch to that exact encryption. And to do it faster.",
+          "sources": [
+            "s1",
+            "s6"
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "December 1",
+              "points": [
+                "AI lab finds a theoretical attack",
+                "on post-quantum encryption"
+              ]
+            },
+            "right": {
+              "title": "December 2 and 3",
+              "points": [
+                "NSA: move to it immediately",
+                "Big Tech: as soon as possible"
+              ]
+            }
+          }
+        },
+        {
+          "id": "l03",
+          "narration": "That sounds backwards. It isn't. And the reason why tells you a lot about what's actually protecting your bank login, your messages, and every website you visit.",
+          "visual": {
+            "type": "desk",
+            "shot": "single",
+            "screen": "Cracked, so switch faster?"
+          }
+        },
+        {
+          "id": "l04",
+          "chapter": "The lock on the internet",
+          "narration": "Start with the lock most of the internet uses today. It's built on math like RSA and elliptic curves: problems that are easy to set up and practically impossible for normal computers to undo.",
+          "visual": {
+            "type": "stock",
+            "query": "data center server racks blue light",
+            "fallback_queries": [
+              "network cables server room",
+              "fiber optic cables"
+            ],
+            "caption": "Today's encryption: RSA and elliptic curves"
+          }
+        },
+        {
+          "id": "l05",
+          "narration": "The problem is quantum computers. A big enough one could undo that math. NIST has warned they could break the encryption that protects just about everything we do online.",
+          "sources": [
+            "s7"
+          ],
+          "visual": {
+            "type": "quote",
+            "quote": "Could break the current encryption that provides security and privacy for just about everything we do online",
+            "attribution": "NIST, August 2024"
+          }
+        },
+        {
+          "id": "l06",
+          "narration": "Nobody has a quantum computer that can do that yet. So why the rush? Because of a strategy security agencies have been warning about for years.",
+          "visual": {
+            "type": "desk",
+            "shot": "two"
+          }
+        },
+        {
+          "id": "l07",
+          "chapter": "Harvest now, decrypt later",
+          "narration": "It's called harvest now, decrypt later. In the NSA's words this week: adversaries are already collecting encrypted information, to decrypt once the capabilities become available.",
+          "sources": [
+            "s6",
+            "s9"
+          ],
+          "visual": {
+            "type": "quote",
+            "quote": "Adversaries are already collecting encrypted information to decrypt once the capabilities become available.",
+            "attribution": "NSA, December 2026"
+          }
+        },
+        {
+          "id": "l08",
+          "narration": "So anything that has to stay secret for ten or twenty years, like medical records, state secrets, or trade secrets, is at risk the day it's sent, not the day the quantum computer arrives.",
+          "visual": {
+            "type": "list",
+            "headline": "Secrets with a long shelf life",
+            "items": [
+              "Medical records",
+              "Government secrets",
+              "Business plans and trade secrets"
+            ]
+          }
+        },
+        {
+          "id": "l09",
+          "chapter": "The new lock",
+          "narration": "That's why NIST finalized three new standards back in August twenty twenty four. ML-KEM for encryption, and ML-DSA and SLH-DSA for digital signatures. Most of them are built on math called lattices.",
+          "sources": [
+            "s7"
+          ],
+          "visual": {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Aug 2024",
+                "text": "NIST finalizes ML-KEM, ML-DSA, SLH-DSA"
+              },
+              {
+                "date": "Oct 2026",
+                "text": "NIST sets the phase-out schedule"
+              },
+              {
+                "date": "Dec 2026",
+                "text": "NSA: accelerate now"
+              }
+            ]
+          }
+        },
+        {
+          "id": "l10",
+          "narration": "And NIST's transition plan says the old algorithms get deprecated after twenty thirty and disallowed after twenty thirty five.",
+          "sources": [
+            "s8"
+          ],
+          "visual": {
+            "type": "stat",
+            "value": "2035",
+            "label": "RSA and elliptic curves disallowed under NIST's transition plan"
+          }
+        },
+        {
+          "id": "l11",
+          "chapter": "What the AI actually found",
+          "narration": "Now, the scare. Anthropic said its unreleased AI models found a faster way to solve some of the lattice problems underneath ML-KEM and ML-DSA.",
+          "sources": [
+            "s4",
+            "s5"
+          ],
+          "visual": {
+            "type": "stock",
+            "query": "abstract geometric lattice grid",
+            "fallback_queries": [
+              "mathematics chalkboard equations",
+              "abstract network grid"
+            ],
+            "caption": "The lattice problems behind the new standards"
+          }
+        },
+        {
+          "id": "l12",
+          "narration": "But there's a catch the size of a galaxy. The speedup only works on keys far larger than anyone uses. A panel of twenty one cryptographers called the attack's scale galactic.",
+          "sources": [
+            "s4"
+          ],
+          "visual": {
+            "type": "stat",
+            "value": "21",
+            "label": "cryptographers who reviewed it and called the attack's scale 'galactic'"
+          }
+        },
+        {
+          "id": "l13",
+          "narration": "Cryptographer Chris Peikert put it more vividly: you'd need a perfectly efficient computer the size of a galaxy. Anthropic itself said there's no practical, real world consequence, and that it still rates these standards among the strongest available.",
+          "sources": [
+            "s5",
+            "s4"
+          ],
+          "visual": {
+            "type": "desk",
+            "shot": "single",
+            "screen": "\"A galaxy-sized computer\""
+          }
+        },
+        {
+          "id": "l14",
+          "narration": "Not everyone loved how it was handled. Damien Stehle of the encryption firm PQShield called the rollout chaotic, after days of online rumors that AI had broken encryption outright.",
+          "sources": [
+            "s5",
+            "s2"
+          ],
+          "visual": {
+            "type": "quote",
+            "quote": "Chaotic",
+            "attribution": "Damien Stehle, PQShield, on how the findings were rolled out"
+          }
+        },
+        {
+          "id": "l15",
+          "chapter": "Why switch faster",
+          "narration": "So why switch faster? Because the old lock is the one with the real, known weakness. A big enough quantum computer breaks RSA with far less effort than this new attack would need on lattices.",
+          "sources": [
+            "s4"
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "Old lock: RSA, elliptic curves",
+              "points": [
+                "Known quantum attack",
+                "Data being harvested now"
+              ]
+            },
+            "right": {
+              "title": "New lock: ML-KEM, ML-DSA",
+              "points": [
+                "Theoretical dent only",
+                "Needs galaxy-scale computing"
+              ]
+            }
+          }
+        },
+        {
+          "id": "l16",
+          "narration": "The other signal is speed. If AI can turn up new math against encryption in weeks, the safest move is to stop leaning on the systems we already know are vulnerable.",
+          "visual": {
+            "type": "title",
+            "headline": "AI is speeding up codebreaking research"
+          }
+        },
+        {
+          "id": "l17",
+          "narration": "That's the case the agencies made. They said this isn't an immediate, widespread threat to encryption, but the upgrade can't wait. Former NSA official Rob Joyce called it a strategic call to arms, not a tactical emergency.",
+          "sources": [
+            "s2",
+            "s3",
+            "s6"
+          ],
+          "visual": {
+            "type": "quote",
+            "quote": "This is a strategic call to arms. It is not a tactical emergency.",
+            "attribution": "Rob Joyce, former NSA official"
+          }
+        },
+        {
+          "id": "l18",
+          "chapter": "What changes for you",
+          "narration": "And companies are moving. Cloudflare, which sits in front of a huge share of websites, reportedly pulled its post quantum deadline forward from twenty twenty nine to the end of twenty twenty seven.",
+          "sources": [
+            "s3"
+          ],
+          "visual": {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "2029",
+                "text": "Cloudflare's original target"
+              },
+              {
+                "date": "End of 2027",
+                "text": "New target, as reported"
+              }
+            ]
+          }
+        },
+        {
+          "id": "l19",
+          "narration": "For you, mostly nothing to do except keep your browser, phone, and apps updated. The new encryption arrives quietly through those updates.",
+          "visual": {
+            "type": "list",
+            "headline": "What you can do",
+            "items": [
+              "Keep your browser updated",
+              "Keep your phone updated",
+              "Update the apps you trust with secrets"
+            ]
+          }
+        },
+        {
+          "id": "l20",
+          "narration": "The bigger story is that AI just became a serious codebreaking tool, and the internet's lock is being changed while we watch. This time, the warning came early. The question is whether everyone moves before it's needed.",
+          "visual": {
+            "type": "desk",
+            "shot": "two"
+          }
+        }
       ]
     },
     "short": {
-      "title_options": ["AI Found a Crack in Tomorrow's Encryption. So Why Is Everyone Switching to It?"],
+      "title_options": [
+        "AI Found a Crack in Tomorrow's Encryption. So Why Is Everyone Switching to It?"
+      ],
       "description": "An AI lab found a theoretical attack on post-quantum encryption. The NSA and Big Tech said: adopt it faster. Here's why. Sources in the full video's description.",
-      "tags": ["encryption", "quantum computing", "AI", "shorts"],
+      "tags": [
+        "encryption",
+        "quantum computing",
+        "AI",
+        "shorts"
+      ],
       "scenes": [
-        {"id": "h01", "narration": "An AI just found a crack in the encryption meant to stop quantum computers. So why did the NSA tell everyone to switch to it faster?", "sources": ["s4", "s6"], "visual": {"type": "title", "headline": "A crack in tomorrow's encryption"}},
-        {"id": "h02", "narration": "Because the crack is galactic. It only works on keys far bigger than anyone uses, on a computer the size of a galaxy.", "sources": ["s4", "s5"], "visual": {"type": "stock", "query": "galaxy stars milky way", "fallback_queries": ["starry night sky"], "caption": "Galaxy-sized"}},
-        {"id": "h03", "narration": "Meanwhile today's encryption has a known quantum weakness, and the NSA says adversaries are already collecting encrypted data to unlock later.", "sources": ["s6"], "visual": {"type": "quote", "quote": "Adversaries are already collecting encrypted information.", "attribution": "NSA"}},
-        {"id": "h04", "narration": "So the new lock, with one tiny dent, still beats the old lock with a known key. Keep your devices updated.", "visual": {"type": "compare", "left": {"title": "Old lock", "points": ["Known weakness"]}, "right": {"title": "New lock", "points": ["Tiny dent"]}}}
+        {
+          "id": "h01",
+          "narration": "An AI just found a crack in the encryption meant to stop quantum computers. So why did the NSA tell everyone to switch to it faster?",
+          "sources": [
+            "s4",
+            "s6"
+          ],
+          "visual": {
+            "type": "title",
+            "headline": "A crack in tomorrow's encryption"
+          }
+        },
+        {
+          "id": "h02",
+          "narration": "Because the crack is galactic. It only works on keys far bigger than anyone uses, on a computer the size of a galaxy.",
+          "sources": [
+            "s4",
+            "s5"
+          ],
+          "visual": {
+            "type": "stock",
+            "query": "galaxy stars milky way",
+            "fallback_queries": [
+              "starry night sky"
+            ],
+            "caption": "Galaxy-sized"
+          }
+        },
+        {
+          "id": "h03",
+          "narration": "Meanwhile today's encryption has a known quantum weakness, and the NSA says adversaries are already collecting encrypted data to unlock later.",
+          "sources": [
+            "s6"
+          ],
+          "visual": {
+            "type": "quote",
+            "quote": "Adversaries are already collecting encrypted information.",
+            "attribution": "NSA"
+          }
+        },
+        {
+          "id": "h04",
+          "narration": "So the new lock, with one tiny dent, still beats the old lock with a known key. Keep your devices updated.",
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "Old lock",
+              "points": [
+                "Known weakness"
+              ]
+            },
+            "right": {
+              "title": "New lock",
+              "points": [
+                "Tiny dent"
+              ]
+            }
+          }
+        }
       ]
     }
   }
