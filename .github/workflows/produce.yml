@@ -36,7 +36,9 @@ jobs:
       - id: run
         env:
           STORIES: ${{ github.event.inputs.stories }}
-        run: python -m ddl.cli produce $STORIES || echo "some_failed=true" >> "$GITHUB_OUTPUT"
+          # test renders from other branches never upload to YouTube
+          NO_UPLOAD: ${{ github.ref != 'refs/heads/main' && '--no-upload' || '' }}
+        run: python -m ddl.cli produce $NO_UPLOAD $STORIES || echo "some_failed=true" >> "$GITHUB_OUTPUT"
       - name: Keep the videos for 14 days (download from this run's page)
         uses: actions/upload-artifact@v4
         with:

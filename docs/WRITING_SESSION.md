@@ -16,9 +16,21 @@ Each run:
    Never invent facts, quotes or sources. Do not copy article wording.
 4. Write `stories/<yyyy-mm-dd>-<slug>/pack.json` following `ddl/pack.py` and the example in
    `tests/fixtures/pipeline-test-pack.json`:
-   * Long: 6-9 minutes. The voice reads about 135 words a minute, so write 850-1,200 words, hook in the first 10 seconds, context, what happened,
-     why people care, what's next, a satisfying ending. No "smash that subscribe".
-   * Short: written separately, 90-140 words, immediate hook, one idea, strong last line.
+   * Long: 8-12 minutes (8+ unlocks mid-roll ads). The voices read about 135 words a minute, so write
+     1,050-1,500 words: hook in the first 10 seconds, context, what happened, why people care, what's next,
+     a satisfying ending. No "smash that subscribe". The renderer adds the network intro before scene 1
+     and the hosts' sign-off after the last scene; don't write those.
+   * Short: written separately, 85-120 words (30-50 seconds), immediate hook in the first sentence, one idea,
+     strong last line. The renderer adds a 2-second "follow" outro. The top half shows the story, the
+     bottom half a satisfying loop, captions sit on the seam.
+   * Hosts: Ava (woman) and Max (man), animated co-hosts in DD glasses at a news desk. Set `"host": "ava"`
+     or `"max"` on a scene to choose who reads it; by default long videos alternate scene by scene and each
+     Short has one host. Write it like two people sharing a desk: short hand-offs, the other host can react
+     or ask the question the viewer is thinking. Never invent opinions for them about real people.
+   * `desk` visual: the speaking host on camera at the desk. `"shot": "single"` (with optional `"screen"`
+     text on the monitor beside them) or `"shot": "two"` (both hosts). Open long videos with a desk scene,
+     use one every 4-6 scenes as a breather, and never more than 2 in a row. Off-desk scenes show the
+     speaking host in a small circle in the corner.
    * One visual per scene, chosen for what that sentence says. Use at least 5 visual types in a long
      video; never more than 2 of the same type in a row. Use `stat`/`chart`/`quote` only with sources.
    * `stock` queries describe concrete footage ("data center server racks", not "technology").

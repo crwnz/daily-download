@@ -100,7 +100,8 @@ def check_story(pack: dict, manifest: dict, recent_sequences: list[list[str]] | 
         r.append(("fail", "research confidence is low"))
 
     # Variety: not a slideshow, not a copy of recent videos.
-    types = [s["type"] for s in scenes]
+    story = [s for s in scenes if s["id"] not in ("intro", "satisfying") and not str(s["id"]).startswith("outro")]
+    types = [s["type"] for s in story]
     run = max((len(list(g)) for _, g in __import__("itertools").groupby(types)), default=0)
     if run > 2:
         r.append(("fail", f"{run} scenes in a row use the same visual type"))

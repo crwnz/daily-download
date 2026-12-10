@@ -11,7 +11,38 @@ def test_captions_highlight_each_word(tmp_path):
     out = tmp_path / "c.ass"
     compose.write_captions(words, out, "short", (124, 240, 190))
     text = out.read_text()
-    assert text.count("Dialogue:") == 2 and "\\k" in text and "ONE" in text
+    # one event per word; the spoken word is highlighted and enlarged, each line pops in
+    assert text.count("Dialogue:") == 6 and "\\fscx116" in text and "ONE" in text
+    assert text.count("\\t(0,90") == 2
+
+
+def test_plan_adds_intro_outro_and_hosts(pack):
+    long = compose.plan_scenes(pack, "long") if "long" in pack["formats"] else None
+    if long:
+        assert long[0]["id"] == "intro" and long[-1]["id"].startswith("outro")
+        assert {s["host"] for s in long[1:-2]} <= {"ava", "max"}
+    short = compose.plan_scenes(pack, "short")
+    assert short[-1]["id"].startswith("outro") and len({s["host"] for s in short}) == 1
+
+
+def test_hosts_and_studio_draw():
+    from ddl.render.studio import Studio, sting
+
+    class Lip:
+        def at(self, t):
+            return 0.7, "o", 1
+    st = Studio((1080, 960))
+    assert st.shot(0.5, "ava", Lip(), "two").size == (1080, 960)
+    assert st.pip(0.5, "max", Lip(), 200).size == (200, 200)
+    assert sting((1920, 1080), 1.0, 3.6).size == (1920, 1080)
+
+
+def test_music_is_generated(tmp_path):
+    import wave
+    from ddl import music
+    bed, sfx = music.build_tracks(tmp_path, 20, seed=1, sting_at=0, cuts=[5, 10], button_at=18)
+    with wave.open(str(bed)) as w:
+        assert w.getnframes() / w.getframerate() >= 20
 
 
 def test_chapters_rules():
