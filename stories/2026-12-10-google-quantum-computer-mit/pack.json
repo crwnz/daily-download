@@ -1,0 +1,214 @@
+{
+  "id": "2026-12-10-google-quantum-computer-mit",
+  "series": "sixty_second",
+  "pillar": "ai_tech",
+  "topic": "Google Quantum AI signs its first commercial on-premises deal: a dedicated quantum computer on MIT's campus",
+  "why_now": "Google announced the multi-year agreement with MIT on Dec 9, 2026.",
+  "angle": "Quantum computers are starting to move out of the companies that build them and into the places that use them.",
+  "confidence": "high",
+  "unresolved": [
+    "Financial terms were not disclosed.",
+    "Google did not name the processor; it says the newest available superconducting chip."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
+      "publisher": "Google (Hartmut Neven, Google Quantum AI)",
+      "published": "2026-12-09",
+      "primary": true
+    },
+    {
+      "id": "s2",
+      "url": "https://interestingengineering.com/science/google-commercial-quantum-computer-mit-2028",
+      "publisher": "Interesting Engineering",
+      "published": "2026-12-09"
+    },
+    {
+      "id": "s3",
+      "url": "https://news.mit.edu/2026/new-laboratory-aims-to-advance-quantum-research-nation-0528",
+      "publisher": "MIT News",
+      "published": "2026-05-28",
+      "primary": true
+    }
+  ],
+  "claims": [
+    {
+      "text": "Google Quantum AI signed its first commercial on-premises quantum computing agreement, with MIT.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Google will build, deploy, operate and support a dedicated quantum computer at MIT's Quantum Systems Laboratory in Cambridge, Massachusetts, under a multi-year deal.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "The system will use Google's newest available superconducting processor and allows future upgrades.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Installation begins in 2027.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Financial terms were not disclosed.",
+      "status": "reported",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "text": "Planned uses include simulating physics and molecules, testing error correction and algorithms, and training students and researchers across Massachusetts.",
+      "status": "confirmed",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "MIT announced the Quantum Systems Laboratory in May 2026 with $25 million from Massachusetts.",
+      "status": "confirmed",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "text": "Quantum computers are starting to move into the institutions that use them.",
+      "status": "opinion",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "pronunciations": {
+    "MIT": "M I T",
+    "qubit": "KYOO-bit"
+  },
+  "ai_disclosure": {
+    "contains_synthetic_media": false,
+    "reason": "Synthetic narration and animated hosts only; no realistic depictions of people or events."
+  },
+  "formats": {
+    "short": {
+      "title_options": [
+        "Google is putting a quantum computer on MIT's campus",
+        "Google just sold its first on-site quantum computer, to MIT",
+        "Why MIT is getting its own Google quantum computer"
+      ],
+      "description": "Google Quantum AI signed its first commercial on-premises quantum computing deal: a dedicated system at MIT's new Quantum Systems Laboratory, with installation starting in 2027. Sources: Google, MIT News, Interesting Engineering.",
+      "tags": [
+        "quantum computing",
+        "Google",
+        "MIT",
+        "science",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "id": "q01",
+          "host": "ava",
+          "narration": "For the first time, Google is installing one of its quantum computers on a customer's campus.",
+          "visual": {
+            "type": "title",
+            "headline": "A Google quantum computer, at MIT"
+          },
+          "sources": [
+            "s1"
+          ]
+        },
+        {
+          "id": "q02",
+          "host": "ava",
+          "narration": "Google Quantum AI signed a multi-year deal with MIT to build, run and maintain a dedicated machine at MIT's new Quantum Systems Laboratory in Cambridge.",
+          "visual": {
+            "type": "stock",
+            "query": "quantum computer chandelier cryostat gold",
+            "fallback_queries": [
+              "laboratory scientist cleanroom",
+              "physics lab equipment"
+            ],
+            "caption": "First on-premises deal"
+          },
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "id": "q03",
+          "host": "ava",
+          "narration": "It gets Google's newest superconducting chip, with room for upgrades. Installation starts in 2027, and the price wasn't disclosed.",
+          "visual": {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "May 2026",
+                "text": "MIT announces the lab"
+              },
+              {
+                "date": "Dec 2026",
+                "text": "Google deal signed"
+              },
+              {
+                "date": "2027",
+                "text": "Installation begins"
+              }
+            ]
+          },
+          "sources": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "id": "q04",
+          "host": "ava",
+          "narration": "MIT plans to use it to simulate physics and molecules, test error correction, and train students and researchers across Massachusetts.",
+          "visual": {
+            "type": "list",
+            "headline": "What MIT will do with it",
+            "items": [
+              "Simulate physics and molecules",
+              "Test error correction",
+              "Train students and researchers"
+            ]
+          },
+          "sources": [
+            "s1"
+          ]
+        },
+        {
+          "id": "q05",
+          "host": "ava",
+          "narration": "Why it matters: quantum computers are starting to leave the companies that build them, and move into the places that use them.",
+          "visual": {
+            "type": "stock",
+            "query": "university campus building aerial",
+            "fallback_queries": [
+              "students walking on campus",
+              "college lecture hall"
+            ]
+          },
+          "sources": [
+            "s1"
+          ]
+        }
+      ]
+    }
+  }
+}
