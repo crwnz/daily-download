@@ -48,9 +48,11 @@ def load_audio(path: Path) -> np.ndarray:
 
 
 def voice_file(key: str, part: str) -> Path | None:
-    for p in (ROOT / "voices" / "cast" / f"{key}_{part}.mp3", ROOT / "voices" / "design" / f"{key}.mp3"):
-        if p.exists():
-            return p
+    for d, name in (("cast", f"{key}_{part}"), ("design", key)):
+        for ext in ("mp3", "wav"):
+            p = ROOT / "voices" / d / f"{name}.{ext}"
+            if p.exists():
+                return p
     return None
 
 
