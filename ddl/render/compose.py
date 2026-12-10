@@ -170,6 +170,7 @@ def render_format(pack: dict, fmt: str, work: Path, out_dir: Path, *, pillar=Non
     scenes = plan_scenes(pack, fmt)
 
     # 1. Voice, per scene, in the speaking host's voice (cached, so re-takes only regenerate changed lines)
+    (work / "voice").mkdir(parents=True, exist_ok=True)
     wavs = []
     for sc in scenes:
         if sc.get("sting"):
