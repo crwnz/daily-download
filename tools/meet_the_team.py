@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -54,6 +55,13 @@ def voice_file(key: str, part: str) -> Path | None:
             if p.exists():
                 return p
     return None
+
+
+def spoken(text: str) -> str:
+    """The words as performed (tags become cues in tools/cast_voices.py), so captions match the audio."""
+    text = re.sub(r"\[laugh\]", "Heh heh.", text, flags=re.I)
+    text = re.sub(r"\[gasp\]", "Oh!", text, flags=re.I)
+    return re.sub(r"\s+", " ", re.sub(r"\[[^\]]+\]", "", text)).strip()
 
 
 def ease(x):
@@ -156,7 +164,7 @@ def build(fmt: str, out: Path, limit: int | None = None):
     for k in keys:
         a = load_audio(voice_file(k, part))
         dur = len(a) / SR
-        w = align.estimate(CAST[k][part], dur)
+        w = align.estimate(spoken(CAST[k][part]), dur)
         lip = Lipsync(a, SR, w, FPS)
         segs.append({"key": k, "start": t, "end": t + dur + GAP, "lip": lip})
         narr.append((t, a))

@@ -39,6 +39,10 @@ def design(keys):
 
 def _sentences(text: str) -> list[str]:
     import re
+    # classic Chatterbox has no paralinguistic tags: say them as words instead of reading the brackets
+    text = re.sub(r"\[laugh\]", "Heh heh.", text, flags=re.I)
+    text = re.sub(r"\[gasp\]", "Oh!", text, flags=re.I)
+    text = re.sub(r"\[[^\]]+\]", "", text)
     parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", text) if p.strip()]
     out = []
     for p in parts:                      # glue very short bits ("ORDER!") onto the next sentence
