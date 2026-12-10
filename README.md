@@ -16,6 +16,7 @@ Nothing goes public until you approve it.
 | You watch it in YouTube Studio and comment `/approve` on the issue | you, on GitHub (phone works) | free |
 | Publish or schedule | GitHub Actions `Approve or reject` | free |
 | Analytics at 24h / 72h / 7 days | GitHub Actions `Analytics` | free |
+| Agent Town dashboard: every worker's status, activity, views by platform ([docs](docs/DASHBOARD.md)) | GitHub Actions `Agent Town` → Cloudflare Pages | free |
 
 ## Folders
 
@@ -35,6 +36,7 @@ ddl/           the Python package
 stories/       one folder per story, each with pack.json (written by the writing session)
 state/         SQLite database + current shortlist (committed by the workflows; this is the backup)
 assets/music/  music beds you add (YouTube Audio Library), one is picked per video
+dashboard/     Agent Town page template + fonts/logo (built by ddl/dashboard.py)
 docs/          setup guide, writing-session instructions, adding sources
 tests/         `python -m pytest -q`
 ```
