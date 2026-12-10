@@ -1,0 +1,224 @@
+{
+  "id": "2026-12-10-rivian-claude-gpt-live",
+  "series": "sixty_second",
+  "pillar": "ai_tech",
+  "topic": "Rivian is putting OpenAI's GPT-Live and Anthropic's Claude into its in-car assistant, with route-timed Starbucks orders",
+  "why_now": "Announced at Rivian's Autonomy & AI Day on Dec 9, 2026.",
+  "angle": "Two rival AI labs in one car, each doing a different job, and the honest catch: it's planned for 2027, not shipping today.",
+  "confidence": "medium",
+  "unresolved": [
+    "The Claude, GPT-Live and Starbucks details trace mainly to The Verge's report; no Rivian, OpenAI or Anthropic page with those details was reachable. Labelled reported.",
+    "RAP1 volume production is reported by The Brief and others citing Rivian; not independently confirmed.",
+    "Conflict of interest: Anthropic makes the AI model that drafted this script. Script stays factual and names the 2027 caveat."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://www.theverge.com/transportation/1052679/rivian-openai-anthropic-ai-rap1-chip-production",
+      "publisher": "The Verge",
+      "published": "2026-12-09"
+    },
+    {
+      "id": "s2",
+      "url": "https://teslanorth.com/2026/12/09/rivian-assistant-claude-openai-starbucks/",
+      "publisher": "TeslaNorth",
+      "published": "2026-12-09"
+    },
+    {
+      "id": "s3",
+      "url": "https://www.thebrief.news/en/standard/article/52007/rivian-puts-openai-and-anthropic-models-in-its-cars-and-ships-its-own-autonomy-chip",
+      "publisher": "The Brief",
+      "published": "2026-12-09"
+    },
+    {
+      "id": "s4",
+      "url": "https://rivian.com/newsroom/article/2026-rivian-autonomy-and-ai-day",
+      "publisher": "Rivian newsroom",
+      "published": "2026-12-09",
+      "primary": true
+    }
+  ],
+  "claims": [
+    {
+      "text": "Rivian held its Autonomy & AI Day on Dec 9, 2026.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "text": "Rivian said it will integrate OpenAI's GPT-Live voice model and Anthropic's Claude into its in-car assistant.",
+      "status": "reported",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "GPT-Live handles natural conversation; Claude handles tasks such as summarizing and sending work messages and adding groceries to a pickup cart.",
+      "status": "reported",
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "Drivers can order Starbucks by voice; the assistant picks a store on the route and times the order to the estimated arrival.",
+      "status": "reported",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "Rivian's RAP1 autonomy chip has entered volume production.",
+      "status": "reported",
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "text": "Assistant updates are planned for 2027; Rivian gave no firm date for Claude or Starbucks.",
+      "status": "reported",
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    }
+  ],
+  "pronunciations": {
+    "Rivian": "RIV-ee-an",
+    "RAP1": "rap one",
+    "GPT-Live": "G P T live",
+    "Anthropic": "an-THROP-ik"
+  },
+  "ai_disclosure": {
+    "contains_synthetic_media": false,
+    "reason": "Synthetic narration and animated hosts only; no realistic depictions of people or events."
+  },
+  "formats": {
+    "short": {
+      "title_options": [
+        "Rivian is putting ChatGPT's voice and Claude in the same car",
+        "Your Rivian could soon time your Starbucks order to your arrival",
+        "Why Rivian picked two rival AI labs for one assistant"
+      ],
+      "description": "At its Autonomy & AI Day, Rivian said OpenAI's GPT-Live and Anthropic's Claude are coming to its in-car assistant, plus Starbucks orders timed to your route. The catch: it's planned for 2027. Sources: The Verge, TeslaNorth, The Brief.",
+      "tags": [
+        "Rivian",
+        "AI",
+        "Claude",
+        "OpenAI",
+        "electric vehicles",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "id": "r01",
+          "host": "ava",
+          "narration": "Rivian wants its cars to order your coffee and time it to the moment you arrive.",
+          "visual": {
+            "type": "title",
+            "headline": "Your car orders the coffee"
+          }
+        },
+        {
+          "id": "r02",
+          "host": "ava",
+          "narration": "At its Autonomy and AI Day on December 9, Rivian said it's bringing two rival AI labs into its in-car assistant.",
+          "visual": {
+            "type": "stock",
+            "query": "electric pickup truck driving on highway",
+            "fallback_queries": [
+              "electric car dashboard touchscreen",
+              "car driving on mountain road"
+            ],
+            "caption": "Autonomy & AI Day, Dec 9"
+          },
+          "sources": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "id": "r03",
+          "host": "ava",
+          "narration": "OpenAI's GPT-Live voice model handles natural conversation. Anthropic's Claude handles tasks, like summarizing work messages or adding groceries to a pickup cart.",
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "GPT-Live",
+              "points": [
+                "Natural conversation"
+              ]
+            },
+            "right": {
+              "title": "Claude",
+              "points": [
+                "Tasks and errands"
+              ]
+            }
+          },
+          "sources": [
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "id": "r04",
+          "host": "ava",
+          "narration": "Ask for Starbucks, and it finds a store on your route and times the order to your arrival.",
+          "visual": {
+            "type": "stock",
+            "query": "barista handing coffee cup at counter",
+            "fallback_queries": [
+              "coffee cup on car dashboard",
+              "drive through coffee shop"
+            ],
+            "caption": "Timed to your route"
+          },
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "id": "r05",
+          "host": "ava",
+          "narration": "Rivian also says its own self-driving chip, RAP1, is now in volume production.",
+          "visual": {
+            "type": "stock",
+            "query": "computer chip circuit board macro",
+            "fallback_queries": [
+              "semiconductor wafer factory",
+              "microchip close up"
+            ],
+            "caption": "RAP1 chip"
+          },
+          "sources": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "id": "r06",
+          "host": "ava",
+          "narration": "The catch? These features are planned for 2027. For now, it's a stage demo, not something owners can use.",
+          "visual": {
+            "type": "title",
+            "headline": "Planned for 2027"
+          },
+          "sources": [
+            "s2",
+            "s3"
+          ]
+        }
+      ]
+    }
+  }
+}
