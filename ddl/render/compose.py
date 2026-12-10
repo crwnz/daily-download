@@ -46,7 +46,7 @@ def write_captions(words: list[dict], path: Path, fmt: str, accent) -> None:
 ScriptType: v4.00+
 PlayResX: {w}
 PlayResY: {h}
-WrapStyle: 0
+WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
@@ -77,7 +77,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         cur.append(wd)
     if cur:
         groups.append(cur)
-    chunks = [g[i:i + per] for g in groups for i in range(0, len(g), per)]
+    budget = 15 if short else 34              # characters that fit on one line with the active word enlarged
+    chunks = []
+    for g in groups:                           # short lines by word count AND width: one line, never wrapped
+        cur = []
+        for wd in g:
+            n = sum(len(x["word"]) + 1 for x in cur) + len(wd["word"])
+            if cur and (len(cur) >= per or n > budget):
+                chunks.append(cur)
+                cur = []
+            cur.append(wd)
+        if cur:
+            chunks.append(cur)
+    pos = f"\\an5\\pos({w // 2},{h // 2})" if short else ""   # pinned to the seam: never drifts or stacks
     for ci, chunk in enumerate(chunks):
         c_start, c_end = chunk[0]["start"], chunk[-1]["end"] + 0.12
         nxt = chunks[ci + 1][0]["start"] if ci + 1 < len(chunks) else c_end + 1
@@ -96,8 +108,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     parts.append(f"{{\\1c{num}}}{txt}{{\\r}}")
                 else:
                     parts.append(txt)
-            pop = "{\\fscx82\\fscy82\\t(0,90,\\fscx100\\fscy100)}" if j == 0 else ""
-            events.append([st, en, f"{pop}{' '.join(parts)}"])
+            chars = sum(len(x["word"]) + 1 for x in chunk) - 1
+            fit = f"\\fs{max(40, int(size * budget / chars))}" if chars > budget else ""
+            pop = "\\fscx82\\fscy82\\t(0,90,\\fscx100\\fscy100)" if j == 0 else ""
+            events.append([st, en, f"{{{pos}{fit}{pop}}}{' '.join(parts)}"])
     events.sort(key=lambda e: e[0])
     for a, b in zip(events, events[1:]):       # never two caption lines on screen at once
         a[1] = min(a[1], b[0])
@@ -230,6 +244,7 @@ def render_format(pack: dict, fmt: str, work: Path, out_dir: Path, *, pillar=Non
             try:
                 for i in range(n):
                     tg = (total_frames + i) / FPS
+                    pip_frame = None
                     if vtype == "sting":
                         frame = np.asarray(sting(main, i / FPS, dur).convert("RGB"))
                     elif vtype == "desk":
@@ -247,8 +262,10 @@ def render_format(pack: dict, fmt: str, work: Path, out_dir: Path, *, pillar=Non
                         if layer is not None:
                             base.alpha_composite(layer)
                         p = studio.pip(tg, sc["host"], lip, pip_d)
-                        at = (main[0] - pip_d - 28, main[1] - pip_d - 28) if split else (36, main[1] - pip_d - 36)
-                        base.alpha_composite(p, at)
+                        if split:
+                            pip_frame = p                    # drawn on the lower half, clear of the seam captions
+                        else:
+                            base.alpha_composite(p, (36, main[1] - pip_d - 36))
                         frame = np.asarray(base.convert("RGB"))
                     if prev_last is not None and i < XFADE:
                         a = (i + 1) / (XFADE + 1)
@@ -258,6 +275,11 @@ def render_format(pack: dict, fmt: str, work: Path, out_dir: Path, *, pillar=Non
                         full = np.empty((size[1], size[0], 3), dtype="uint8")
                         full[: main[1]] = frame
                         full[main[1]:] = sat.frame(total_frames + i, total_n)[: size[1] - main[1]]
+                        if pip_frame is not None:
+                            py, pa = main[1] + 96, np.asarray(pip_frame).astype("float32")
+                            region = full[py:py + pip_d, 32:32 + pip_d].astype("float32")
+                            al = pa[..., 3:4] / 255
+                            full[py:py + pip_d, 32:32 + pip_d] = (pa[..., :3] * al + region * (1 - al)).astype("uint8")
                         prog = int(size[0] * (total_frames + i + 1) / total_n)
                         full[:8, :prog] = accent                     # progress bar along the top edge
                         full[:8, prog:] = (30, 34, 44)
