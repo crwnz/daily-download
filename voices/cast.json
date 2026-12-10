@@ -1,0 +1,9 @@
+{
+  "_about": "The character cast. Every voice is synthetic: each character's timbre comes from a Kokoro (Apache-2.0) preset voice, then Chatterbox (MIT) performs the lines with expression. No real person's voice is cloned.",
+  "ava":    {"name": "Ava",   "role": "anchor, warm and quick",            "base": "af_heart",  "ref_line": "Good evening, I'm Ava. Tonight we are looking at a scam that is landing in millions of phones, and I promise, it is easier to spot than you think."},
+  "max":    {"name": "Max",   "role": "co-anchor, dry and deadpan",        "base": "am_michael", "ref_line": "And I'm Max. I have read a lot of scam texts this week. Some of them were almost impressive. Almost. Let's get into it."},
+  "phil":   {"name": "Phil the Phisher", "role": "the scammer, sleazy and overconfident", "base": "am_puck", "ref_line": "Heyyy there, friend! Big news, huge news, you have been selected. Just click the link, it's totally safe, trust me, would I lie to you?"},
+  "reggie": {"name": "Sir Reginald", "role": "the fancy fake-royalty scammer",   "base": "bm_george", "ref_line": "Greetings, dear friend. I am a gentleman of considerable fortune, and I require only a small fee to release your enormous inheritance."},
+  "nana":   {"name": "Nana June", "role": "sharp grandma who has seen every scam", "base": "bf_isabella", "ref_line": "Oh honey, I have been getting these since before you were born. Let me tell you exactly what I do with them."},
+  "hype":   {"name": "The Announcer", "role": "over-the-top trailer voice",   "base": "am_fenrir", "ref_line": "In a world where every text could be a trap, two anchors stand between you and the scammers."}
+}
