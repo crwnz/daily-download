@@ -30,6 +30,8 @@ def design(keys):
     DESIGN.mkdir(parents=True, exist_ok=True)
     for key in keys:
         c = CAST[key]
+        if (DESIGN / f"{key}.wav").exists():
+            continue
         wavs, sr = model.generate_voice_design(text=c["intro"], language="English", instruct=c["voice"])
         sf.write(DESIGN / f"{key}.wav", wavs[0], sr)
         print("designed", key, flush=True)
@@ -45,7 +47,8 @@ def _sentences(text: str) -> list[str]:
         else:
             out.append(p)
     if len(out) > 1 and len(out[-1].split()) < 3:
-        out[-2] = f"{out[-2]} {out.pop()}"
+        last = out.pop()
+        out[-1] = f"{out[-1]} {last}"
     return out
 
 
