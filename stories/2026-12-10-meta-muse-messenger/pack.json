@@ -1,0 +1,202 @@
+{
+  "id": "2026-12-10-meta-muse-messenger",
+  "series": "sixty_second",
+  "pillar": "internet",
+  "topic": "Meta's Muse AI agent, used by more than 10 million people mostly for shopping, arrives in Messenger chats",
+  "why_now": "Meta brought Muse to Messenger on Facebook and the standalone Messenger app on Dec 9, 2026, the same day Google launched its own agent minis.",
+  "angle": "AI agents are moving into the chat apps people already use, and the most popular job so far is shopping, which is exactly how Meta hopes to make money from it.",
+  "confidence": "high",
+  "unresolved": [
+    "Privacy and safety features (approval before purchases, never seeing passwords) are Meta's own claims; script attributes them to Meta.",
+    "Zuckerberg's billion-user and tenfold cost goals come from an investor call as reported by TechCrunch and Android Headlines."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/",
+      "publisher": "TechCrunch",
+      "published": "2026-12-09"
+    },
+    {
+      "id": "s2",
+      "url": "https://www.androidheadlines.com/2026/12/meta-muse-ai-agent-facebook-messenger-chats.html",
+      "publisher": "Android Headlines",
+      "published": "2026-12-09"
+    },
+    {
+      "id": "s3",
+      "url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
+      "publisher": "Meta Newsroom",
+      "published": "2026-09-08",
+      "primary": true
+    }
+  ],
+  "claims": [
+    {
+      "text": "Muse is Meta's personal AI agent; it runs on its own cloud virtual machine and keeps working on multi-step tasks after you close the chat.",
+      "status": "confirmed",
+      "sources": [
+        "s3",
+        "s2"
+      ]
+    },
+    {
+      "text": "On Dec 9, 2026 Muse became available in Messenger chats on Facebook and the standalone Messenger app.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Muse was already available in WhatsApp and Instagram DMs.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Meta says more than 10 million people use Muse, and shopping is the most popular use.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Meta says Muse asks for approval before sending emails or making purchases and cannot see passwords or payment cards.",
+      "status": "confirmed",
+      "sources": [
+        "s3",
+        "s2"
+      ]
+    },
+    {
+      "text": "Zuckerberg told investors Meta wants to serve more than a billion people and aims to improve Muse's cost efficiency more than tenfold within the next year.",
+      "status": "reported",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "pronunciations": {
+    "Muse": "myooz",
+    "Zuckerberg": "ZUCK-er-berg"
+  },
+  "ai_disclosure": {
+    "contains_synthetic_media": false,
+    "reason": "Synthetic narration and animated hosts only; no realistic depictions of people or events."
+  },
+  "formats": {
+    "short": {
+      "title_options": [
+        "Meta's AI agent can now shop for you inside Messenger",
+        "10 million people use Meta's Muse, mostly to shop",
+        "Meta's Muse agent just moved into your group chats"
+      ],
+      "description": "Meta's Muse AI agent is now in Messenger, joining WhatsApp and Instagram DMs. Meta says over 10 million people use it, mostly for shopping. Sources: TechCrunch, Android Headlines, Meta.",
+      "tags": [
+        "Meta",
+        "Muse",
+        "AI agents",
+        "Messenger",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "id": "m01",
+          "host": "max",
+          "narration": "Meta's AI agent can now shop for you right inside Messenger.",
+          "visual": {
+            "type": "title",
+            "headline": "An AI agent in your chats"
+          },
+          "sources": [
+            "s1"
+          ]
+        },
+        {
+          "id": "m02",
+          "host": "max",
+          "narration": "It's called Muse. Unlike a chatbot that just answers, it runs on its own cloud computer and keeps working on tasks after you close the chat.",
+          "visual": {
+            "type": "stock",
+            "query": "person typing message on smartphone chat app",
+            "fallback_queries": [
+              "hands holding phone messaging",
+              "smartphone screen scrolling"
+            ]
+          },
+          "sources": [
+            "s3",
+            "s2"
+          ]
+        },
+        {
+          "id": "m03",
+          "host": "max",
+          "narration": "On December 9, Meta brought it into Messenger, joining WhatsApp and Instagram DMs.",
+          "visual": {
+            "type": "list",
+            "headline": "Where Muse lives",
+            "items": [
+              "WhatsApp",
+              "Instagram DMs",
+              "Messenger (new)"
+            ]
+          },
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "id": "m04",
+          "host": "max",
+          "narration": "Meta says more than 10 million people use it, and shopping is the most popular thing they do with it.",
+          "visual": {
+            "type": "stat",
+            "value": "10 million+",
+            "label": "Muse users, per Meta"
+          },
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "id": "m05",
+          "host": "max",
+          "narration": "Meta says it asks before it buys anything or sends an email, and never sees your passwords or card numbers.",
+          "visual": {
+            "type": "stock",
+            "query": "online shopping checkout on phone",
+            "fallback_queries": [
+              "credit card online payment laptop",
+              "shopping cart icon phone"
+            ]
+          },
+          "sources": [
+            "s3"
+          ]
+        },
+        {
+          "id": "m06",
+          "host": "max",
+          "narration": "The next goal, per Mark Zuckerberg, is a billion users. To get there, Meta wants to make running it more than ten times cheaper.",
+          "visual": {
+            "type": "stat",
+            "value": "10x",
+            "label": "cost cut Meta is aiming for"
+          },
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    }
+  }
+}
