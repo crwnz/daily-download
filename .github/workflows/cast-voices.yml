@@ -49,9 +49,11 @@ jobs:
         run: |
           python -m venv /tmp/cb && . /tmp/cb/bin/activate
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q chatterbox-tts
+          pip install -q chatterbox-tts soundfile
+          export OMP_NUM_THREADS=4
           python tools/cast_voices.py perform ${{ matrix.key }}
       - uses: actions/upload-artifact@v4
+        if: always()        # keep the designed voice even if the performance step fails
         with:
           name: voice-${{ matrix.key }}
           path: |

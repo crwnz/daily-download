@@ -35,20 +35,43 @@ def design(keys):
         print("designed", key, flush=True)
 
 
+def _sentences(text: str) -> list[str]:
+    import re
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", text) if p.strip()]
+    out = []
+    for p in parts:                      # glue very short bits ("ORDER!") onto the next sentence
+        if out and len(out[-1].split()) < 3:
+            out[-1] = f"{out[-1]} {p}"
+        else:
+            out.append(p)
+    if len(out) > 1 and len(out[-1].split()) < 3:
+        out[-2] = f"{out[-2]} {out.pop()}"
+    return out
+
+
 def perform(keys):
+    import soundfile as sf
+    import torch
     import torchaudio as ta
     from chatterbox.tts import ChatterboxTTS
     OUT.mkdir(parents=True, exist_ok=True)
     tts = ChatterboxTTS.from_pretrained(device="cpu")
     for key in keys:
         c = CAST[key]
-        ref = DESIGN / f"{key}.wav"
+        audio, sr = sf.read(DESIGN / f"{key}.wav", dtype="float32")
+        if audio.ndim > 1:
+            audio = audio.mean(axis=1)
+        ref = Path(f"/tmp/ref_{key}.wav")      # Chatterbox wants a short reference: the first ~9 s
+        sf.write(ref, audio[: int(9 * sr)], sr)
         ex = float(c.get("ex", 0.6))
         cfg = 0.3 if ex >= 0.7 else 0.45          # lower cfg slows the pace a bit when the read is big
         for part in ("intro", "short"):
-            wav = tts.generate(c[part], audio_prompt_path=str(ref), exaggeration=ex, cfg_weight=cfg)
-            ta.save(str(OUT / f"{key}_{part}.wav"), wav, tts.sr)
-        print("performed", key, flush=True)
+            pieces = []
+            for line in _sentences(c[part]):      # one sentence at a time: steadier on CPU, better timing
+                wav = tts.generate(line, audio_prompt_path=str(ref), exaggeration=ex, cfg_weight=cfg)
+                pieces += [wav, torch.zeros(1, int(0.16 * tts.sr))]
+            ta.save(str(OUT / f"{key}_{part}.wav"), torch.cat(pieces[:-1], dim=1), tts.sr)
+            print("performed", key, part, flush=True)
 
 
 if __name__ == "__main__":
