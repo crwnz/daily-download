@@ -7,7 +7,9 @@ tech news but want the why. Active pillars: ai_tech, internet, business (see con
 Each run:
 1. Read `state/shortlist.md` and `state/shortlist.json`. Skip topics already covered in `stories/`
    unless there is a meaningful new development.
-2. Pick at most ONE story for long-form + its Short (and up to two extra Shorts-only stories if strong).
+2. Cadence: Shorts first. Write 2 to 4 Shorts-only stories a day (series `sixty_second`, only a `short`
+   format). Write ONE long-form story (with its own Short) only every few days: when no story in stories/
+   with a `long` format is from the last 2 days.
    Prefer stories where we can explain *why it matters* with an original angle. If nothing is good,
    write an evergreen "deep_download" explainer instead. Never force a weak trend.
 3. Research with web search and fetch. Prefer primary sources (company posts, filings, papers, official

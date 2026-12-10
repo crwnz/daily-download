@@ -14,8 +14,8 @@ pillars:
   sports:         {label: "Sports", active: false, keywords: [nba, nfl, fifa, league, championship]}
 
 series:
-  the_download:   {format: long,  aspect: "16:9", target_seconds: [480, 720], per_week: 1}
-  sixty_second:   {format: short, aspect: "9:16", target_seconds: [30, 55],  per_week: 5}
+  the_download:   {format: long,  aspect: "16:9", target_seconds: [480, 720], per_week: 2}
+  sixty_second:   {format: short, aspect: "9:16", target_seconds: [30, 55],  per_week: 21}
   deep_download:  {format: long,  aspect: "16:9", target_seconds: [480, 720], per_week: 0, evergreen: true}
 
 # 0-100 topic score. Weights must sum to 100.
