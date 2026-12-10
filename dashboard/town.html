@@ -91,6 +91,38 @@ section{margin-bottom:34px}
 .mini div{font-size:11px;color:var(--muted)}
 .mini div b{color:var(--paper);font-family:var(--mono);font-weight:700;font-size:12px;margin-left:3px}
 
+
+/* isometric map */
+.map{position:relative;border-radius:20px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#18202b,#0d1015 70%)}
+.map-scroll{position:relative;overflow-x:auto;overflow-y:hidden}
+#iso{display:block;width:100%;min-width:560px;height:auto}
+.map-key{position:relative;display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
+.map-key .pill{cursor:pointer}
+.bldg{cursor:pointer}
+.bldg:hover .lift,.bldg:focus-visible .lift{transform:translateY(-6px)}
+.bldg:focus{outline:none}
+.lift{transition:transform .2s}
+.bldg.sel .lab rect{stroke:var(--mint)}
+.win{fill:#2a3140}
+.lit .win{fill:#FFC454;opacity:.85}
+.working .win{animation:blink 1.6s steps(2) infinite}
+.working .win:nth-child(2n){animation-delay:.8s}
+@keyframes blink{50%{opacity:.35}}
+.iso-smoke{fill:#c9ced6;opacity:0}
+.working .iso-smoke{animation:isopuff 2.6s ease-out infinite}
+.working .iso-smoke:nth-of-type(2){animation-delay:.9s}.working .iso-smoke:nth-of-type(3){animation-delay:1.8s}
+@keyframes isopuff{0%{opacity:.7;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(10px,-40px) scale(2)}}
+.walker{transform-box:fill-box}
+.working .hop{animation:hop .5s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-5px)}}
+.isozz{opacity:0;font-family:var(--mono);font-size:12px;fill:var(--muted)}
+.asleep .isozz{animation:zz 3s ease-in-out infinite}
+.beacon{display:none}
+.waiting .beacon,.trouble .beacon{display:inline;animation:bob 1.2s ease-in-out infinite}
+.beam{opacity:0}
+.working .beam{opacity:1;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+
 /* drawer */
 .drawer{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:none}
 .drawer.open{display:block}
@@ -168,8 +200,14 @@ footer{color:var(--dim);font-size:12px;margin-top:30px;display:flex;gap:10px;fle
 
   <section>
     <div class="sec-h"><h2>The town</h2><span class="mono">tap a building to see what they've been up to</span></div>
-    <div class="town"><div class="sky"></div><div class="plots" id="plots"></div></div>
+    <div class="map"><div class="sky"></div><div class="map-scroll"><svg id="iso" role="img" aria-label="Isometric map of the town with each worker's building and status"></svg></div>
+      <div class="map-key" id="mapKey"></div></div>
     <div class="drawer" id="drawer"></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>Workers</h2><span class="mono">stats for each building</span></div>
+    <div class="town"><div class="plots" id="plots"></div></div>
   </section>
 
   <section>
@@ -258,6 +296,125 @@ function buddy(c, status){
     ${eyes}${mouth}</svg>`;
 }
 
+// ---------- isometric town ----------
+const TW = 76, TH = 38;
+const SITES = {  // grid spot, footprint, height, roof style; the ring road runs x/y = 2..8
+  scout:    {x:3,  y:0.6, w:1,   d:1,   h:92, roof:"pyr"},
+  writer:   {x:6,  y:0.7, w:1.2, d:1,   h:34, roof:"pyr"},
+  factcheck:{x:9.2,y:3,   w:1,   d:1.3, h:40, roof:"flat", extra:"cols"},
+  voice:    {x:9.2,y:6,   w:1,   d:1,   h:36, roof:"flat", extra:"dish"},
+  editor:   {x:6,  y:9.2, w:1.4, d:1,   h:40, roof:"flat", extra:"clap"},
+  qc:       {x:3,  y:9.2, w:1,   d:1,   h:30, roof:"flat", extra:"gate"},
+  poster:   {x:0.6,y:6,   w:1,   d:1.2, h:34, roof:"pyr"},
+  analyst:  {x:0.6,y:3,   w:1,   d:1,   h:34, roof:"dome"},
+  manager:  {x:4.4,y:4.4, w:1.6, d:1.6, h:46, roof:"pyr", extra:"flag"},
+  inspector:{x:6.4,y:6.6, w:1,   d:0.8, h:24, roof:"shed"},
+};
+const RING = [[2.5,2.5],[8.5,2.5],[8.5,8.5],[2.5,8.5]];
+function shade(hex, f){ const n=parseInt(hex.slice(1),16); const c=[n>>16,(n>>8)&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*f)))); return "#"+c.map(v=>v.toString(16).padStart(2,"0")).join(""); }
+function isoTown(){
+  const svg = $("#iso"); if(!svg) return;
+  const N = 11, ox = N*TW/2 + 20, oy = 112;
+  const P = (x,y,z=0) => [ox + (x-y)*TW/2, oy + (x+y)*TH/2 - z];
+  const pt = a => a.map(v=>v.toFixed(1)).join(",");
+  const poly = (pts, fill, extra="") => `<polygon points="${pts.map(pt).join(" ")}" fill="${fill}" ${extra}/>`;
+  const W = N*TW + 40, H = oy + N*TH + 22;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  let g = "";
+  // ground slab
+  const g0=P(0,0),g1=P(N,0),g2=P(N,N),g3=P(0,N);
+  g += poly([g1,g2,[g2[0],g2[1]+14],[g1[0],g1[1]+14]], "#10141a") + poly([g3,g2,[g2[0],g2[1]+14],[g3[0],g3[1]+14]], "#0b0e13");
+  g += poly([g0,g1,g2,g3], "#17201c");
+  for(let i=1;i<N;i++){ g += `<line x1="${P(i,0)[0]}" y1="${P(i,0)[1]}" x2="${P(i,N)[0]}" y2="${P(i,N)[1]}" stroke="#1d2823"/>`+
+                              `<line x1="${P(0,i)[0]}" y1="${P(0,i)[1]}" x2="${P(N,i)[0]}" y2="${P(N,i)[1]}" stroke="#1d2823"/>`; }
+  // ring road (band 1 tile wide around the ring line) + dashed centre line
+  const band = (a,b) => { const [x0,y0]=a,[x1,y1]=b, dx=Math.sign(x1-x0), dy=Math.sign(y1-y0);
+    const nx = dy ? .5 : 0, ny = dx ? .5 : 0;
+    return poly([P(Math.min(x0,x1)-nx-(dx?.5:0), Math.min(y0,y1)-ny-(dy?.5:0)), P(Math.max(x0,x1)+nx+(dx?.5:0), Math.min(y0,y1)-ny-(dy?.5:0)),
+                 P(Math.max(x0,x1)+nx+(dx?.5:0), Math.max(y0,y1)+ny+(dy?.5:0)), P(Math.min(x0,x1)-nx-(dx?.5:0), Math.max(y0,y1)+ny+(dy?.5:0))], "#232934"); };
+  for(let i=0;i<4;i++) g += band(RING[i], RING[(i+1)%4]);
+  const ringPath = "M" + [...RING, RING[0]].map(([x,y])=>pt(P(x,y))).join(" L") + " Z";
+  g += `<path d="${ringPath}" fill="none" stroke="#454d5b" stroke-width="1.5" stroke-dasharray="7 9"/>`;
+  // driveways from each building to the road
+  // trees on empty grass (fixed spots)
+  const trees = [[1.2,1.2],[9.6,1.4],[9.8,9.6],[1.4,9.7],[0.4,8.6],[10.2,7.8],[7.8,0.4],[4.6,0.3],[10.3,4.8],[4.8,10.2],[0.3,4.7],[3.6,3.6],[7.3,3.5],[3.5,7.4]];
+  const tree = ([x,y]) => { const [cx,cy]=P(x,y); return `<ellipse cx="${cx}" cy="${cy}" rx="9" ry="4.5" fill="#0c100e"/><rect x="${cx-1.5}" y="${cy-10}" width="3" height="10" fill="#3b2f25"/>`+
+    `<polygon points="${cx-9},${cy-9} ${cx},${cy-34} ${cx+9},${cy-9}" fill="#2f6f53"/><polygon points="${cx},${cy-34} ${cx+9},${cy-9} ${cx},${cy-12}" fill="#245a43"/>`; };
+  // buildings, back to front
+  const A = Object.fromEntries(DATA.agents.map(a=>[a.id,a]));
+  const items = Object.entries(SITES).map(([id,s])=>({kind:"b",id,s,depth:s.x+s.w+s.y+s.d})).concat(trees.map(t=>({kind:"t",t,depth:t[0]+t[1]+.2})));
+  items.sort((a,b)=>a.depth-b.depth);
+  let labels = "";
+  for (const it of items){
+    if (it.kind==="t"){ g += tree(it.t); continue; }
+    const {id,s} = it, a = A[id]; if(!a) continue;
+    const L = LOOK[id]||{c:"#ccc"}, c = L.c, S = STATUS[a.status]||STATUS.idle;
+    const {x,y,w,d,h} = s;
+    const a0=P(x,y),b0=P(x+w,y),c0=P(x+w,y+d),d0=P(x,y+d), a1=P(x,y,h),b1=P(x+w,y,h),c1=P(x+w,y+d,h),d1=P(x,y+d,h);
+    let b = `<ellipse cx="${c0[0]}" cy="${c0[1]-TH*.2}" rx="${(w+d)*TW*.42}" ry="${(w+d)*TH*.36}" fill="#000" opacity=".25"/>`;
+    b += poly([d0,c0,c1,d1], "#2a303b") + poly([c0,b0,b1,c1], "#20252e") + poly([a1,b1,c1,d1], "#333a47");
+    // windows on both faces
+    const rows = Math.max(1, Math.floor((h-10)/22));
+    const win = (p0,p1,t0,t1,z0,z1) => { const l=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+      const A0=l(p0,p1,t0),A1=l(p0,p1,t1); return `<polygon class="win" points="${pt([A0[0],A0[1]-z0])} ${pt([A1[0],A1[1]-z0])} ${pt([A1[0],A1[1]-z1])} ${pt([A0[0],A0[1]-z1])}"/>`; };
+    let wins = "";
+    for(let r=0;r<rows;r++){ const z0 = 10+r*22, z1 = z0+10;
+      wins += win(d0,c0,.18,.38,z0,z1) + win(d0,c0,.6,.8,z0,z1) + win(c0,b0,.25,.5,z0,z1) + win(c0,b0,.6,.85,z0,z1); }
+    b += `<g class="${a.status==="asleep"?"":"lit"}">${wins}</g>`;
+    // door on the front-left face
+    b += win(d0,c0,.42,.58,0,13).replace('class="win"','fill="#0c0f14"');
+    // roof
+    const top = P(x+w/2,y+d/2,h);
+    if (s.roof==="pyr"){ const ap=[top[0], top[1]-26-(id==="scout"?6:0)];
+      b += poly([a1,b1,ap], shade(c,.55)) + poly([a1,d1,ap], shade(c,.7)) + poly([b1,c1,ap], shade(c,.8)) + poly([d1,c1,ap], c); }
+    else if (s.roof==="dome"){ b += poly([a1,b1,c1,d1], shade(c,.6)) + `<path d="M${top[0]-26},${top[1]} A26 24 0 0 1 ${top[0]+26},${top[1]} Z" fill="${c}"/>`+
+      `<rect x="${top[0]-4}" y="${top[1]-34}" width="30" height="8" rx="3" transform="rotate(-30 ${top[0]} ${top[1]-30})" fill="#cfd6df"/>`; }
+    else if (s.roof==="shed"){ const a2=P(x,y,h+18), b2=P(x+w,y,h+18); b += poly([a2,b2,c1,d1], c) + poly([b2,c1,b1], shade(c,.7)); }
+    else { b += poly([a1,b1,c1,d1], c) + poly([P(x+.12,y+.12,h),P(x+w-.12,y+.12,h),P(x+w-.12,y+d-.12,h),P(x+.12,y+d-.12,h)], shade(c,.75)); }
+    if (s.extra==="dish"){ b += `<line x1="${top[0]}" y1="${top[1]}" x2="${top[0]}" y2="${top[1]-16}" stroke="#cfd6df" stroke-width="2"/><ellipse cx="${top[0]}" cy="${top[1]-20}" rx="12" ry="6" fill="#e6eaf0" transform="rotate(-20 ${top[0]} ${top[1]-20})"/>`+
+      `<circle class="beam" cx="${top[0]}" cy="${top[1]-20}" r="18" fill="none" stroke="${c}" stroke-width="2"/>`; }
+    if (s.extra==="flag"){ const ap=[top[0], top[1]-26]; b += `<line x1="${ap[0]}" y1="${ap[1]}" x2="${ap[0]}" y2="${ap[1]-26}" stroke="#cfd6df" stroke-width="2"/><polygon points="${ap[0]},${ap[1]-26} ${ap[0]+16},${ap[1]-21} ${ap[0]},${ap[1]-16}" fill="var(--mint)"/>`; }
+    if (s.extra==="clap"){ for(let i=0;i<4;i++){ const q0=P(x+.15+i*.3,y+.15,h), q1=P(x+.3+i*.3,y+.15,h), q2=P(x+.3+i*.3,y+.15,h+10), q3=P(x+.15+i*.3,y+.15,h+10); b += poly([q0,q1,q2,q3], i%2?"#111":"#eee"); } }
+    if (s.extra==="cols"){ for(const t of [.15,.5,.85]){ const q=P(x+w,y+d*t); b += `<rect x="${q[0]-2}" y="${q[1]-h}" width="4" height="${h}" fill="${shade(c,.8)}"/>`; } }
+    if (s.extra==="gate"){ const q=P(x+w+.15,y+d+.15); b += `<rect x="${q[0]-26}" y="${q[1]-6}" width="52" height="4" rx="2" fill="${c}"/>`; }
+    // chimney smoke (shows while working)
+    const sm = [top[0]+8, top[1]-(s.roof==="pyr"?30:6)];
+    b += `<g transform="translate(${sm[0]},${sm[1]})"><circle class="iso-smoke" r="5"/><circle class="iso-smoke" r="5"/><circle class="iso-smoke" r="5"/></g>`;
+    // the worker, standing on the driveway in front of the door
+    const f = P(x+w*.5, y+d+.35);
+    const walk = `<g class="hop"><ellipse cx="0" cy="0" rx="8" ry="3.5" fill="#000" opacity=".35"/><rect x="-7" y="-22" width="14" height="20" rx="7" fill="${c}"/>`+
+      `<circle cx="-3" cy="-15" r="3" fill="#fff" stroke="#111" stroke-width="1.3"/><circle cx="3.5" cy="-15" r="3" fill="#fff" stroke="#111" stroke-width="1.3"/>`+
+      `<circle cx="-3" cy="-15" r="1.1" fill="#111"/><circle cx="3.5" cy="-15" r="1.1" fill="#111"/></g>`;
+    b += `<g transform="translate(${f[0].toFixed(1)},${f[1].toFixed(1)})">${walk}<text class="isozz" x="8" y="-22">z z</text></g>`;
+    // label floats above the roof
+    const ly = Math.min(a1[1],b1[1],top[1]) - (s.roof==="pyr"?40:s.extra==="flag"?56:s.extra==="dish"?42:22);
+    const name = a.name.toUpperCase(), lw = name.length*8.4 + 34;
+    labels += `<g class="lab ${a.status}" data-for="${id}" transform="translate(${top[0]},${ly})" pointer-events="none">
+      <rect x="${-lw/2}" y="-13" width="${lw}" height="24" rx="12" fill="#0b0d11e6" stroke="#2c3340"/>
+      <circle cx="${-lw/2+13}" cy="-1" r="4.5" fill="${S.c}"/>
+      <text x="${-lw/2+24}" y="3.5" fill="#F4F4F0" font-family="Archivo" font-weight="800" font-size="12.5" letter-spacing=".5">${esc(name)}</text>
+      <g class="beacon"><circle cx="${lw/2+2}" cy="-12" r="9" fill="${S.c}"/><text x="${lw/2+2}" y="-8" text-anchor="middle" font-weight="900" font-size="12" fill="#111">!</text></g></g>`;
+    g += `<g class="bldg ${a.status}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(a.name)}, ${esc(a.job)}: ${S.l}"><g class="lift">${b}</g></g>`;
+  }
+  // traffic: carts drive the ring road; more of them when something is running
+  const busy = DATA.agents.filter(a=>a.status==="working").length;
+  const carts = ["#7CF0BE","#FFC454","#78BEFF"].slice(0, busy ? 3 : 2);
+  g += `<path id="ringPath" d="${ringPath}" fill="none"/>`;
+  carts.forEach((col,i) => { const dur = busy ? 14 : 26;
+    g += `<g><rect x="-9" y="-11" width="18" height="11" rx="3" fill="${col}"/><rect x="-6" y="-17" width="12" height="7" rx="2" fill="${shade(col,.7)}"/><circle cx="-5" cy="0" r="2.5" fill="#111"/><circle cx="5" cy="0" r="2.5" fill="#111"/>`+
+         `<animateMotion dur="${dur}s" repeatCount="indefinite" begin="-${(i*dur/carts.length).toFixed(1)}s"><mpath href="#ringPath"/></animateMotion></g>`; });
+  svg.innerHTML = g + labels;
+  svg.querySelectorAll(".bldg").forEach(el => {
+    const open = () => showAgent(el.dataset.id);
+    el.addEventListener("click", open); el.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();open();} });
+  });
+  // key under the map: one chip per worker
+  $("#mapKey").innerHTML = DATA.agents.map(a => { const S = STATUS[a.status]||STATUS.idle;
+    return `<button class="pill" data-id="${a.id}" style="color:var(--paper)"><span class="dot" style="background:${S.c}"></span>${esc(a.name)} · ${esc(a.job.split(" (")[0])}</button>`; }).join("");
+  $("#mapKey").querySelectorAll("button").forEach(b => b.addEventListener("click", () => showAgent(b.dataset.id)));
+  const sc = svg.parentElement; sc.scrollLeft = (sc.scrollWidth - sc.clientWidth)/2;
+}
+
 function render(){
   if(!DATA){ document.body.innerHTML = "<p style='padding:40px'>No data yet.</p>"; return; }
   const A = DATA.agents, P = DATA.pipeline, ch = DATA.channel;
@@ -296,6 +453,7 @@ function render(){
       <div class="mini">${mini}</div></div>` + (i===4 ? `<div class="road"><span class="cart" aria-hidden="true">${icons[0]}</span><span class="cart" style="animation-delay:-8s" aria-hidden="true">${icons[1]}</span></div>` : "");
   }).join("");
   $("#plots").innerHTML = plots;
+  isoTown();
   document.querySelectorAll(".plot").forEach(el => {
     const open = () => showAgent(el.dataset.id);
     el.addEventListener("click", open); el.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();open();} });
@@ -339,7 +497,7 @@ function render(){
 function showAgent(id){
   const a = DATA.agents.find(x=>x.id===id), d = $("#drawer"), S = STATUS[a.status]||STATUS.idle;
   const closing = d.classList.contains("open") && d.dataset.id===id;
-  document.querySelectorAll(".plot").forEach(p=>p.classList.toggle("sel", !closing && p.dataset.id===id));
+  document.querySelectorAll(".plot,.bldg").forEach(p=>p.classList.toggle("sel", !closing && p.dataset.id===id));
   if (closing){ d.classList.remove("open"); d.dataset.id=""; return; }
   d.dataset.id = id; d.classList.add("open");
   d.innerHTML = `<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h3>${esc(a.name)}, ${esc(a.job.toLowerCase())}</h3>
