@@ -1,0 +1,52 @@
+name: Satisfying 3D loops
+# Renders the original Blender "satisfying" loops for the bottom half of Shorts and publishes them
+# as the release asset "satisfying3d" (Produce downloads it into assets/satisfying3d).
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/3d-studio]
+    paths: ["ddl/render3d/satisfy3d.py", ".github/workflows/satisfy3d.yml"]
+permissions:
+  contents: write
+concurrency: satisfy3d
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        clip: [marble_spiral, press_crush, sand_slice, dominos_wave, plinko, neon_runner, ring_stack, pendulum_wave]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 > /dev/null
+          pip install -q bpy==5.3.1 pillow numpy
+      - run: python -m ddl.render3d.satisfy3d --clip ${{ matrix.clip }} --out out --samples 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sat-${{ matrix.clip }}
+          path: out/${{ matrix.clip }}.mp4
+          retention-days: 3
+  publish:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sat-*
+          path: parts
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la parts
+          tar -czf satisfying3d.tar.gz -C parts .
+          gh release delete satisfying3d --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create satisfying3d satisfying3d.tar.gz -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Satisfying 3D loops" --notes "Original Blender loops for the Shorts bottom half (auto-generated)." --prerelease

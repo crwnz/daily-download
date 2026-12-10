@@ -361,7 +361,7 @@ def pendulum_wave():
             th = math.radians(32) * math.cos(2 * math.pi * cycles_ * f / N)
             x, z = L * math.sin(th), 6 - L * math.cos(th)
             _key(bob, f + 1, loc=(x, y, z))
-            _key(string, f + 1, loc=(x / 2, y, (6 + z) / 2), rot=(0, th, 0), scale=(1, 1, L))
+            _key(string, f + 1, loc=(x / 2, y, (6 + z) / 2), rot=(0, -th, 0), scale=(1, 1, L))
     return (9.5, -6.5, 4.2), (0, 0, 3.6), 38
 
 

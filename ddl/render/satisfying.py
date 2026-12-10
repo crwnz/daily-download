@@ -141,6 +141,11 @@ def pick(size, seed: int, dest: Path, used: set[str]):
     from .. import assets
     from .backgrounds import VideoBG
     rng = random.Random(seed)
+    from .. import ROOT
+    ours = sorted((ROOT / "assets" / "satisfying3d").glob("*.mp4"))
+    if ours and rng.random() < 0.7:            # our own Blender loops (ddl.render3d.satisfy3d), 3D and Content-ID safe
+        clip = ours[rng.randrange(len(ours))]
+        return VideoBG(clip, size), assets.generated(f"satisfying3d-{clip.stem}")
     if rng.random() < 0.5:
         for q in rng.sample(PIXABAY_QUERIES, 3):
             try:

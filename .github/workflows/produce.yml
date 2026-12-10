@@ -33,6 +33,15 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: hf-models-v1
+      - name: Fetch the baked 3D studio and satisfying loops (release assets, if published)
+        run: |
+          mkdir -p assets
+          if gh release download studio3d -p studio3d.tar.gz -D /tmp -R "$GITHUB_REPOSITORY"; then
+            tar -xzf /tmp/studio3d.tar.gz -C /tmp && rm -rf assets/3d && mv /tmp/studio3d assets/3d
+          fi
+          if gh release download satisfying3d -p satisfying3d.tar.gz -D /tmp -R "$GITHUB_REPOSITORY"; then
+            mkdir -p assets/satisfying3d && tar -xzf /tmp/satisfying3d.tar.gz -C assets/satisfying3d
+          fi
       - id: run
         env:
           STORIES: ${{ github.event.inputs.stories }}
