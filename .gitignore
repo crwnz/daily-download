@@ -11,3 +11,7 @@ out/
 site/
 assets/3d/
 assets/satisfying3d/
+
+# raw voice takes (mp3 copies are committed)
+voices/cast/*.wav
+voices/design/*.wav
