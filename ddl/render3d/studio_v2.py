@@ -86,46 +86,44 @@ def _screen_side(path, flavor, w=720, h=1280, seed=1):
 
 
 # ---------- materials ----------
-def _city_material():
-    """Building facade: dark glass with a brick-texture grid of lit windows."""
+def _facade_png(path, w=1024, h=1024, seed=11):
+    rnd = random.Random(seed)
+    img = Image.new("RGB", (w, h), (4, 5, 10))
+    d = ImageDraw.Draw(img)
+    cw, ch = 32, 42
+    for y in range(8, h, ch):
+        for x in range(6, w, cw):
+            r = rnd.random()
+            if r < 0.38:
+                c = rnd.choice([(255, 196, 120), (255, 226, 170), (170, 210, 255), (255, 170, 90)])
+                k = rnd.uniform(0.5, 1.0)
+                d.rectangle([x, y, x + cw - 12, y + ch - 16], fill=tuple(int(v * k) for v in c))
+            else:
+                d.rectangle([x, y, x + cw - 12, y + ch - 16], fill=(10, 12, 22))
+    img.save(path)
+    return path
+
+
+def _city_material(tex_dir):
+    """Building facade: box-projected window grid, emissive, so the city glows through the window."""
     m = bpy.data.materials.new("city_facade")
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
-    mix = nt.nodes.new("ShaderNodeMixShader")
-    dark = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    dark.inputs["Base Color"].default_value = (0.01, 0.012, 0.02, 1)
-    dark.inputs["Roughness"].default_value = 0.3
     em = nt.nodes.new("ShaderNodeEmission")
-    em.inputs["Strength"].default_value = 3.0
+    em.inputs["Strength"].default_value = 1.5
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    brick = nt.nodes.new("ShaderNodeTexBrick")
-    brick.inputs["Scale"].default_value = 0.42
-    brick.inputs["Mortar Size"].default_value = 0.22
-    brick.inputs["Color1"].default_value = (1.0, 0.78, 0.45, 1)
-    brick.inputs["Color2"].default_value = (0.0, 0.0, 0.0, 1)
-    brick.inputs["Mortar"].default_value = (0, 0, 0, 1)
-    brick.offset = 0.0
-    noise = nt.nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 9.0
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.52
-    ramp.color_ramp.elements[1].position = 0.56
-    mul = nt.nodes.new("ShaderNodeMix")
-    mul.data_type = "RGBA"
-    mul.blend_type = "MULTIPLY"
-    mul.inputs["Factor"].default_value = 1.0
-    nt.links.new(tc.outputs["Object"], brick.inputs["Vector"])
-    nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
-    nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
-    nt.links.new(brick.outputs["Color"], mul.inputs[6])
-    nt.links.new(ramp.outputs["Color"], mul.inputs[7])
-    nt.links.new(mul.outputs[2], em.inputs["Color"])
-    nt.links.new(brick.outputs["Fac"], mix.inputs["Fac"])
-    nt.links.new(em.outputs[0], mix.inputs[1])
-    nt.links.new(dark.outputs[0], mix.inputs[2])
-    nt.links.new(mix.outputs[0], out.inputs[0])
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (0.045, 0.045, 0.045)
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(_facade_png(str(tex_dir / "facade.png")))
+    tex.projection = "BOX"
+    tex.projection_blend = 0.1
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
+    nt.links.new(tex.outputs["Color"], em.inputs["Color"])
+    nt.links.new(em.outputs[0], out.inputs[0])
     return m
 
 
@@ -161,7 +159,7 @@ def _arc_ring(name, r, z, span, cy, seg=64):
 
 # ---------- pieces ----------
 def _desk(tex_dir: Path):
-    top_m = material("desk_top_v2", (236, 238, 242), rough=0.12, coat=1.0)
+    top_m = material("desk_top_v2", (196, 200, 210), rough=0.2, coat=0.8)
     face_m = material("desk_face_v2", (16, 26, 58), rough=0.18, coat=0.8, metal=0.15)
     face2_m = material("desk_face2_v2", (26, 40, 86), rough=0.25, coat=0.6)
     kick_m = material("desk_kick_v2", (150, 154, 162), rough=0.25, metal=1.0)
@@ -223,7 +221,7 @@ def _desk(tex_dir: Path):
 
 
 def _chairs():
-    leather = material("chair_leather", (10, 12, 20), rough=0.5, coat=0.2, sheen=0.15)
+    leather = material("chair_leather", (110, 16, 28), rough=0.45, coat=0.3)
     chrome = material("chair_chrome", (200, 204, 212), rough=0.12, metal=1.0)
     out = []
     for x in (-HOST_X, 0.0, HOST_X):
@@ -241,8 +239,8 @@ def _chairs():
     return out
 
 
-def _city(rnd):
-    m = _city_material()
+def _city(rnd, tex_dir):
+    m = _city_material(tex_dir)
     blds = []
     base = FLOOR_Z - 40          # we're up high: the street is far below the window
     for row, (y0, hmin, hmax) in enumerate(((34, 30, 50), (50, 36, 62), (70, 44, 76))):
@@ -352,7 +350,7 @@ def build(tex_dir: Path):
     w.use_nodes = True
     w.node_tree.nodes["Background"].inputs[0].default_value = (0.006, 0.008, 0.02, 1)
     _floor()
-    _city(rnd)
+    _city(rnd, tex_dir)
     _window()
     _neon_columns()
     _ceiling()
