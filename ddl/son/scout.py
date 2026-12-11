@@ -47,7 +47,12 @@ def collect_google_news(cfg: dict) -> list[Item]:
                 m = re.match(r"^(.*) - ([^-]{2,60})$", i.title)
                 if m:
                     i.title, i.extra["publisher"] = m.group(1).strip(), m.group(2).strip()
-            out += items
+                i.summary = ""            # Google's summary only repeats the title and publisher
+                if any(b.lower() in i.extra.get("publisher", "").lower() for b in g.get("skip_publishers", [])):
+                    continue
+                if "site:" in q:          # official sites, found through Google News
+                    i.official, i.credibility = True, max(i.credibility, 0.9)
+                out.append(i)
         except Exception as exc:  # noqa: BLE001
             log.warning("google news %r skipped: %s", q, exc)
     return out

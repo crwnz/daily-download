@@ -155,3 +155,9 @@ def test_scout_html_list_and_scoring():
     assert any("home-warranty-letter" in r["matches"] for r in rows)
     md = scout.render_md(rows, backlog, "now")
     assert "toll-text" in md
+
+
+def test_seo_review_pages_sink():
+    cfg = yaml.safe_load((ROOT / "config/scam_or_nah/sources.yaml").read_text())
+    assert scout.intrigue("TradeBrahma Review 2026: AI Bot Features, Pricing, Is It Legit?", cfg) < \
+        scout.intrigue("Deepfake celebrity ads push a fake crypto app", cfg)
