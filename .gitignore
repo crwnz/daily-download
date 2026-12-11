@@ -15,3 +15,4 @@ assets/satisfying3d/
 # raw voice takes (mp3 copies are committed)
 voices/cast/*.wav
 voices/design/*.wav
+assets/music/yt/*.mp3
