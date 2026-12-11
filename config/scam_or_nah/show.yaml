@@ -1,0 +1,57 @@
+# Scam or Nah: show format and editorial rules. Read by ddl/son/pack.py and the writing session.
+
+show:
+  name: Scam or Nah
+  promise: "A courtroom of cartoon hosts puts one product, offer or trend on trial. SCAM, SUS or NAH."
+  audience: "13-35, very online, buys things from ads and TikTok Shop, gets the scam texts too."
+
+verdicts:
+  scam:
+    label: SCAM
+    means: "Designed to take your money or data under false pretenses. Fraud, impersonation, or a product that does not exist / does not do the core thing it claims."
+    needs: "At least one primary or official source (regulator, court filing, police/FBI/FTC alert, company's own statement) OR two independent reputable reports. If it names a real company or person, every accusation must be confirmed or attributed ('the FTC alleges...')."
+  sus:
+    label: SUS
+    means: "Legal and real, but with a catch: hidden fees, a subscription trap, overhyped claims, a real product sold by fakes, or 'works, but not like the ad says'."
+    needs: "Name the catch precisely and source it."
+  nah:
+    label: NAH
+    means: "Legit. It does what it says for the price it says. May still have a 'watch out for' note."
+    needs: "Evidence it delivers (independent testing, return policy, real company). Affiliate links allowed ONLY here, always disclosed, and never change the verdict."
+
+segments:            # long episode running order; each has a typical owner
+  - {id: cold_open, owner: velvetto,  what: "The pitch, read like the ad/text itself (Bananino/Phishino can perform it), then Velvetto's hook."}
+  - {id: the_case,  owner: gavelini,  what: "What's on trial, who's selling it, why people are seeing it right now (dated, sourced)."}
+  - {id: exhibits,  owner: tonno,     what: "Real evidence on screen: product photos, logos, screenshots, the actual text, numbers."}
+  - {id: the_tell,  owner: phishino,  what: "How the trick works / where the catch is. One spottable tell."}
+  - {id: sponsor,   owner: any,       what: "Optional parody ad from config/sponsors.yaml (long only, mid-roll)."}
+  - {id: cross_exam, owner: any,      what: "Two hosts argue the other side. The skeptic (Patatino) vs the believer."}
+  - {id: verdict,   owner: gavelini,  what: "SCAM / SUS / NAH with 2-3 plain reasons, gavel, stamp."}
+  - {id: protect,   owner: firewallo, what: "What to do: block/report steps, or the legit alternative."}
+  - {id: button,    owner: flamingotti, what: "Last line. Short. Often a callback."}
+
+formats:
+  long:
+    target_seconds: [420, 660]     # 7-11 min; ~150 wpm for this fast cast -> 1,050-1,650 words
+    words: [1000, 1700]
+    scenes_with_exhibits_min: 3
+  short:
+    target_seconds: [25, 50]
+    words: [60, 120]
+    shape: "Hook question in the first 2 seconds -> the tell -> verdict stamp -> one-line protect."
+
+freshness:
+  # Research must be current. Every source needs a published date (YYYY-MM-DD).
+  news_max_age_days: 45      # a "news" episode needs its newest source within this window
+  evergreen_hook_max_age_days: 120  # an evergreen episode still needs one recent, dated source as the "why now"
+  stale_stat_years: 2        # statistics older than this must be labelled with their year on screen
+
+honesty:
+  - "Verdicts follow evidence. Pick the verdict AFTER research; the backlog's 'lean' is only a hypothesis."
+  - "Jokes may exaggerate the hosts, never the facts. Any line with a number, a name or a claim cites a source."
+  - "Say 'alleged' / 'the FTC says' for anything not proven in court or admitted."
+  - "Never call a named small business or private person a scammer. Real companies: stick to sourced facts."
+  - "Never show victims' personal info. Blur phone numbers, names, faces of private people in screenshots."
+  - "Do not link to, or show a readable URL for, a live scam site. Show it defanged (hxxps, [.]) or blurred."
+  - "No working how-to for committing fraud. Explain the lever and the tell, not the setup."
+  - "Affiliate links: NAH only, disclosed in the description and out loud."

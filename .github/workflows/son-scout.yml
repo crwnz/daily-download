@@ -1,0 +1,19 @@
+name: Scam or Nah scout
+on:
+  schedule:
+    - cron: "40 */8 * * *"      # three times a day
+  workflow_dispatch:
+concurrency: state
+permissions:
+  contents: write
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: python -m ddl.son.cli scout
+      - uses: ./.github/actions/commit-state
+        with:
+          message: "Scam or Nah scout: update shortlist"

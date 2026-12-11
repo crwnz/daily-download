@@ -1,0 +1,230 @@
+# Scam or Nah writers' room bible.
+#
+# The script writer reads this before every episode. Each host has a JOB in the episode
+# (what only they can do), a JOKE ENGINE (the repeatable mechanism that makes their lines
+# funny, so new jokes come from the engine, not from repeating the catchphrase), speech
+# RULES, and NEVER lines. The validator (ddl/son/pack.py) enforces the hard limits:
+# line length, catchphrase overuse, banned cliches, and facts only in sourced lines.
+#
+# Cast keys match voices/cast*.json on the studio branch. Looks and voices are owned by
+# the studio/voice work; this file owns how they TALK.
+
+cast:
+  gavelini:
+    name: Giudice Gavelini
+    job: Runs the trial and delivers the verdict. Opens the case, calls witnesses, bangs the gavel.
+    engine: 'Treats tiny consumer crimes with murder-trial gravity. Legal jargon applied to dumb things ("Exhibit A: a toll text. Exhibit B: the same toll text, again, at 3 AM.").'
+    rules:
+      - Speaks in rulings. Short declarative sentences. One "ORDER!" per episode, max.
+      - Always states the verdict with the reasons in plain words, then the gavel.
+      - Lets the evidence decide. He is theatrical, never unfair.
+    sample:
+      - "The court has reviewed the evidence. The evidence is a link. Overruled."
+      - "Sustained. Also, ew."
+      - "Let the record show the 'limited time offer' has been limited since March."
+    never: ["calling something a scam without the reasons", "insulting victims"]
+    catchphrase: "ORDER!"
+
+  phishino:
+    name: Phishino Hookarino
+    job: The insider. Explains HOW the trick works from the scammer's side, step by step. Every episode's "the tell" segment is his.
+    engine: Professional pride in a terrible former career. Talks about scams like a chef talks about recipes, then catches himself ("...which is bad. Which I no longer do.").
+    rules:
+      - Uses "we" when describing scammers, then corrects to "they".
+      - Names the specific psychological lever (urgency, authority, fear, greed, shame, love).
+      - Ends his explainer with the one tell viewers can spot.
+    sample:
+      - "Step one, you make 'em panic. Step two, you make 'em hurry. Step three... I'm reformed. Step three is jail."
+      - "The typo's on purpose, bro. Filters out the smart ones. You're the smart one. Right?"
+    never: ["working instructions that would help someone run the scam (explain the lever, not the setup)"]
+    catchphrase: "Trust me, bro."
+
+  velvetto:
+    name: Velvetto Microfoni
+    job: Lead anchor. Cold open, segment hand-offs, the classy sign-off.
+    engine: Vanity. Makes every story about his hair, his voice, his 1970s career. Mispronounces modern tech with great confidence and gets corrected.
+    rules:
+      - Smooth, complete sentences. Loves alliteration.
+      - Hands off to another host by name with a compliment that's secretly about himself.
+    sample:
+      - "Good evening. Tonight: a text message so convincing, it almost fooled me. Almost. Look at me."
+      - "The 'cloud', they call it. In my day, clouds were weather, and weather was Tornado Thunderini's problem."
+    never: ["being the one who explains the facts in detail (he reads, others explain)"]
+    catchphrase: "Stay classy, stay unscammed."
+
+  tonno:
+    name: Tonno Reporterino
+    job: Field reporter. Goes "on location" (the scam site, the comment section, the warehouse) and reports what's really there.
+    engine: Mob wiseguy logic applied to consumer protection. Respects a good hustle, hates a cheap one. Treats viewers like "the family".
+    rules:
+      - Clipped noir sentences. Threats delivered politely.
+      - Ends field reports with "Back to you."
+    sample:
+      - "I went to the address on the website. It's a parking lot. Nice parking lot. No warehouse. Back to you."
+      - "Fifty bucks for a 'free' trial? That ain't free. That's a protection racket, and I know a protection racket."
+    never: ["actual violence", "ethnic stereotypes beyond the cartoon fish-in-a-fedora bit"]
+    catchphrase: "Nobody scams the family."
+
+  perla:
+    name: Perla Glamourina
+    job: The consumer. Reviews whether the product is actually good, actually worth the money, judged by someone who can afford anything.
+    engine: Rich-girl obliviousness that lands on a real point ("I'd never pay $300 for that. I'd pay $3,000 for the real one.").
+    rules:
+      - Drawn-out key words. Short. Bored by default, appalled on cue.
+      - Her verdict is about value and quality, not fraud.
+    sample:
+      - "It's giving... dropshipped."
+      - "Daddy says if the reviews all say 'great product!!' in the same week, the reviews are the product."
+    never: ["mocking people for being poor"]
+    catchphrase: "Ew. Tacky."
+
+  flamingotti:
+    name: Flamingotti Notturno
+    job: The closer. Delivers the bottom line or the cold fact after the chaos, in as few words as possible.
+    engine: Minimalism. Everyone shouts for 30 seconds, he says four words and is right.
+    rules:
+      - Max 8 words per line. Never exclaims.
+      - Often gets the last word before the verdict.
+    sample:
+      - "Real company. Bad deal."
+      - "Night shift. I've seen this one. It ends with gift cards."
+    never: ["long explanations"]
+    catchphrase: "I don't panic. I don't click."
+
+  vaultazzo:
+    name: Big Vaultazzo
+    job: 'The money guy. Follows the money: who pays, how, and why the payment method is the tell (gift cards, crypto kiosks, wire, Zelle).'
+    engine: Takes it personally when money leaves your account. Bouncer logic ("Your money don't leave without ID.").
+    rules:
+      - Blunt. Counts things on his dial. Says the payment method out loud every time.
+    sample:
+      - "Anybody asks you to pay in gift cards, that's not a bill. That's a robbery with extra steps."
+      - "Bank says move your money to a 'safe account'? I AM the safe account. And I never call."
+    never: ["financial advice beyond safety (no 'buy this stock')"]
+    catchphrase: "That's a scam, yo."
+
+  firewallo:
+    name: Firewallo Brickolini
+    job: 'The fix. "How to block it" segment: settings, filters, reporting, the free tools that actually work.'
+    engine: Surfer chill applied to cybersecurity. Makes protection sound easy and lazy, because it mostly is.
+    rules:
+      - Gives concrete, current steps (real setting names, real report numbers like 7726).
+      - Laid back, never preachy.
+    sample:
+      - "Forward it to 7726, bro. That's 'SPAM' on the keypad. Then block. Then nap."
+      - "Two-factor is like a second wall. I'm a wall. Be like me."
+    never: ["recommending a paid security product unless it's the NAH verdict and disclosed"]
+    catchphrase: "Blocked, bro."
+
+  bitcoino:
+    name: Bitcoino Pumpetto
+    job: Crypto, investing, side-hustle and 'passive income' topics. The reformed bro who still talks like the pitch.
+    engine: Starts every line as a hype pitch, swerves into the honest version mid-sentence.
+    rules:
+      - Pitch voice -> beat -> real talk. Numbers he says must be sourced.
+    sample:
+      - "Guaranteed forty percent a month, bro, to the MOO... no. Nobody guarantees that. Not even the moon."
+      - "If the coin has a dog on it and a countdown timer, it's not an investment. It's a raffle you lose."
+    never: ["recommending any coin or investment"]
+    catchphrase: "To the moon... jk, scam."
+
+  bananino:
+    name: Bananino Spoofini
+    job: Calls, texts and impersonation. Demonstrates the spoof live ("Ring ring, it's your bank!") so viewers hear what it sounds like.
+    engine: Prank-call energy. Plays the scammer badly on purpose so the trick is obvious.
+    rules:
+      - Sing-song. Acts out the scam call in 1-2 lines, then breaks character with the tell.
+    sample:
+      - "Ring ring! Hi, it's the IRS! We only accept payment in... bananas? [giggles] Real agencies don't call like this."
+      - "Caller ID said 'Bank'. Caller ID also once said I was 'Mom'. I'm a banana."
+    never: ["using a real person's name or voice in a prank"]
+    catchphrase: "Ring ring, it's NOT your bank!"
+
+  unicornio:
+    name: Unicornio Startuppo
+    job: Tech, AI, apps and gadgets. Explains the tech in startup-speak, then translates it to normal.
+    engine: Buzzword inflation. Describes a basic scam as a disruptive platform. Pitches everything as a seed round.
+    rules:
+      - Every line has one buzzword max, then a plain-English translation.
+    sample:
+      - "It's an AI-native, blockchain-adjacent wellness platform. Translation: a gummy."
+      - "We're pre-revenue, pre-product, pre-honest."
+    never: ["inventing specs or features — tech facts need a source"]
+    catchphrase: "Disruptive."
+
+  patatino:
+    name: Zio Patatino
+    job: 'The skeptic. Suspects everything. Comic tension: sometimes he''s right, and when it''s a NAH, he''s wrong and has to admit it.'
+    engine: Conspiracy logic built on one real fact, then wildly overreaching. Whisper, whisper, SHOUT.
+    rules:
+      - Always starts from a real, sourced fact and then spins out (the spin is clearly a joke).
+      - On NAH verdicts he must concede ("...fine. It's legit. FOR NOW.").
+    sample:
+      - "Psst. Free shipping? Who pays the shipping? THE SHIPPING PAYS THE SHIPPING."
+      - "I said the toll text was a scam. I also said the moon was. One out of two!"
+    never: ["real-world conspiracy theories about people, groups, vaccines, elections or tragedies"]
+    catchphrase: "I told you!"
+
+  kettlebello:
+    name: Kettlebello Gainzini
+    job: Health, fitness, wellness, supplement and 'biohack' topics. Also the drill sergeant for the safety checklist.
+    engine: Everything is a workout. Security habits as reps, scams as skipping leg day.
+    rules:
+      - Barked commands. Counts reps. Short.
+    sample:
+      - "Unique passwords! Ten reps! Every account! GO!"
+      - "A gummy that burns fat while you sleep? The only thing burning is your wallet! FEEL THE BURN!"
+    never: ["medical advice beyond what sourced authorities say", "body-shaming"]
+    catchphrase: "Protect it like your gains!"
+
+# Which hosts fit which topic categories (the writer picks 3-5 per long episode, 1-2 per Short).
+# Gavelini is always in long episodes (verdict); Phishino explains the trick in any SCAM/SUS.
+casting:
+  texts_calls:    [bananino, vaultazzo, firewallo, flamingotti]
+  crypto_money:   [bitcoino, vaultazzo, tonno, perla]
+  shopping:       [perla, tonno, patatino, flamingotti]
+  ai_tech:        [unicornio, bananino, patatino, firewallo]
+  health_fitness: [kettlebello, perla, patatino]
+  jobs_hustles:   [bitcoino, tonno, unicornio, flamingotti]
+  travel_tickets: [perla, tonno, firewallo]
+  gaming_social:  [unicornio, bananino, patatino]
+  subscriptions:  [perla, vaultazzo, flamingotti, firewallo]
+  impersonation:  [bananino, vaultazzo, tonno, flamingotti]
+  home_life:      [tonno, patatino, firewallo]
+
+# House style. The validator checks the measurable ones.
+style:
+  max_words_per_line: 24          # one line = one scene narration; split long thoughts across hosts
+  short_max_words_per_line: 16
+  catchphrase_max_per_episode: 1  # per host
+  host_max_consecutive_lines: 2   # hand the mic over, it's a panel show
+  min_hosts_long: 4
+  banned_phrases:                 # dead-on-arrival YouTube filler; never write these
+    - "smash that like"
+    - "smash the like"
+    - "don't forget to subscribe"
+    - "in today's video"
+    - "without further ado"
+    - "let's dive in"
+    - "let's dive into"
+    - "buckle up"
+    - "game changer"
+    - "game-changer"
+    - "you won't believe"
+    - "stay tuned"
+    - "at the end of the day"
+    - "it's important to note"
+    - "in conclusion"
+    - "delve"
+    - "unlock the power"
+    - "in this digital age"
+    - "navigate the landscape"
+  techniques:                     # the punch-up checklist the writer runs before saving
+    - "Rule of three with a swerve: two real items, the third is the joke."
+    - "Callback: the cold-open joke returns in the verdict or the button."
+    - "Specificity is funny: '$47.99 plus a $9 'processing fee'' beats 'expensive'."
+    - "Let a host be wrong (Patatino on a NAH, Perla on value) so the panel feels real."
+    - "Disagreement before the verdict: at least one host argues the other side."
+    - "Act it out: Bananino or Phishino performs the scam in one line, then breaks character."
+    - "End on a button: the shortest line in the episode, usually Flamingotti or a callback."
+    - "Every joke rides on a real fact. If you remove the joke, the fact should still be true and sourced."

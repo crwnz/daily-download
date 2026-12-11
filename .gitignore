@@ -9,3 +9,4 @@ work/
 out/
 .pytest_cache/
 site/
+stories/son/*/exhibits/src/
