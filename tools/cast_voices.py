@@ -15,9 +15,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CAST = {k: v for k, v in json.loads((ROOT / "voices" / "cast.json").read_text()).items() if not k.startswith("_")}
-DESIGN = ROOT / "voices" / "design"
-OUT = ROOT / "voices" / "cast"
+import os
+V2 = os.environ.get("CAST_V2") == "1"           # v2 cast: voices/cast_v2.json -> voices/v2/{design,cast}
+CAST = {k: v for k, v in json.loads((ROOT / "voices" / ("cast_v2.json" if V2 else "cast.json")).read_text()).items()
+        if not k.startswith("_")}
+DESIGN = ROOT / "voices" / ("v2/design" if V2 else "design")
+OUT = ROOT / "voices" / ("v2/cast" if V2 else "cast")
 
 
 def design(keys):
@@ -79,6 +82,42 @@ def perform(keys):
             print("performed", key, part, flush=True)
 
 
+TURBO_TAGS = {"laugh": "[laugh]", "laughs": "[laugh]", "chuckle": "[chuckle]", "sigh": "[sigh]", "gasp": "[gasp]"}
+
+
+def _turbo_text(text: str) -> str:
+    """Keep the tags Chatterbox Turbo performs natively, drop stage directions it can't."""
+    import re
+    def sub(m):
+        return TURBO_TAGS.get(m.group(1).lower().strip(), "")
+    return re.sub(r"\s+", " ", re.sub(r"\[([^\]]+)\]", sub, text)).strip()
+
+
+def turbo(keys):
+    """Chatterbox Turbo: whole line in one pass (natural flow), native [laugh]/[sigh] tags, then
+    tightened: gaps over 0.25 s trimmed and a light speed-up, so characters talk at a lively pace."""
+    import subprocess
+    import torchaudio as ta
+    from chatterbox.tts_turbo import ChatterboxTurboTTS
+    OUT.mkdir(parents=True, exist_ok=True)
+    tts = ChatterboxTurboTTS.from_pretrained(device="cpu")
+    for key in keys:
+        c = CAST[key]
+        ref = Path(f"/tmp/ref2_{key}.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(DESIGN / f"{key}.wav"), "-t", "10", "-ac", "1",
+                        "-ar", "24000", "-sample_fmt", "s16", str(ref)], check=True)
+        speed = float(c.get("speed", 1.08))
+        for part in ("intro", "short"):
+            raw = Path(f"/tmp/raw2_{key}_{part}.wav")
+            wav = tts.generate(_turbo_text(c[part]), audio_prompt_path=str(ref), temperature=0.75)
+            ta.save(str(raw), wav, tts.sr)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
+                            "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.25:stop_threshold=-45dB,"
+                            f"atempo={speed},loudnorm=I=-16:TP=-1.5", "-ar", "48000",
+                            str(OUT / f"{key}_{part}.wav")], check=True)
+            print("turbo", key, part, flush=True)
+
+
 if __name__ == "__main__":
     cmd, keys = sys.argv[1], sys.argv[2:] or list(CAST)
-    {"design": design, "perform": perform}[cmd](keys)
+    {"design": design, "perform": perform, "turbo": turbo}[cmd](keys)
