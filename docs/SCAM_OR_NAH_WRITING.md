@@ -97,7 +97,7 @@ One visual per line. Types: `desk` (shot `single`, `two` or `round`, optional `s
 - the product or place: `{"source": "wikimedia", "query": "..."}` (CC0/PD/CC BY only, auto-credited)
 - a company's logo: `{"source": "logo", "brand": "..."}` (identification only)
 - a government warning page: `{"source": "screenshot", "page_url": "https://...gov/..."}` (public domain)
-- a product page, ad or article: `{"source": "screenshot", "page_url": "...", "blur": [[x,y,w,h]]}` (fair use, we comment on it)
+- a product page, ad or article: `{"source": "screenshot", "page_url": "...", "crop": [x,y,w,h], "blur": [[x,y,w,h]]}` (fractions of the page; crop to the part you talk about) (fair use, we comment on it)
 - the scam text/email/pop-up itself: `{"source": "recreation", "kind": "sms", "sender": "...", "text": "..."}` (we draw it; links and numbers are defanged automatically)
 - a press photo: `{"source": "url", "image_url": "...", "basis": "press_kit", "terms_url": "..."}`
 Every exhibit needs a `caption`. Never screenshot a live scam site.

@@ -636,7 +636,13 @@
       "type": "exhibit",
       "source": "screenshot",
       "page_url": "https://www.ic3.gov/PSA/2026/psa260917",
-      "caption": "FBI warning, September 2026"
+      "caption": "FBI warning, September 2026",
+      "crop": [
+       0.22,
+       0.0,
+       0.56,
+       0.62
+      ]
      },
      "segment": "the_tell",
      "sources": [
@@ -1036,7 +1042,13 @@
       "type": "exhibit",
       "source": "screenshot",
       "page_url": "https://www.ic3.gov/PSA/2026/psa260720",
-      "caption": "The real IC3 never asks you to pay"
+      "caption": "The real IC3 never asks you to pay",
+      "crop": [
+       0.22,
+       0.0,
+       0.56,
+       0.62
+      ]
      },
      "segment": "protect",
      "sources": [

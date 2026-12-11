@@ -223,10 +223,14 @@ def resolve_screenshot(v: dict, dest: Path, fmt: str) -> Exhibit:
                 pg.screenshot(path=str(out))
             b.close()
     img = Image.open(out).convert("RGB")
+    if v.get("crop"):                      # [x, y, w, h] fractions: zoom to the part we talk about
+        x, y, w, h = v["crop"]
+        img = img.crop((int(x * img.width), int(y * img.height), int((x + w) * img.width), int((y + h) * img.height)))
     for box in v.get("blur", []):          # [x, y, w, h] as fractions 0-1 of the image
         x, y, w, h = [int(c * s) for c, s in zip(box, (img.width, img.height, img.width, img.height))]
         region = img.crop((x, y, x + w, y + h)).filter(ImageFilter.GaussianBlur(max(8, w // 12)))
         img.paste(region, (x, y))
+    out = out.with_name(out.stem + ("-" + hashlib.sha1(repr(v.get("crop")).encode()).hexdigest()[:6] if v.get("crop") or v.get("blur") else "") + ".png") if (v.get("crop") or v.get("blur")) else out
     img.save(out)
     host = re.sub(r"^https?://(www\.)?", "", page_url).split("/")[0]
     basis = "public_domain_us_gov" if gov_domain(page_url) else "fair_use_commentary"
