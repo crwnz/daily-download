@@ -1,0 +1,1247 @@
+{
+ "id": "2026-12-11-bitcoin-atm",
+ "show": "scam_or_nah",
+ "as_of": "2026-12-11",
+ "case": {
+  "question": "The Bitcoin ATM at your gas station: scam or nah?",
+  "subject": "Bitcoin ATMs (crypto kiosks)",
+  "subject_type": "product",
+  "kind": "news",
+  "category": "crypto_money",
+  "backlog_id": "bitcoin-atm"
+ },
+ "verdict": {
+  "call": "sus",
+  "reasons": [
+   {
+    "text": "Legal machines that do sell real crypto, but fees typically run 20-30%, even on fraudulent transactions.",
+    "sources": [
+     "stateline"
+    ]
+   },
+   {
+    "text": "Payments are effectively irreversible; AARP says recovering money sent through a kiosk is nearly impossible.",
+    "sources": [
+     "stateline"
+    ]
+   },
+   {
+    "text": "The FBI logged $389M in kiosk-related losses in 2025, and impersonators routinely direct victims to kiosks.",
+    "sources": [
+     "stateline",
+     "fbi-psa-sep"
+    ]
+   }
+  ],
+  "watch_out": "Anyone telling you to deposit cash into a crypto kiosk is a scammer."
+ },
+ "side_verdicts": [
+  {
+   "subject": "A caller telling you to move cash into a Bitcoin ATM to protect it",
+   "call": "scam",
+   "reason": "Bank and law-enforcement impersonators use exactly this script; real banks and police never ask.",
+   "sources": [
+    "fbi-psa-sep",
+    "wrdw"
+   ]
+  }
+ ],
+ "why_now": "Four states banned crypto kiosks in 2026, cities are following (Stateline, Nov 16 2026), and holiday scam warnings in December 2026 single out kiosk deposits.",
+ "sources": [
+  {
+   "id": "stateline",
+   "url": "https://stateline.org/2026/11/16/states-cities-move-to-ban-cryptocurrency-kiosks-as-scams-mount/",
+   "publisher": "Stateline",
+   "published": "2026-11-16",
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "wrdw",
+   "url": "https://www.wrdw.com/2026/12/04/scams-watch-out-this-holiday-season-csra/",
+   "publisher": "WRDW News 12",
+   "published": "2026-12-04",
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "fbi-psa-sep",
+   "url": "https://www.ic3.gov/PSA/2026/psa260917",
+   "publisher": "FBI Internet Crime Complaint Center",
+   "published": "2026-09-17",
+   "official": true,
+   "primary": true,
+   "accessed": "2026-12-11"
+  },
+  {
+   "id": "fbi-psa-jul",
+   "url": "https://www.ic3.gov/PSA/2026/psa260720",
+   "publisher": "FBI Internet Crime Complaint Center",
+   "published": "2026-07-20",
+   "official": true,
+   "primary": true,
+   "accessed": "2026-12-11"
+  }
+ ],
+ "claims": [
+  {
+   "text": "The FBI received 13,460 complaints involving crypto kiosks in 2025, with about $389 million in reported losses.",
+   "status": "reported",
+   "sources": [
+    "stateline"
+   ]
+  },
+  {
+   "text": "Kiosk complaints rose 23% and losses 58% from 2024 to 2025.",
+   "status": "reported",
+   "sources": [
+    "stateline",
+    "wrdw"
+   ]
+  },
+  {
+   "text": "Over half of kiosk complaints came from people over 50, who reported more than $302 million in losses.",
+   "status": "reported",
+   "sources": [
+    "stateline"
+   ]
+  },
+  {
+   "text": "Kiosk operators typically charge 20% to 30% in fees, even on fraudulent transactions.",
+   "status": "reported",
+   "sources": [
+    "stateline"
+   ]
+  },
+  {
+   "text": "Iowa's attorney general found 98% of Bitcoin Depot and 94% of CoinFlip transactions in Iowa were linked to scams.",
+   "status": "alleged",
+   "sources": [
+    "stateline"
+   ]
+  },
+  {
+   "text": "Indiana (March), Tennessee (July), Vermont (July) and Minnesota (August) banned crypto kiosks in 2026; Hawaii banned cash deposits from October 2026.",
+   "status": "reported",
+   "sources": [
+    "stateline"
+   ]
+  },
+  {
+   "text": "Bitcoin Depot filed for bankruptcy and took its kiosks offline in May.",
+   "status": "reported",
+   "sources": [
+    "stateline"
+   ]
+  },
+  {
+   "text": "CoinFlip's general counsel said it is inappropriate to ban a legal product because fraud is happening.",
+   "status": "confirmed",
+   "sources": [
+    "stateline"
+   ]
+  },
+  {
+   "text": "Scammers impersonating law enforcement demand payment including cash deposited into crypto kiosks.",
+   "status": "confirmed",
+   "sources": [
+    "fbi-psa-sep"
+   ]
+  },
+  {
+   "text": "The FTC says callers claiming to be a bank's fraud department may tell victims to move money to a 'safe' account, which goes to the scammer.",
+   "status": "reported",
+   "sources": [
+    "wrdw"
+   ]
+  },
+  {
+   "text": "IC3 never asks for payment to recover lost funds and never contacts people by phone or social media.",
+   "status": "confirmed",
+   "sources": [
+    "fbi-psa-jul"
+   ]
+  },
+  {
+   "text": "Some operators offer transaction holding periods, refunds to scam victims and 24/7 support.",
+   "status": "reported",
+   "sources": [
+    "stateline"
+   ]
+  },
+  {
+   "text": "Indiana Sen. Scott Baldwin said he could think of no substantial legitimate reasons to allow the kiosks; CoinFlip called the ban a shock and said it serves 17,000 Hoosiers.",
+   "status": "reported",
+   "sources": [
+    "stateline"
+   ]
+  },
+  {
+   "text": "Georgia had 361 complaints in 2025 involving about $7.5 million in reported losses, not all from kiosks.",
+   "status": "reported",
+   "sources": [
+    "wrdw"
+   ]
+  },
+  {
+   "text": "At least 20 Massachusetts communities had banned kiosks as of August; AARP counts at least 35 states with kiosk legislation since 2023, 18 passing laws in 2026.",
+   "status": "reported",
+   "sources": [
+    "stateline"
+   ]
+  },
+  {
+   "text": "A Connecticut State Police detective worries bans could push criminals toward harder-to-trace payment methods.",
+   "status": "reported",
+   "sources": [
+    "stateline"
+   ]
+  }
+ ],
+ "cast": [
+  "velvetto",
+  "gavelini",
+  "bananino",
+  "bitcoino",
+  "tonno",
+  "vaultazzo",
+  "flamingotti",
+  "patatino",
+  "phishino",
+  "perla",
+  "firewallo"
+ ],
+ "pronunciations": {
+  "Phishino": "fish-EE-no",
+  "CoinFlip": "coin flip",
+  "Gavelini": "gah-veh-LEE-nee"
+ },
+ "sponsor": {
+  "id": "moonrocket-coin"
+ },
+ "ai_disclosure": {
+  "contains_synthetic_media": false,
+  "reason": "Cartoon hosts and recreated messages are clearly labelled; no realistic depiction of real people or events."
+ },
+ "formats": {
+  "long": {
+   "title_options": [
+    "Bitcoin ATMs at the gas station: scam or nah?",
+    "We put Bitcoin ATMs on trial (the numbers are wild)",
+    "Why scammers love the Bitcoin machine at your gas station"
+   ],
+   "description": "The glowing Bitcoin machine next to the snacks: legit product or scammer's best friend? The Scam or Nah court looks at the FBI numbers, the states banning them, and the phone script that sends people there.\n\nVerdict: the call is a SCAM. The machine is SUS.\n\nThe MoonRocket Coin ad is a parody. It is not a real product.",
+   "tags": [
+    "bitcoin atm",
+    "crypto kiosk",
+    "scam",
+    "scam or nah",
+    "bank impersonation scam"
+   ],
+   "thumbnail": {
+    "text": "BITCOIN ATM: SCAM?"
+   },
+   "scenes": [
+    {
+     "id": "c01",
+     "host": "bananino",
+     "narration": "Ring ring! Hi, it's your bank's fraud department! Your savings are in danger. Quick, take out all your cash!",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "cold_open",
+     "chapter": "The call",
+     "delivery": "sing-song, fake-urgent"
+    },
+    {
+     "id": "c02",
+     "host": "bananino",
+     "narration": "Now drive to the gas station and feed it into the Bitcoin machine. For safety! [giggles]",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "cold_open"
+    },
+    {
+     "id": "c03",
+     "host": "velvetto",
+     "narration": "Good evening. That call is real. Not the bank part. The part where people actually do it.",
+     "visual": {
+      "type": "desk",
+      "shot": "two",
+      "screen": "BITCOIN ATM: SCAM OR NAH?"
+     },
+     "segment": "cold_open",
+     "sources": [
+      "fbi-psa-sep"
+     ]
+    },
+    {
+     "id": "c04",
+     "host": "velvetto",
+     "narration": "Tonight, the glowing box next to the beef jerky and the lottery tickets. Bitcoin ATMs. Scam, or nah?",
+     "visual": {
+      "type": "title",
+      "headline": "Bitcoin ATMs: Scam or Nah?",
+      "caption": "Tonight's case"
+     },
+     "segment": "cold_open"
+    },
+    {
+     "id": "k01",
+     "host": "gavelini",
+     "narration": "ORDER! The court calls its first witness: a vending machine that takes cash and gives you... vibes.",
+     "visual": {
+      "type": "desk",
+      "shot": "single",
+      "screen": "THE CASE"
+     },
+     "bit": true,
+     "segment": "the_case",
+     "chapter": "The case"
+    },
+    {
+     "id": "k02",
+     "host": "bitcoino",
+     "narration": "Objection, Your Honor! It gives you Bitcoin! Real crypto! Instantly! To the... okay, let me finish the sentence first.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "the_case"
+    },
+    {
+     "id": "k03",
+     "host": "bitcoino",
+     "narration": "Real talk? It's a legit machine. Cash goes in, crypto goes to whatever wallet address you scan.",
+     "visual": {
+      "type": "exhibit",
+      "source": "wikimedia",
+      "query": "Bitcoin ATM",
+      "caption": "A Bitcoin ATM, also called a crypto kiosk"
+     },
+     "segment": "exhibits"
+    },
+    {
+     "id": "k04",
+     "host": "gavelini",
+     "narration": "Whatever wallet you scan. The court notes that sentence is doing a LOT of work.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "the_case"
+    },
+    {
+     "id": "k05",
+     "host": "tonno",
+     "narration": "I went on location. Gas station. Bright screen. Big Bitcoin logo. Nobody behind a counter to ask questions.",
+     "visual": {
+      "type": "exhibit",
+      "source": "logo",
+      "brand": "Bitcoin",
+      "caption": "The Bitcoin logo, on a lot of these machines"
+     },
+     "segment": "exhibits"
+    },
+    {
+     "id": "k06",
+     "host": "tonno",
+     "narration": "That's the feature, see. No teller. No 'are you sure, sweetheart?' Back to you.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "the_case"
+    },
+    {
+     "id": "e01",
+     "host": "vaultazzo",
+     "narration": "Let's count the money. In 2025, the FBI got 13,460 complaints involving these kiosks.",
+     "visual": {
+      "type": "stat",
+      "value": "13,460",
+      "label": "crypto kiosk complaints to the FBI in 2025"
+     },
+     "segment": "exhibits",
+     "sources": [
+      "stateline"
+     ],
+     "chapter": "The evidence"
+    },
+    {
+     "id": "e02",
+     "host": "vaultazzo",
+     "narration": "Reported losses: about 389 million dollars. In one year. Through machines at gas stations.",
+     "visual": {
+      "type": "stat",
+      "value": "$389M",
+      "label": "reported losses through crypto kiosks, 2025 (FBI)"
+     },
+     "segment": "exhibits",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "e03",
+     "host": "flamingotti",
+     "narration": "Complaints up 23 percent. Losses up 58.",
+     "visual": {
+      "type": "compare",
+      "left": {
+       "title": "Complaints",
+       "points": [
+        "+23% vs 2024"
+       ]
+      },
+      "right": {
+       "title": "Losses",
+       "points": [
+        "+58% vs 2024"
+       ]
+      }
+     },
+     "segment": "exhibits",
+     "sources": [
+      "stateline",
+      "wrdw"
+     ]
+    },
+    {
+     "id": "e04",
+     "host": "vaultazzo",
+     "narration": "And over half the complaints came from people over 50. Over 302 million dollars of it. That's somebody's nonna, yo.",
+     "visual": {
+      "type": "stat",
+      "value": "$302M+",
+      "label": "reported kiosk losses from people over 50"
+     },
+     "segment": "exhibits",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "e04b",
+     "host": "perla",
+     "narration": "Ew. Targeting grandparents? That's not even a scam. That's just... tacky.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "exhibits"
+    },
+    {
+     "id": "e04c",
+     "host": "tonno",
+     "narration": "Georgia alone: 361 complaints in 2025, about 7.5 million dollars. Not all kiosks, to be fair. Still bad.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "exhibits",
+     "sources": [
+      "wrdw"
+     ]
+    },
+    {
+     "id": "e05",
+     "host": "patatino",
+     "narration": "Psst. You know who uses a cash machine with no teller and no take-backs? I'll tell you who.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "exhibits",
+     "delivery": "whisper"
+    },
+    {
+     "id": "e06",
+     "host": "patatino",
+     "narration": "SCAMMERS! And also some regular people! But MOSTLY... I don't have the full breakdown. But I have a FEELING!",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "exhibits",
+     "delivery": "whisper, then SHOUT"
+    },
+    {
+     "id": "e07",
+     "host": "gavelini",
+     "narration": "The court does not accept feelings. The court accepts Iowa.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "exhibits"
+    },
+    {
+     "id": "e08",
+     "host": "flamingotti",
+     "narration": "Iowa's attorney general looked at the transactions. Says 98 percent at Bitcoin Depot were tied to scams.",
+     "visual": {
+      "type": "stat",
+      "value": "98%",
+      "label": "Bitcoin Depot transactions in Iowa linked to scams, per the Iowa AG"
+     },
+     "segment": "exhibits",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "e09",
+     "host": "flamingotti",
+     "narration": "At CoinFlip, 94 percent. In Iowa. Per the attorney general.",
+     "visual": {
+      "type": "stat",
+      "value": "94%",
+      "label": "CoinFlip transactions in Iowa linked to scams, per the Iowa AG"
+     },
+     "segment": "exhibits",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "e10",
+     "host": "patatino",
+     "narration": "[gasps] I TOLD you! ...I didn't tell you specifically. But in my heart I told you.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "exhibits"
+    },
+    {
+     "id": "t01",
+     "host": "phishino",
+     "narration": "Okay. Phishino, reformed. Here's why we... why THEY love these machines. Three reasons.",
+     "visual": {
+      "type": "desk",
+      "shot": "single",
+      "screen": "THE TELL"
+     },
+     "segment": "the_tell",
+     "chapter": "How the trick works"
+    },
+    {
+     "id": "t02",
+     "host": "phishino",
+     "narration": "One: cash is easy. Grandma doesn't know crypto, but she knows how to go to the bank and take out cash.",
+     "visual": {
+      "type": "list",
+      "headline": "Why scammers love kiosks",
+      "items": [
+       "Cash is easy"
+      ]
+     },
+     "segment": "the_tell",
+     "sources": [
+      "wrdw"
+     ]
+    },
+    {
+     "id": "t02b",
+     "host": "perla",
+     "narration": "Grandma has cash at home? How quaint. Mine has a family office.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "the_tell"
+    },
+    {
+     "id": "t03",
+     "host": "phishino",
+     "narration": "Two: it's fast. Feed the bills, scan my QR code, the money's in my wallet before she gets back in the car.",
+     "visual": {
+      "type": "list",
+      "headline": "Why scammers love kiosks",
+      "items": [
+       "Cash is easy",
+       "It's fast"
+      ]
+     },
+     "segment": "the_tell",
+     "sources": [
+      "wrdw"
+     ]
+    },
+    {
+     "id": "t03b",
+     "host": "vaultazzo",
+     "narration": "Faster than my dial spins, yo. And I got a fast dial.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "the_tell"
+    },
+    {
+     "id": "t04",
+     "host": "phishino",
+     "narration": "Three: it's basically gone forever. AARP says getting it back is nearly impossible. Trust me, bro. I checked.",
+     "visual": {
+      "type": "list",
+      "headline": "Why scammers love kiosks",
+      "items": [
+       "Cash is easy",
+       "It's fast",
+       "It's basically gone forever"
+      ]
+     },
+     "segment": "the_tell",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "t05",
+     "host": "bananino",
+     "narration": "And the script is always the same! 'I'm from your bank.' 'I'm the police.' 'Your money's in danger, move it!'",
+     "visual": {
+      "type": "exhibit",
+      "source": "recreation",
+      "kind": "sms",
+      "sender": "BANK ALERT",
+      "text": "FRAUD DEPT: Your account is compromised. To protect your savings, withdraw cash today and deposit it at the Bitcoin ATM we send you. Do not tell bank staff. Call 1-800-555-0199 now.",
+      "caption": "The 'safe account' script, recreated"
+     },
+     "segment": "the_tell",
+     "sources": [
+      "wrdw",
+      "fbi-psa-sep"
+     ]
+    },
+    {
+     "id": "t06",
+     "host": "phishino",
+     "narration": "The FBI says fake cops and fake officials tell people to put cash into crypto kiosks. That's the tell.",
+     "visual": {
+      "type": "exhibit",
+      "source": "screenshot",
+      "page_url": "https://www.ic3.gov/PSA/2026/psa260917",
+      "caption": "FBI warning, September 2026",
+      "crop": [
+       0.22,
+       0.0,
+       0.56,
+       0.62
+      ]
+     },
+     "segment": "the_tell",
+     "sources": [
+      "fbi-psa-sep"
+     ]
+    },
+    {
+     "id": "t07",
+     "host": "flamingotti",
+     "narration": "Nobody real asks for crypto at a gas station.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "the_tell",
+     "sources": [
+      "fbi-psa-sep"
+     ]
+    },
+    {
+     "id": "ad1",
+     "host": "bitcoino",
+     "narration": "This episode is brought to you by MoonRocket Coin! Guaranteed 10,000 percent returns, says a celebrity who has never heard of us!",
+     "visual": {
+      "type": "sponsor",
+      "sponsor": "moonrocket-coin"
+     },
+     "segment": "sponsor",
+     "bit": true,
+     "chapter": "A word from our sponsor"
+    },
+    {
+     "id": "ad2",
+     "host": "bitcoino",
+     "narration": "MoonRocket! Not real. Not a coin. Not financial advice. Please do not look for it.",
+     "visual": {
+      "type": "sponsor",
+      "sponsor": "moonrocket-coin"
+     },
+     "segment": "sponsor",
+     "bit": true
+    },
+    {
+     "id": "x01",
+     "host": "gavelini",
+     "narration": "The court will now hear the defense. Somebody defend the machine.",
+     "visual": {
+      "type": "desk",
+      "shot": "round"
+     },
+     "bit": true,
+     "segment": "cross_exam",
+     "chapter": "Cross-examination"
+    },
+    {
+     "id": "x02",
+     "host": "bitcoino",
+     "narration": "Fine! It's a legal product. People do use it to buy crypto with cash, no bank account needed.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "x03",
+     "host": "bitcoino",
+     "narration": "Even CoinFlip's lawyer said it's 'inappropriate to ban a legal product because fraud is happening.'",
+     "visual": {
+      "type": "quote",
+      "quote": "It is inappropriate to ban a legal product because fraud is happening.",
+      "attribution": "Larry Lipka, CoinFlip general counsel (via Stateline)"
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "x04",
+     "host": "vaultazzo",
+     "narration": "Legal ain't the same as a good deal. These operators usually charge 20 to 30 percent in fees.",
+     "visual": {
+      "type": "stat",
+      "value": "20-30%",
+      "label": "typical crypto kiosk fees"
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "x05",
+     "host": "vaultazzo",
+     "narration": "Even when it's a scam, yo. You get robbed, and the robbery has a service charge.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "x06",
+     "host": "perla",
+     "narration": "Thirty percent? Daddy's yacht guy doesn't even charge thirty percent. And he's a pirate.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "cross_exam"
+    },
+    {
+     "id": "x07",
+     "host": "bitcoino",
+     "narration": "Some operators now do holding periods, refunds for scam victims, 24/7 support. Credit where it's due.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "x08",
+     "host": "patatino",
+     "narration": "And SOME states said, nah, unplug it. Indiana. Tennessee. Vermont. Minnesota. All in 2026!",
+     "visual": {
+      "type": "timeline",
+      "events": [
+       {
+        "date": "Mar 2026",
+        "text": "Indiana bans kiosks"
+       },
+       {
+        "date": "Jul 2026",
+        "text": "Tennessee, Vermont"
+       },
+       {
+        "date": "Aug 2026",
+        "text": "Minnesota"
+       },
+       {
+        "date": "Oct 2026",
+        "text": "Hawaii bans cash deposits"
+       }
+      ]
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "x09",
+     "host": "flamingotti",
+     "narration": "Hawaii banned feeding them cash. Since October.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "x09b",
+     "host": "patatino",
+     "narration": "Massachusetts? At least 20 towns banned them by August. TOWNS! The towns KNOW!",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "x09c",
+     "host": "vaultazzo",
+     "narration": "AARP counts at least 35 states with kiosk bills since 2023. Eighteen passed laws this year.",
+     "visual": {
+      "type": "stat",
+      "value": "18",
+      "label": "states that passed crypto kiosk laws in 2026 (AARP count)"
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "x09d",
+     "host": "bitcoino",
+     "narration": "Defense again! CoinFlip says it served 17,000 people in Indiana and called the ban a shock.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "x09e",
+     "host": "gavelini",
+     "narration": "And an Indiana senator said he couldn't think of substantial legitimate reasons to keep them. Noted. Both sides.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "x10",
+     "host": "bitcoino",
+     "narration": "And a Connecticut detective worries bans just push scammers to harder-to-trace payments. Fair point!",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "x11",
+     "host": "patatino",
+     "narration": "...fine. That's a good point. I hate good points.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "cross_exam"
+    },
+    {
+     "id": "x12",
+     "host": "tonno",
+     "narration": "Meanwhile, Bitcoin Depot went bankrupt, blamed the bans, and took its machines offline in May. Back to you.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "x13",
+     "host": "flamingotti",
+     "narration": "Jackson, Michigan banned them in October. Star, Idaho in September. Small towns. Big opinions.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "cross_exam",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "v01",
+     "host": "gavelini",
+     "narration": "The court has heard enough. Two verdicts tonight.",
+     "visual": {
+      "type": "desk",
+      "shot": "round",
+      "screen": "VERDICT"
+     },
+     "bit": true,
+     "segment": "verdict",
+     "chapter": "The verdict"
+    },
+    {
+     "id": "v02",
+     "host": "gavelini",
+     "narration": "Anyone who calls and tells you to put cash in a Bitcoin machine to 'protect' it? SCAM. Every single time.",
+     "visual": {
+      "type": "verdict",
+      "call": "scam",
+      "subject": "The 'move your cash into a Bitcoin ATM' call"
+     },
+     "segment": "verdict",
+     "sources": [
+      "fbi-psa-sep",
+      "wrdw"
+     ]
+    },
+    {
+     "id": "v02b",
+     "host": "patatino",
+     "narration": "Called it! ...Okay, the FBI called it. But I was nodding. Loudly.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "verdict"
+    },
+    {
+     "id": "v03",
+     "host": "gavelini",
+     "narration": "The machine itself: legal, real, but huge fees, no take-backs, and investigators say it's a scammer favorite.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "verdict",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "v03b",
+     "host": "perla",
+     "narration": "Legal but tacky. My favorite category. Of other people's things.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "verdict"
+    },
+    {
+     "id": "v04",
+     "host": "gavelini",
+     "narration": "The court finds the Bitcoin ATM... SUS.",
+     "visual": {
+      "type": "verdict",
+      "call": "sus"
+     },
+     "segment": "verdict"
+    },
+    {
+     "id": "p01",
+     "host": "firewallo",
+     "narration": "Dude, the fix is chill. Bank or cop calls about your money? Hang up. Call the number on your card yourself.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "protect",
+     "sources": [
+      "wrdw"
+     ],
+     "chapter": "Protect yourself"
+    },
+    {
+     "id": "p02",
+     "host": "firewallo",
+     "narration": "Never move money to a 'safe account.' There's no such thing, bro. The FTC says so.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "protect",
+     "sources": [
+      "wrdw"
+     ]
+    },
+    {
+     "id": "p02b",
+     "host": "vaultazzo",
+     "narration": "And if they say 'don't tell the bank'? Then the bank is exactly who you tell, yo.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "protect",
+     "sources": [
+      "fbi-psa-sep"
+     ]
+    },
+    {
+     "id": "p03",
+     "host": "firewallo",
+     "narration": "Already got hit? Report it at ic3.gov. Type it in yourself. They never charge to recover money.",
+     "visual": {
+      "type": "exhibit",
+      "source": "screenshot",
+      "page_url": "https://www.ic3.gov/PSA/2026/psa260720",
+      "caption": "The real IC3 never asks you to pay",
+      "crop": [
+       0.22,
+       0.0,
+       0.56,
+       0.62
+      ]
+     },
+     "segment": "protect",
+     "sources": [
+      "fbi-psa-jul"
+     ]
+    },
+    {
+     "id": "p04",
+     "host": "firewallo",
+     "narration": "And anyone offering to 'recover your crypto' for a fee? Blocked, bro. That's round two of the scam.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "protect",
+     "sources": [
+      "fbi-psa-jul"
+     ]
+    },
+    {
+     "id": "p04b",
+     "host": "phishino",
+     "narration": "One more tell. If the caller stays on the line while you drive to the machine? That's the old me. Hang up on me.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "protect",
+     "sources": [
+      "fbi-psa-sep"
+     ]
+    },
+    {
+     "id": "p04c",
+     "host": "vaultazzo",
+     "narration": "Real cops don't need you on speakerphone at a gas station at midnight, yo.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "protect"
+    },
+    {
+     "id": "p05",
+     "host": "bananino",
+     "narration": "Ring ring! It's... you, calling your grandma. Tell her about this one. [giggles]",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "protect"
+    },
+    {
+     "id": "b01",
+     "host": "velvetto",
+     "narration": "That is our case, ladies and gentlemen. Stay classy, stay unscammed.",
+     "visual": {
+      "type": "desk",
+      "shot": "two"
+     },
+     "bit": true,
+     "segment": "button"
+    },
+    {
+     "id": "b02",
+     "host": "flamingotti",
+     "narration": "Real banks don't live at gas stations.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "button"
+    }
+   ]
+  },
+  "short": {
+   "title_options": [
+    "Your 'bank' wants you at the Bitcoin ATM?"
+   ],
+   "description": "Real banks never ask you to move cash into a crypto machine. Verdict inside.",
+   "scenes": [
+    {
+     "id": "h01",
+     "host": "bananino",
+     "narration": "Your bank says move your cash into a Bitcoin ATM?",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "cold_open",
+     "sources": [
+      "wrdw"
+     ]
+    },
+    {
+     "id": "h02",
+     "host": "phishino",
+     "narration": "That's not your bank. That's me. Well, old me.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "bit": true,
+     "segment": "the_tell"
+    },
+    {
+     "id": "h03",
+     "host": "phishino",
+     "narration": "Fake banks and fake cops push cash into crypto kiosks. The FBI warns about it.",
+     "visual": {
+      "type": "exhibit",
+      "source": "recreation",
+      "kind": "sms",
+      "sender": "BANK ALERT",
+      "text": "FRAUD DEPT: Withdraw your cash and deposit it at the Bitcoin ATM we send you. Do not tell bank staff.",
+      "caption": "The script, recreated"
+     },
+     "segment": "the_tell",
+     "sources": [
+      "fbi-psa-sep"
+     ]
+    },
+    {
+     "id": "h04",
+     "host": "vaultazzo",
+     "narration": "Kiosk losses hit about 389 million dollars in 2025, yo.",
+     "visual": {
+      "type": "stat",
+      "value": "$389M",
+      "label": "crypto kiosk losses, 2025 (FBI)"
+     },
+     "segment": "exhibits",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "h05",
+     "host": "flamingotti",
+     "narration": "Fees run 20 to 30 percent. No take-backs.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "exhibits",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "h06",
+     "host": "gavelini",
+     "narration": "The call? SCAM.",
+     "visual": {
+      "type": "verdict",
+      "call": "scam",
+      "subject": "The 'move your cash' call"
+     },
+     "segment": "verdict",
+     "sources": [
+      "fbi-psa-sep"
+     ]
+    },
+    {
+     "id": "h07",
+     "host": "gavelini",
+     "narration": "The machine itself? Legal, but SUS.",
+     "visual": {
+      "type": "verdict",
+      "call": "sus"
+     },
+     "segment": "verdict",
+     "sources": [
+      "stateline"
+     ]
+    },
+    {
+     "id": "h08",
+     "host": "firewallo",
+     "narration": "Hang up. Call the number on your card. Chill.",
+     "visual": {
+      "type": "desk",
+      "shot": "single"
+     },
+     "segment": "protect",
+     "sources": [
+      "wrdw"
+     ]
+    }
+   ]
+  }
+ }
+}

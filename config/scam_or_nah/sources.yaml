@@ -1,0 +1,94 @@
+# Where the Scam or Nah scout looks for fresh cases. All free, no keys.
+# A failing source is logged and skipped. credibility is 0-1 (official regulators highest).
+# The scout keeps only items newer than max_age_days and writes state/son_shortlist.{md,json}.
+max_age_days: 21
+
+rss:
+  # Official: regulators and law enforcement (US government works are public domain)
+  - {name: FTC consumer alerts,       url: "https://consumer.ftc.gov/blog/gd-rss.xml",                         credibility: 0.95, official: true}
+  - {name: FTC consumer protection PR, url: "https://www.ftc.gov/feeds/press-release-consumer-protection.xml",  credibility: 0.95, official: true}
+  - {name: FTC business blog,         url: "https://www.ftc.gov/feeds/business-blog-gd.xml",                   credibility: 0.9,  official: true}
+  # Security and scam reporting
+  - {name: Krebs on Security,         url: "https://krebsonsecurity.com/feed/",                                credibility: 0.85}
+  - {name: Malwarebytes Labs,         url: "https://www.malwarebytes.com/blog/feed/index.xml",                 credibility: 0.8}
+  - {name: BleepingComputer,          url: "https://www.bleepingcomputer.com/feed/",                           credibility: 0.8}
+  - {name: 404 Media,                 url: "https://www.404media.co/rss/",                                     credibility: 0.75}
+  # What real people are seeing right now (signal, not a source to cite)
+  - {name: r/Scams top this week,     url: "https://www.reddit.com/r/Scams/top/.rss?t=week",                   credibility: 0.3, signal_only: true}
+  - {name: r/isthisascam this week,   url: "https://www.reddit.com/r/IsThisAScam/top/.rss?t=week",             credibility: 0.3, signal_only: true}
+
+# Google News search feeds: the freshest broad net. `when:7d` keeps them to the last week.
+google_news:
+  base: "https://news.google.com/rss/search"
+  params: {hl: en-US, gl: US, ceid: "US:en"}
+  credibility: 0.6
+  queries:
+    - "scam warning when:7d"
+    - "FTC alleges when:7d"
+    - "attorney general consumer alert when:7d"
+    - "\"is it legit\" OR \"is it a scam\" when:7d"
+    - "deepfake scam when:7d"
+    - "crypto scam when:7d"
+    - "text message scam when:7d"
+    - "viral product TikTok when:7d"
+    - "class action deceptive when:7d"
+    - "recall CPSC when:7d"
+    - "FDA warning letter when:7d"
+    - "hidden fees lawsuit when:7d"
+
+# HTML index pages that list dated alerts (no RSS). The scout pulls links matching `link_pattern`.
+html_lists:
+  - name: FTC consumer alerts archive
+    url: "https://consumer.ftc.gov/consumer-alerts/archive/{yyyymm}"     # this month and last month
+    link_pattern: "/consumer-alerts/(\\d{4})/(\\d{2})/[a-z0-9-]+"
+    base: "https://consumer.ftc.gov"
+    credibility: 0.95
+    official: true
+  - name: FBI IC3 public service announcements
+    url: "https://www.ic3.gov/PSA"
+    link_pattern: "/PSA/(\\d{4})/[Pp][Ss][Aa](\\d{6})"
+    base: "https://www.ic3.gov"
+    credibility: 0.95
+    official: true
+
+# Words that make a case intriguing (+) or dull (-) for this channel. Case-insensitive.
+intrigue:
+  plus:
+    viral: 3
+    tiktok: 3
+    deepfake: 4
+    "ai ": 2
+    celebrity: 3
+    crypto: 2
+    bitcoin: 2
+    "$": 2
+    million: 2
+    billion: 3
+    "new ": 1
+    "is it": 3
+    legit: 3
+    warning: 1
+    alleges: 2
+    lawsuit: 2
+    banned: 2
+    fake: 2
+    hidden fee: 3
+    subscription: 2
+    gift card: 2
+    text: 1
+    "app": 1
+    instagram: 2
+    amazon: 2
+    iphone: 2
+    gaming: 2
+    roblox: 3
+    influencer: 3
+  minus:
+    webinar: -4
+    report to congress: -3
+    comment period: -3
+    workshop: -3
+    "annual report": -2
+    franchise rule: -1
+    merger: -2
+  block: [shooting, murder, suicide, rape, child abuse, massacre]

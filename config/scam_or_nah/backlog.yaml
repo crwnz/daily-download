@@ -1,0 +1,1528 @@
+# Scam or Nah topic backlog: base material to draw from.
+#
+# Each topic is a CASE the panel can put on trial. `lean` is a hypothesis from the backlog
+# writer, NOT a verdict: research decides (see config/scam_or_nah/show.yaml "honesty").
+# `fresh` is the latest dated news hook we know of; the writer must still find a source
+# from the last 45 days (news) or 120 days (evergreen) before writing. The scout
+# (python -m ddl.son.cli scout) matches new headlines to these ids by keywords and bumps them.
+#
+# fields: id, q (the trial question / title seed), cat (writers_room.yaml casting key),
+#   lean (scam|sus|nah|open), hook (first line idea), angle (what makes it intriguing),
+#   research (what to verify, where), exhibits (real visuals to show), fmt (short|long|both),
+#   kw (scout match keywords), fresh (optional {date, url, note})
+
+topics:
+# ---------------------------------------------------------------- texts and calls
+- id: toll-text
+  q: "'You owe $6.99 in unpaid tolls' text: scam or nah?"
+  cat: texts_calls
+  lean: scam
+  hook: "Six dollars and ninety-nine cents. That's the price of your entire bank account."
+  angle: "Why a tiny amount works better than a big one; the same text hits states with no toll roads."
+  research: "FBI IC3 / FTC toll smishing alerts; state toll agency warnings (E-ZPass, SunPass, FasTrak); how real toll agencies bill."
+  exhibits: ["recreation of the text (blur numbers)", "toll agency official warning page screenshot", "state map of reports"]
+  fmt: both
+  kw: [toll, e-zpass, sunpass, fastrak, unpaid toll]
+- id: package-redelivery
+  q: "'Your package could not be delivered' text: scam or nah?"
+  cat: texts_calls
+  lean: scam
+  hook: "You didn't order anything. You still clicked. That's the whole trick."
+  angle: "Peaks every December; USPS never texts a link unless you signed up with a tracking number."
+  research: "USPS Postal Inspection Service smishing page; Georgia CPD Dec 2 2026 warning (via WRDW)."
+  exhibits: ["recreation of the text", "USPS official 'smishing' page screenshot", "USPS logo (nominative)"]
+  fmt: both
+  kw: [usps, package, delivery, redelivery, ups, fedex, dhl]
+  fresh: {date: "2026-12-04", url: "https://www.wrdw.com/2026/12/04/scams-watch-out-this-holiday-season-csra/", note: "Georgia consumer protection delivery-text warning, Dec 2 2026"}
+- id: wrong-number-hi
+  q: "'Hi, is this Jessica?' wrong-number text: scam or nah?"
+  cat: texts_calls
+  lean: scam
+  hook: "A stranger texts the wrong number. Three weeks later, you're 'investing' together."
+  angle: "Pig-butchering explained from the first innocent text to the fake trading app; links to organized crime compounds."
+  research: "FBI/IC3 crypto investment fraud data; FTC 'global fraud networks' alert Nov 24 2026; UN/ProPublica reporting on scam compounds."
+  exhibits: ["recreation of the chat", "screenshot of FTC alert", "map graphic of scam compound regions (original)"]
+  fmt: long
+  kw: [pig butchering, wrong number, romance investment, scam compound]
+- id: bank-fraud-dept-safe-account
+  q: "'This is your bank's fraud department, move your money to a safe account': scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "Your bank called to protect your money. By taking it."
+  angle: "Caller ID spoofing + real personal data makes it convincing; banks never ask you to move money."
+  research: "FTC data: business/bank impersonation losses near $1B in 2025 (via WRDW Dec 4 2026); FBI account takeover warnings."
+  exhibits: ["recreation of call screen with spoofed ID", "FTC chart (redrawn from data)", "bank logos only if a bank issued a warning (nominative)"]
+  fmt: both
+  kw: [bank impersonation, fraud department, safe account, account takeover]
+  fresh: {date: "2026-12-04", url: "https://www.wrdw.com/2026/12/04/scams-watch-out-this-holiday-season-csra/", note: "FTC: bank/business impersonation losses rose from $866M (2024) to ~ $1B (2025)"}
+- id: one-time-code-request
+  q: "'I sent you a code by mistake, can you send it back?': scam or nah?"
+  cat: texts_calls
+  lean: scam
+  hook: "The six most expensive digits you'll ever text."
+  angle: "Explains how a 2FA code lets someone take over WhatsApp, Instagram, bank."
+  research: "FBI account takeover advisories; platform help pages (WhatsApp, Meta)."
+  exhibits: ["recreation of the chat", "WhatsApp help page screenshot"]
+  fmt: short
+  kw: [verification code, one-time code, 2fa code, otp]
+- id: jury-duty-warrant
+  q: "'You missed jury duty, pay the fine or get arrested' call: scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "Courts send letters. Scammers send panic."
+  angle: "FBI: 6,833 complaints and ~$36M lost (Jan 2025-Jul 2026); fake officers stay on the line so you can't check."
+  research: "FBI IC3 PSA I-091726-PSA (Sep 17 2026); local court warnings."
+  exhibits: ["IC3 PSA screenshot (US gov, public domain)", "recreation of a fake 'warrant' text"]
+  fmt: both
+  kw: [jury duty, warrant, missed court, arrest warrant]
+  fresh: {date: "2026-09-17", url: "https://www.ic3.gov/PSA/2026/psa260917", note: "FBI: ~61,000 complaints, $1.6B lost to law-enforcement impersonation Jan 2025-Jul 2026"}
+- id: grandkid-emergency
+  q: "'Grandma, I'm in jail, don't tell mom' call: scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "The voice sounds exactly like him. That's the problem."
+  angle: "AI voice clones from 3 seconds of audio; family safe word as the fix."
+  research: "FTC grandkid scam alert Nov 18 2026; FTC voice cloning guidance; reported cases."
+  exhibits: ["FTC alert screenshot", "original graphic: 'safe word' card"]
+  fmt: both
+  kw: [grandparent scam, grandkid, voice clone, family emergency]
+  fresh: {date: "2026-11-18", url: "https://consumer.ftc.gov/consumer-alerts/archive/202611", note: "FTC: 'Grandpa, I need your help!' grandkid scam alert"}
+- id: fake-fbi-recovery
+  q: "'We're from the FBI and we can recover your lost money': scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "You got scammed. Good news: the scammers have a refund department."
+  angle: "Recovery scams target people twice; deepfake video of an FBI leader pointing to a fake IC3 site."
+  research: "FBI IC3 PSA I-072026-PSA (Jul 20 2026)."
+  exhibits: ["IC3 PSA screenshot", "defanged fake-site URL graphic"]
+  fmt: both
+  kw: [recovery scam, ic3 impersonation, fund recovery]
+  fresh: {date: "2026-07-20", url: "https://www.ic3.gov/PSA/2026/psa260720", note: "FBI: scammers impersonating IC3, deepfake video, fake IC3 site"}
+- id: fake-ftc-sites
+  q: "A website that looks exactly like the FTC: scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "Even the scam police have a scam police."
+  angle: "Imposter government sites in search ads; always type .gov yourself."
+  research: "FTC alert 'How to spot fake FTC websites' Nov 12 2026."
+  exhibits: ["FTC alert screenshot", "side-by-side real vs fake URL graphic (original)"]
+  fmt: short
+  kw: [ftc impersonator, fake government website, imposter site]
+  fresh: {date: "2026-11-12", url: "https://consumer.ftc.gov/consumer-alerts/archive/202611", note: "FTC alert on fake FTC websites"}
+- id: student-loan-forgiveness-call
+  q: "'You qualify for student loan forgiveness, just pay a $299 fee': scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "Free forgiveness. Only $299. Pick one."
+  angle: "Everything they offer is free at studentaid.gov."
+  research: "Dept. of Education / FTC warnings, current policy status."
+  exhibits: ["studentaid.gov screenshot", "recreation of the robocall transcript"]
+  fmt: short
+  kw: [student loan forgiveness, student loan scam]
+- id: amazon-order-call
+  q: "'Amazon here, did you order an iPhone 17 for $1,299?' call: scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "You didn't buy an iPhone. They're about to buy one with your money."
+  angle: "Fake-charge calls → remote-access app → 'refund' overpayment trick."
+  research: "Amazon's own scam page; FTC impersonation data."
+  exhibits: ["Amazon help page screenshot", "Amazon logo (nominative)", "recreation of call transcript"]
+  fmt: both
+  kw: [amazon impersonation, amazon order call, refund scam]
+- id: tech-support-popup
+  q: "'Your computer is infected, call Microsoft now' pop-up: scam or nah?"
+  cat: ai_tech
+  lean: scam
+  hook: "Your computer is screaming. Your computer is fine."
+  angle: "Browser lock pages, fake beeping, remote-access tools."
+  research: "Microsoft support scam guidance; FTC tech support scam data."
+  exhibits: ["recreation of the pop-up (defanged)", "Microsoft help page screenshot"]
+  fmt: short
+  kw: [tech support scam, pop-up, microsoft support]
+- id: home-warranty-letter
+  q: "That official-looking 'final notice' home warranty letter: scam or nah?"
+  cat: home_life
+  lean: sus
+  hook: "FINAL NOTICE. For something you never had."
+  angle: "Not always illegal, but designed to look like a bill. FTC: you don't need it."
+  research: "FTC alert Dec 3 2026 on home warranty letters."
+  exhibits: ["FTC alert screenshot", "recreation of a letter with fake brand"]
+  fmt: short
+  kw: [home warranty, final notice letter]
+  fresh: {date: "2026-12-03", url: "https://consumer.ftc.gov/consumer-alerts/archive/202611", note: "FTC: That home warranty letter may not be what it seems"}
+- id: car-warranty-robocall
+  q: "'We've been trying to reach you about your car's extended warranty': scam or nah?"
+  cat: texts_calls
+  lean: scam
+  hook: "The most famous phone call in America. Still not your warranty."
+  angle: "Meme history + FCC enforcement + why robocalls still get through."
+  research: "FCC robocall enforcement actions; current STIR/SHAKEN status."
+  exhibits: ["FCC press release screenshot", "meme timeline (original graphic)"]
+  fmt: short
+  kw: [car warranty, robocall, extended warranty]
+- id: venmo-wrong-send
+  q: "'Oops I sent you $500 on Venmo by accident, please send it back': scam or nah?"
+  cat: crypto_money
+  lean: scam
+  hook: "Free money appeared. Do not touch the free money."
+  angle: "Stolen card funds the 'accident', you refund real money, the original payment reverses."
+  research: "Venmo/Cash App help pages on accidental payments."
+  exhibits: ["recreation of the app notification", "Venmo help page screenshot"]
+  fmt: short
+  kw: [venmo, cash app, accidental payment, zelle]
+- id: zelle-refund
+  q: "Your bank's 'Zelle refund' text: scam or nah?"
+  cat: crypto_money
+  lean: scam
+  hook: "To get your money back, send money. Wait."
+  angle: "Zelle payments are like cash; bank 'help' that asks you to Zelle yourself."
+  research: "Bank/Zelle scam guidance; CFPB actions."
+  exhibits: ["recreation of the text", "Zelle safety page screenshot"]
+  fmt: short
+  kw: [zelle]
+- id: whatsapp-hi-mum
+  q: "'Hi Mum, I dropped my phone, this is my new number': scam or nah?"
+  cat: texts_calls
+  lean: scam
+  hook: "New number. Same kid. Different bank account."
+  angle: "Started in the UK/Australia; why 'new number' is the tell."
+  research: "UK Action Fraud / Australian Scamwatch alerts; recent figures."
+  exhibits: ["recreation of the chat", "Scamwatch page screenshot (check license)"]
+  fmt: short
+  kw: [hi mum, new number, whatsapp scam]
+- id: qr-code-parking
+  q: "A QR code sticker on a parking meter: scam or nah?"
+  cat: home_life
+  lean: scam
+  hook: "That QR code has a sticker under it. The real one."
+  angle: "Quishing: sticker over real code; city warnings."
+  research: "City/police warnings on fake parking QR codes; FTC QR code alert."
+  exhibits: ["Wikimedia photo of a parking meter", "recreation of the sticker"]
+  fmt: short
+  kw: [qr code, quishing, parking meter]
+- id: brushing-mystery-package
+  q: "A free package you never ordered shows up: scam or nah?"
+  cat: shopping
+  lean: sus
+  hook: "Free stuff arrived. You are the product review."
+  angle: "Brushing scams fake verified reviews; the 2025 seed packets story; when it's a data-leak sign."
+  research: "FTC on unordered merchandise (you can keep it); USPS/agriculture warnings on seeds."
+  exhibits: ["Wikimedia photo of a package", "FTC page screenshot"]
+  fmt: short
+  kw: [brushing, unordered package, mystery package]
+# ---------------------------------------------------------------- crypto and money
+- id: bitcoin-atm
+  q: "The Bitcoin ATM at your gas station: scam or nah?"
+  cat: crypto_money
+  lean: sus
+  hook: "It looks like an ATM. It works like a one-way door."
+  angle: "Legal machines, 20-30% fees, and investigators found most transactions scam-linked in one state; four states banned them in 2026."
+  research: "Stateline Nov 16 2026; FBI 2025 IC3 report kiosk data; Iowa AG findings; AARP state tracker."
+  exhibits: ["Wikimedia photo of a bitcoin ATM", "state ban map (original)", "FBI stat card"]
+  fmt: both
+  kw: [bitcoin atm, crypto atm, crypto kiosk, coinflip, bitcoin depot]
+  fresh: {date: "2026-11-16", url: "https://stateline.org/2026/11/16/states-cities-move-to-ban-cryptocurrency-kiosks-as-scams-mount/", note: "Indiana, Tennessee, Vermont, Minnesota bans; $389M kiosk losses in 2025"}
+- id: crypto-giveaway-livestream
+  q: "'Send 1 ETH, get 2 back' livestream with a famous CEO: scam or nah?"
+  cat: crypto_money
+  lean: scam
+  hook: "Double your money. Says a deepfake on a hacked channel."
+  angle: "Hijacked YouTube channels + deepfake CEOs; why nobody 'doubles' crypto."
+  research: "Reports of deepfake crypto giveaways on YouTube; platform responses."
+  exhibits: ["recreation of the stream overlay with fake names", "YouTube policy page screenshot"]
+  fmt: both
+  kw: [crypto giveaway, double your crypto, deepfake livestream]
+- id: memecoin-launch
+  q: "A brand-new memecoin a celebrity is promoting: scam or nah?"
+  cat: crypto_money
+  lean: sus
+  hook: "The chart only goes up. Until the people who made it sell."
+  angle: "Rug pulls, insider wallets, bonding curves; on-chain data shows who got in first."
+  research: "On-chain analyses of recent celebrity coins; SEC/CFTC statements."
+  exhibits: ["chart redrawn from public data", "Wikimedia photo only if CC"]
+  fmt: long
+  kw: [memecoin, rug pull, pump.fun, celebrity coin]
+- id: trading-bot-ai
+  q: "An 'AI trading bot' that guarantees 3% a day: scam or nah?"
+  cat: crypto_money
+  lean: scam
+  hook: "Three percent a day is 4,700,000 percent a year. Do the math. Then delete the app."
+  angle: "Compounding math kills it instantly; CFTC warnings on AI trading bots."
+  research: "CFTC customer advisory on AI trading scams; SEC investor alerts."
+  exhibits: ["compound-interest chart (original)", "CFTC advisory screenshot"]
+  fmt: both
+  kw: [ai trading bot, trading bot, guaranteed returns]
+- id: prediction-markets
+  q: "Sports 'prediction markets' like Kalshi and Polymarket: scam or nah?"
+  cat: crypto_money
+  lean: sus
+  hook: "It's not betting. It's 'trading event contracts'. On the Lakers."
+  angle: "Legal federally but fought by states; addiction concerns; why the house always has an edge."
+  research: "Bloomberg Law on consumer protection suits; NY AG alert 2026; OPB Oct 2 2026; Fortune Apr 10 2026; CFTC status."
+  exhibits: ["company logos (nominative)", "app store screenshots under commentary", "state lawsuit map"]
+  fmt: long
+  kw: [kalshi, polymarket, prediction market, event contracts]
+  fresh: {date: "2026-11-15", url: "https://frontofficesports.com/?p=236544", note: "Ongoing state vs prediction market fights, Nov 2026"}
+- id: buy-now-pay-later
+  q: "'Pay in 4' for a pizza: scam or nah?"
+  cat: crypto_money
+  lean: sus
+  hook: "You financed a burrito. In four easy payments."
+  angle: "Not a scam, but late fees, stacking loans, credit reporting changes."
+  research: "CFPB BNPL reports; current credit bureau reporting status."
+  exhibits: ["Klarna/Afterpay logos (nominative)", "checkout screenshot under commentary"]
+  fmt: both
+  kw: [buy now pay later, klarna, afterpay, affirm, bnpl]
+- id: cashback-apps
+  q: "Apps that pay you to shop (Rakuten, Ibotta, Fetch): scam or nah?"
+  cat: crypto_money
+  lean: nah
+  hook: "Free money for receipts. What's the catch? Your receipts."
+  angle: "They make money from affiliate fees and your data; real payouts are small but real."
+  research: "Company disclosures, privacy policies, independent payout tests."
+  exhibits: ["logos (nominative)", "app screenshots"]
+  fmt: short
+  kw: [rakuten, ibotta, fetch rewards, cashback app]
+- id: high-yield-savings
+  q: "A 'high-yield savings account' paying 4%: scam or nah?"
+  cat: crypto_money
+  lean: nah
+  hook: "A bank paying you ten times more. Suspicious? Not this time."
+  angle: "FDIC insurance check; how to verify a bank is real (BankFind)."
+  research: "FDIC BankFind; current rates; fintech 'partner bank' risks (Synapse collapse lessons)."
+  exhibits: ["FDIC BankFind screenshot (public domain)"]
+  fmt: short
+  kw: [high yield savings, hysa, fdic]
+- id: money-flipping-instagram
+  q: "'Send me $100 and I'll flip it to $1,000' on Instagram: scam or nah?"
+  cat: crypto_money
+  lean: scam
+  hook: "Money doesn't flip. Pancakes flip."
+  angle: "Hacked accounts of real friends post the 'proof'."
+  research: "FTC/BBB warnings; Meta help page."
+  exhibits: ["recreation of the story post"]
+  fmt: short
+  kw: [cash flipping, money flipping]
+- id: fake-crypto-exchange-app
+  q: "A crypto app your online friend recommended (not on the App Store): scam or nah?"
+  cat: crypto_money
+  lean: scam
+  hook: "Your balance went up 400%. You can't withdraw a single dollar."
+  angle: "Fake balances, withdrawal 'tax' fees; Georgia AG recovered $151k for a LinkedIn victim (Nov 2026)."
+  research: "WRDW Dec 4 2026; Georgia AG statement; FBI crypto investment fraud data."
+  exhibits: ["recreation of the fake dashboard", "AG press release screenshot"]
+  fmt: both
+  kw: [fake crypto app, withdrawal fee, crypto investment fraud]
+  fresh: {date: "2026-12-04", url: "https://www.wrdw.com/2026/12/04/scams-watch-out-this-holiday-season-csra/", note: "LinkedIn contact -> fake crypto app; ~$151,000 recovered (Georgia AG, Nov 2026)"}
+- id: tax-debt-relief
+  q: "'We can settle your tax debt for pennies on the dollar' ads: scam or nah?"
+  cat: crypto_money
+  lean: sus
+  hook: "Pennies on the dollar. Plus thousands in fees."
+  angle: "FTC Aug 2026 alert; IRS's own free options."
+  research: "FTC alert Aug 13 2026; IRS Offer in Compromise pre-qualifier."
+  exhibits: ["IRS page screenshot (public domain)", "FTC alert screenshot"]
+  fmt: short
+  kw: [tax debt relief, pennies on the dollar, irs settlement]
+- id: credit-repair-tiktok
+  q: "TikTok 'credit sweep' that erases your debt: scam or nah?"
+  cat: crypto_money
+  lean: scam
+  hook: "Erase all your debt with one letter. The letter is a lie."
+  angle: "Filing false identity theft reports is illegal; CFPB/FTC warnings."
+  research: "FTC on credit repair; CFPB."
+  exhibits: ["recreation of the TikTok caption", "FTC page screenshot"]
+  fmt: short
+  kw: [credit sweep, credit repair, 609 letter]
+- id: infinite-money-glitch-bank
+  q: "The 'infinite money glitch' at the ATM: scam or nah?"
+  cat: crypto_money
+  lean: scam
+  hook: "It's not a glitch. It's check fraud. With extra steps. And handcuffs."
+  angle: "The 2024 Chase glitch story as precedent; kiting explained."
+  research: "Reporting on the Chase check glitch and lawsuits."
+  exhibits: ["news headline screenshots under commentary"]
+  fmt: short
+  kw: [money glitch, check kiting]
+# ---------------------------------------------------------------- shopping and products
+- id: fake-shop-search-results
+  q: "That store at the top of your search with 80% off: scam or nah?"
+  cat: shopping
+  lean: scam
+  hook: "Eighty percent off. Zero percent store."
+  angle: "Fake stores buy search ads; site age, contact page and return policy tells."
+  research: "FTC alert Nov 19 2026 (holiday shopping scams in search results); Treasury 2026 seasonal advisory."
+  exhibits: ["FTC alert screenshot", "WHOIS-style domain age graphic (original)"]
+  fmt: both
+  kw: [fake online store, fake shop, search ad scam, holiday shopping scam]
+  fresh: {date: "2026-11-19", url: "https://consumer.ftc.gov/consumer-alerts/archive/202611", note: "FTC: How to avoid holiday shopping scams in your search results"}
+- id: closing-down-sale-ads
+  q: "'We're closing our family shop after 40 years, everything 90% off' ads: scam or nah?"
+  cat: shopping
+  lean: scam
+  hook: "This family has been closing down since 2023."
+  angle: "AI photos of fake shop owners; same template, dozens of 'family shops'."
+  research: "Reporting on fake 'closing down' boutique ads; Meta ad library checks."
+  exhibits: ["Meta Ad Library screenshots under commentary (blur private people)"]
+  fmt: both
+  kw: [closing down sale, boutique closing, family business closing]
+- id: temu-shein
+  q: "Temu and Shein deals: scam or nah?"
+  cat: shopping
+  lean: sus
+  hook: "A $3 jacket. Someone paid for it. Find out who."
+  angle: "Real companies that deliver, but quality, data, and safety-test questions; FTC Nov 2026 alert on unshipped orders cites SHEIN."
+  research: "FTC alert Nov 25 2026; product safety tests by consumer groups; tariff/de minimis changes."
+  exhibits: ["logos (nominative)", "product photos from own purchase if possible"]
+  fmt: long
+  kw: [temu, shein, de minimis]
+  fresh: {date: "2026-11-25", url: "https://consumer.ftc.gov/consumer-alerts/archive/202611", note: "FTC online shopping alert using SHEIN as example"}
+- id: tiktok-shop-dupes
+  q: "TikTok Shop 'dupes' of designer stuff: scam or nah?"
+  cat: shopping
+  lean: sus
+  hook: "It's giving... 'Lululemon', with three Ls."
+  angle: "Dupe vs counterfeit is a legal line; quality is a coin flip."
+  research: "Trademark law basics; brand lawsuits against dupe sellers."
+  exhibits: ["Perla's 'unboxing' as an original graphic", "brand logos (nominative only)"]
+  fmt: both
+  kw: [tiktok shop, dupe, counterfeit]
+- id: ai-influencer-supplement
+  q: "A TikTok doctor selling a 'miracle' supplement: scam or nah?"
+  cat: health_fitness
+  lean: scam
+  hook: "He's a doctor. He's not real. Neither is the supplement."
+  angle: "Deepfake and AI-generated influencers selling wellness products."
+  research: "Media Matters reporting on AI influencers on TikTok; FTC endorsement guides."
+  exhibits: ["blurred screenshots under commentary", "FTC endorsement guide screenshot"]
+  fmt: both
+  kw: [ai influencer, deepfake doctor, supplement ad]
+- id: led-face-mask
+  q: "$300 LED face masks: scam or nah?"
+  cat: health_fitness
+  lean: sus
+  hook: "You look like a horror movie. Is your skin better, though?"
+  angle: "Some FDA-cleared devices, modest evidence; viral gift of 2026."
+  research: "FDA clearance database; dermatology reviews; 2026 viral gift guides (Fox, Nov 2026)."
+  exhibits: ["press kit product photo", "FDA database screenshot"]
+  fmt: both
+  kw: [led face mask, led mask, red light therapy]
+  fresh: {date: "2026-11-24", url: "https://www.fox5atlanta.com/news/gift-guide-viral-gifts", note: "LED face mask on 2026 viral gifts list"}
+- id: smart-ring-subscription
+  q: "A smart ring that needs a monthly subscription: scam or nah?"
+  cat: subscriptions
+  lean: sus
+  hook: "You bought the ring. Now you rent your own sleep data."
+  angle: "Oura Ring 5 is on 2026 viral gift lists; what's free vs paid; rival rings with no subscription."
+  research: "Oura pricing page; independent accuracy tests; competitors' pricing."
+  exhibits: ["press kit product photo", "pricing page screenshot under commentary"]
+  fmt: both
+  kw: [oura, smart ring, ring subscription]
+  fresh: {date: "2026-11-24", url: "https://www.fox5atlanta.com/news/gift-guide-viral-gifts", note: "OURA Ring 5 on viral gift list"}
+- id: stanley-style-tumbler
+  q: "The $45 viral tumbler everyone fights over: scam or nah?"
+  cat: shopping
+  lean: nah
+  hook: "It holds water. Also, apparently, your personality."
+  angle: "Real product, real hype; recall history; counterfeit sellers are the actual scam."
+  research: "CPSC recalls; counterfeit warnings."
+  exhibits: ["press photo", "CPSC recall page screenshot"]
+  fmt: short
+  kw: [stanley cup, owala, tumbler]
+- id: blind-box-fakes
+  q: "Blind-box collectible fakes ('Lafufus'): scam or nah?"
+  cat: shopping
+  lean: sus
+  hook: "Teeth count. That's how you tell. We're serious."
+  angle: "Real craze, huge counterfeit market; authentication tells."
+  research: "Brand authenticity guidance; customs seizure stories."
+  exhibits: ["press photo of the real one", "side-by-side recreation graphic"]
+  fmt: short
+  kw: [labubu, lafufu, blind box, pop mart]
+- id: amazon-fake-reviews
+  q: "A product with 12,000 five-star reviews: scam or nah?"
+  cat: shopping
+  lean: sus
+  hook: "Twelve thousand people loved it. On the same Tuesday."
+  angle: "FTC fake review rule (2024), review merging, incentivized reviews."
+  research: "FTC rule on fake reviews; enforcement since."
+  exhibits: ["recreation of review page", "FTC rule page screenshot"]
+  fmt: both
+  kw: [fake reviews, review rule]
+- id: hidden-fees-all-in-pricing
+  q: "Concert tickets that double at checkout: scam or nah?"
+  cat: travel_tickets
+  lean: sus
+  hook: "$89 ticket. $162 total. The rest is 'service'."
+  angle: "FTC all-in pricing rule for tickets and hotels (2025); what's still allowed."
+  research: "FTC junk fees rule; FTC hidden-fee travel alert Nov 3 2026."
+  exhibits: ["checkout screenshot under commentary (blur personal info)", "FTC rule page"]
+  fmt: both
+  kw: [junk fees, hidden fees, all-in pricing, ticket fees]
+  fresh: {date: "2026-11-03", url: "https://consumer.ftc.gov/consumer-alerts/archive/202611", note: "FTC: Booking holiday travel? Hidden fees can cost you"}
+- id: dynamic-pricing-tickets
+  q: "'Dynamic pricing' on concert tickets: scam or nah?"
+  cat: travel_tickets
+  lean: sus
+  hook: "The price went up because you wanted it. That's the algorithm."
+  angle: "Legal, controversial; the price-surge controversies."
+  research: "Recent dynamic pricing controversies and regulator statements."
+  exhibits: ["headlines under commentary"]
+  fmt: short
+  kw: [dynamic pricing, surge pricing tickets]
+- id: resale-ticket-scam
+  q: "Tickets from a stranger on Facebook for a sold-out show: scam or nah?"
+  cat: travel_tickets
+  lean: scam
+  hook: "Front row. Half price. Paid via Zelle. You see where this is going."
+  angle: "Screenshot tickets, payment methods without protection."
+  research: "BBB/FTC ticket scam warnings."
+  exhibits: ["recreation of the Marketplace chat"]
+  fmt: short
+  kw: [ticket scam, fake tickets, facebook marketplace tickets]
+- id: marketplace-overpayment
+  q: "A buyer on Marketplace sends you MORE than your asking price: scam or nah?"
+  cat: shopping
+  lean: scam
+  hook: "They paid extra. Out of kindness. Said no one, ever."
+  angle: "Overpayment/fake check; 'Zelle business account' upgrade trick."
+  research: "FTC overpayment guidance; Meta safety pages."
+  exhibits: ["recreation of the chat", "fake 'upgrade' email recreation"]
+  fmt: short
+  kw: [overpayment, facebook marketplace, fake check]
+- id: puppy-scam
+  q: "A purebred puppy for $400, they'll ship it: scam or nah?"
+  cat: shopping
+  lean: scam
+  hook: "The puppy is a stock photo. The shipping crate is 'stuck in customs'."
+  angle: "Pet scams spike at holidays; reverse image search the puppy."
+  research: "BBB pet scam studies; recent reports."
+  exhibits: ["Wikimedia CC puppy photo", "recreation of fake shipping invoice"]
+  fmt: short
+  kw: [puppy scam, pet scam]
+- id: rental-listing-scam
+  q: "An apartment way under market, landlord is 'out of the country': scam or nah?"
+  cat: home_life
+  lean: scam
+  hook: "Great apartment. Landlord's a missionary. Keys come after the deposit."
+  angle: "Copied listings, wire deposits; also FTC Progress Residential hidden-fee case (Nov 2026) as a real-company SUS contrast."
+  research: "FTC rental scam guidance; FTC Progress Residential complaint (Nov 6 2026)."
+  exhibits: ["recreation of listing", "FTC press release screenshot"]
+  fmt: both
+  kw: [rental scam, apartment scam, landlord scam, progress residential]
+  fresh: {date: "2026-11-06", url: "https://consumer.ftc.gov/consumer-alerts/archive/202611", note: "FTC and four states allege Progress Residential hid rental fees"}
+- id: dropship-course
+  q: "'Make $10k/month dropshipping' courses: scam or nah?"
+  cat: jobs_hustles
+  lean: sus
+  hook: "The only person making $10k a month is the guy selling the course."
+  angle: "FTC actions against business-opportunity schemes; real margins."
+  research: "FTC business opportunity cases; dropshipping economics."
+  exhibits: ["recreation of the Lamborghini ad", "FTC case screenshots"]
+  fmt: long
+  kw: [dropshipping course, ecommerce course, passive income course]
+- id: car-dealer-addons
+  q: "The $1,995 'nitrogen tires and VIN etching' package at the dealer: scam or nah?"
+  cat: shopping
+  lean: sus
+  hook: "Air is 78% nitrogen. You're paying for the other 22."
+  angle: "Junk add-ons; what you can refuse."
+  research: "FTC auto dealer enforcement; consumer guides."
+  exhibits: ["Wikimedia car dealership photo", "recreation of a buyer's order sheet"]
+  fmt: short
+  kw: [dealer add-ons, nitrogen tires, vin etching]
+- id: family-dollar-refund
+  q: "'Family Dollar shoppers may be eligible for money' email: scam or nah?"
+  cat: shopping
+  lean: nah
+  hook: "An email says a store owes you money. For once... it might be true."
+  angle: "Real FTC refunds exist; how to tell a real refund from a refund scam (real ones never ask for a fee)."
+  research: "FTC Dec 3 2026 alert on Family Dollar; ftc.gov/refunds."
+  exhibits: ["FTC alert screenshot", "ftc.gov/refunds page screenshot"]
+  fmt: short
+  kw: [ftc refund, family dollar, settlement payment]
+  fresh: {date: "2026-12-03", url: "https://consumer.ftc.gov/consumer-alerts/archive/202611", note: "FTC: Family Dollar shoppers may be eligible to receive money"}
+- id: class-action-settlement-emails
+  q: "Those 'you may be owed money from a class action' emails: scam or nah?"
+  cat: crypto_money
+  lean: nah
+  hook: "Free money from a lawsuit you didn't know you were in. Usually legit. Usually $4."
+  angle: "How to verify a settlement site; real ones never ask for bank info up front."
+  research: "Recent big settlements; FTC on fake settlement sites."
+  exhibits: ["settlement site screenshot under commentary"]
+  fmt: short
+  kw: [class action settlement, settlement claim]
+- id: holiday-charity
+  q: "A GoFundMe for a disaster that happened yesterday: scam or nah?"
+  cat: home_life
+  lean: sus
+  hook: "Real tragedy. Fake fundraiser. Both trending."
+  angle: "How to check a charity (Charity Navigator, IRS TEOS); Giving Tuesday."
+  research: "FTC Giving Tuesday alert Nov 30 2026; IRS TEOS."
+  exhibits: ["FTC alert screenshot", "IRS TEOS screenshot"]
+  fmt: short
+  kw: [charity scam, giving tuesday, fake fundraiser, gofundme]
+  fresh: {date: "2026-11-30", url: "https://consumer.ftc.gov/consumer-alerts/archive/202611", note: "FTC: avoid charity scams on Giving Tuesday"}
+- id: gift-card-draining
+  q: "Gift cards on the rack at the store: scam or nah?"
+  cat: shopping
+  lean: sus
+  hook: "You bought a $100 gift card. Someone else already spent it."
+  angle: "Card draining: barcodes copied before you buy; check the packaging."
+  research: "Reporting on gift card draining; retailer/agency warnings; Treasury 2026 advisory lists gift card fraud."
+  exhibits: ["Wikimedia gift card rack photo", "packaging tells graphic"]
+  fmt: both
+  kw: [gift card draining, gift card scam, gift card tampering]
+- id: free-iphone-giveaway
+  q: "'You've been selected to win an iPhone 17' pop-up: scam or nah?"
+  cat: shopping
+  lean: scam
+  hook: "Congratulations! You are the 1,000,000th visitor. Again."
+  angle: "Survey scams, subscription traps behind 'shipping fee'."
+  research: "FTC prize scam guidance."
+  exhibits: ["recreation of the pop-up (fake brand)"]
+  fmt: short
+  kw: [you've won, prize scam, giveaway scam]
+# ---------------------------------------------------------------- AI and tech
+- id: ai-voice-clone-ceo
+  q: "A video call from your boss asking for an urgent wire: scam or nah?"
+  cat: ai_tech
+  lean: scam
+  hook: "Your boss is on camera. Your boss is on vacation."
+  angle: "The 2024 Hong Kong $25M deepfake meeting; FBI on AI video calls (Sept 2026 PSA)."
+  research: "Arup case reporting; FBI PSA I-091726 mentions AI video calls."
+  exhibits: ["headline screenshots under commentary", "recreation of a video call grid with cartoon faces"]
+  fmt: long
+  kw: [deepfake video call, ceo fraud, business email compromise]
+- id: celebrity-deepfake-ads
+  q: "A celebrity 'endorsing' a product in a Facebook ad: scam or nah?"
+  cat: ai_tech
+  lean: scam
+  hook: "Tom Hanks has never heard of this gummy."
+  angle: "Celeb-bait ads; Meta sued advertisers in Brazil and China; celebs' cease-and-desists."
+  research: "Meta lawsuit reporting (CTV/Engadget); Bloomberg Law on celebrities and AI scams; OECD AI incident Oct 2026."
+  exhibits: ["blurred ad screenshot under commentary", "Meta newsroom post screenshot"]
+  fmt: both
+  kw: [celeb bait, deepfake ad, celebrity endorsement scam]
+  fresh: {date: "2026-10-06", url: "https://oecd.ai/en/incidents/2026-10-06-ff35", note: "Meta AI-generated deepfake ads incident report, Oct 2026"}
+- id: ai-agent-shopping
+  q: "Letting an AI agent shop for you: scam or nah?"
+  cat: ai_tech
+  lean: open
+  hook: "Your robot bought socks. 400 socks."
+  angle: "Agentic shopping is new in 2026 (e.g., in Messenger); prompt injection and fake stores targeting agents."
+  research: "Platform announcements; security research on agent prompt injection."
+  exhibits: ["press kit screenshots", "original diagram"]
+  fmt: long
+  kw: [ai agent shopping, agentic commerce, ai shopping agent]
+- id: ai-detector-for-essays
+  q: "AI detectors that 'catch' ChatGPT essays: scam or nah?"
+  cat: ai_tech
+  lean: sus
+  hook: "It flagged the Constitution as AI. The Constitution."
+  angle: "False positives, bias against non-native writers; studies."
+  research: "Peer-reviewed studies on detector accuracy; vendor claims."
+  exhibits: ["chart from study (redrawn)", "vendor site screenshot under commentary"]
+  fmt: both
+  kw: [ai detector, gpt detector, ai writing detection]
+- id: ai-girlfriend-apps
+  q: "AI girlfriend/companion apps: scam or nah?"
+  cat: ai_tech
+  lean: sus
+  hook: "She remembers your birthday. And your credit card."
+  angle: "Monetization, privacy, emotional upsells; regulator attention."
+  research: "Mozilla privacy reviews; FTC 6(b) inquiry into AI companions; app pricing."
+  exhibits: ["app store screenshots under commentary"]
+  fmt: long
+  kw: [ai companion, ai girlfriend, character ai]
+- id: vpn-free
+  q: "Free VPN apps: scam or nah?"
+  cat: ai_tech
+  lean: sus
+  hook: "If the VPN is free, your data is the subscription."
+  angle: "Some free tiers are fine (Proton); many sell data or contain malware."
+  research: "Independent audits; research on free VPN apps."
+  exhibits: ["logos (nominative)", "app store screenshots"]
+  fmt: both
+  kw: [free vpn, vpn app]
+- id: password-manager
+  q: "Password managers: scam or nah?"
+  cat: ai_tech
+  lean: nah
+  hook: "Putting all your passwords in one place sounds insane. It's the safest option."
+  angle: "Breach history (LastPass) vs risk of reuse; free options (Bitwarden, built-in)."
+  research: "LastPass breach reporting; NIST guidance; free manager options."
+  exhibits: ["logos (nominative)", "NIST page screenshot"]
+  fmt: both
+  kw: [password manager, bitwarden, lastpass, passkeys]
+- id: passkeys
+  q: "Passkeys replacing passwords: scam or nah?"
+  cat: ai_tech
+  lean: nah
+  hook: "No password. Nothing to steal. Finally, a tech thing that's actually good."
+  angle: "Phishing-resistant by design; the honest drawbacks."
+  research: "FIDO Alliance; platform docs."
+  exhibits: ["FIDO logo (nominative)", "phone screenshot"]
+  fmt: short
+  kw: [passkey, fido]
+- id: phone-cleaner-apps
+  q: "'Your phone has 13 viruses, clean now' apps: scam or nah?"
+  cat: ai_tech
+  lean: scam
+  hook: "Your iPhone doesn't have 13 viruses. It has one app lying to it."
+  angle: "Fleeceware subscriptions disguised as cleaners."
+  research: "Security research on fleeceware; App Store rules."
+  exhibits: ["recreation of the fake scan screen"]
+  fmt: short
+  kw: [phone cleaner, fleeceware, virus alert iphone]
+- id: kids-device-gift
+  q: "Giving a kid a phone for Christmas: scam or nah?"
+  cat: ai_tech
+  lean: nah
+  hook: "Merry Christmas. Here's a tiny portal to every scammer on Earth."
+  angle: "Not a scam, but set it up right: FTC Dec 7 2026 alert; game currency scams targeting kids."
+  research: "FTC alert Dec 7 2026; platform parental controls."
+  exhibits: ["FTC alert screenshot", "settings screenshots"]
+  fmt: short
+  kw: [kid phone, parental controls, child online safety]
+  fresh: {date: "2026-12-07", url: "https://consumer.ftc.gov/consumer-alerts/archive/202611", note: "FTC: Gifting a device to a kid? Make online safety part of the gift"}
+- id: extended-warranty-electronics
+  q: "The extended warranty at the checkout for your new TV: scam or nah?"
+  cat: subscriptions
+  lean: sus
+  hook: "They're betting it won't break. They're usually right."
+  angle: "Retailer margins on warranties; credit card built-in protection."
+  research: "Consumer Reports data on warranty profitability; card benefits."
+  exhibits: ["checkout screenshot under commentary"]
+  fmt: short
+  kw: [extended warranty, protection plan]
+- id: humanoid-robot-preorder
+  q: "Pre-ordering a $20,000 home robot: scam or nah?"
+  cat: ai_tech
+  lean: open
+  hook: "It folds laundry. Sometimes. With a human driving it remotely."
+  angle: "Teleoperation disclosure, delivery timelines, privacy of a camera robot in your home."
+  research: "Company announcements; reviews; disclosures about teleoperation."
+  exhibits: ["press kit photos", "logo (nominative)"]
+  fmt: long
+  kw: [home robot, humanoid robot, neo robot, teleoperation]
+# ---------------------------------------------------------------- jobs and hustles
+- id: task-job-scam
+  q: "A WhatsApp job paying $800/day to 'like' products: scam or nah?"
+  cat: jobs_hustles
+  lean: scam
+  hook: "You get paid to click. Then you pay to keep clicking."
+  angle: "Task scams: gamified 'levels', you deposit crypto to unlock earnings."
+  research: "FTC task scam data; FBI warnings."
+  exhibits: ["recreation of the task dashboard"]
+  fmt: both
+  kw: [task scam, job scam, like and earn, optimization job]
+- id: fake-recruiter-linkedin
+  q: "A recruiter on LinkedIn offering a remote job, interview on Telegram: scam or nah?"
+  cat: jobs_hustles
+  lean: scam
+  hook: "Great news, you're hired! Please buy your own laptop from our vendor."
+  angle: "Fake check for equipment; North Korean fake IT workers as the flip side."
+  research: "FTC job scam guidance; DOJ actions on fake IT workers."
+  exhibits: ["recreation of the message", "DOJ press release screenshot"]
+  fmt: both
+  kw: [fake recruiter, job offer scam, remote job scam]
+- id: mystery-shopper
+  q: "Get paid to be a 'mystery shopper': scam or nah?"
+  cat: jobs_hustles
+  lean: sus
+  hook: "Real job. Fake versions send you a check and ask for gift cards back."
+  angle: "Real mystery shopping exists (MSPA); the scam version is a fake-check scheme."
+  research: "MSPA guidance; FTC."
+  exhibits: ["recreation of the fake check letter"]
+  fmt: short
+  kw: [mystery shopper]
+- id: reshipping-job
+  q: "A work-from-home 'quality control' job reshipping packages: scam or nah?"
+  cat: jobs_hustles
+  lean: scam
+  hook: "Congratulations, you're a money mule. Benefits not included."
+  angle: "Reshipping stolen goods; legal risk to the 'employee'."
+  research: "USPIS/FBI money mule guidance."
+  exhibits: ["USPIS page screenshot"]
+  fmt: short
+  kw: [reshipping, money mule, package reshipping]
+- id: mlm-hun
+  q: "'Hey hun! Want to be your own boss?' MLM DMs: scam or nah?"
+  cat: jobs_hustles
+  lean: sus
+  hook: "Be your own boss. Your boss's boss's boss will love it."
+  angle: "Income disclosure statements: most participants earn little or lose money."
+  research: "Company income disclosure statements; FTC MLM guidance."
+  exhibits: ["income disclosure chart redrawn (sourced)"]
+  fmt: long
+  kw: [mlm, multi-level marketing, network marketing]
+- id: ugc-creator-jobs
+  q: "'Get paid to make UGC videos for brands' courses: scam or nah?"
+  cat: jobs_hustles
+  lean: sus
+  hook: "Brands pay creators. Courses pay course-sellers more."
+  angle: "Real gig, oversaturated, course upsells."
+  research: "Creator economy surveys; platform marketplaces."
+  exhibits: ["recreation of the ad"]
+  fmt: short
+  kw: [ugc creator, ugc course]
+- id: ai-side-hustle
+  q: "'Make $500/day with AI' YouTube side hustles: scam or nah?"
+  cat: jobs_hustles
+  lean: sus
+  hook: "Step one: use AI. Step two: ??? Step three: sell a course about step two."
+  angle: "Faceless channel / AI book hustles; platform policies on low-effort AI content."
+  research: "YouTube inauthentic content policy update; Amazon KDP limits."
+  exhibits: ["YouTube policy page screenshot", "KDP page screenshot"]
+  fmt: long
+  kw: [ai side hustle, faceless channel, kdp ai]
+- id: survey-apps
+  q: "Apps that pay you to take surveys or play games: scam or nah?"
+  cat: jobs_hustles
+  lean: sus
+  hook: "Earn $50 playing games! (After 400 hours, level 85.)"
+  angle: "Real payouts, terrible hourly rate, data collection."
+  research: "Independent tests of hourly earnings; app privacy labels."
+  exhibits: ["app store screenshots under commentary"]
+  fmt: short
+  kw: [paid surveys, play to earn app, swagbucks]
+- id: franchise-pitch
+  q: "Buying a franchise from an Instagram ad: scam or nah?"
+  cat: jobs_hustles
+  lean: sus
+  hook: "Be your own boss. Pay $250,000 to someone else's brand first."
+  angle: "FTC Franchise Rule; FTC case against Premier Martial Arts franchisor (Oct 2026)."
+  research: "FTC alert Oct 19 2026; FDD basics."
+  exhibits: ["FTC alert screenshot"]
+  fmt: short
+  kw: [franchise, franchise disclosure]
+# ---------------------------------------------------------------- health and fitness
+- id: compounded-glp1-online
+  q: "Cheap 'semaglutide' from an online telehealth ad: scam or nah?"
+  cat: health_fitness
+  lean: sus
+  hook: "Ozempic for $99? Somebody's cutting corners. Possibly the needle."
+  angle: "Compounded vs counterfeit vs approved; FDA warnings to telehealth companies."
+  research: "FDA 'concerns with unapproved GLP-1 drugs' page; FDA warning letters; Nov 6 2026 FDA warning coverage."
+  exhibits: ["FDA page screenshot (public domain)", "Wikimedia CC photo of injection pen if available"]
+  fmt: long
+  kw: [semaglutide, glp-1, ozempic, compounded, telehealth weight loss]
+  fresh: {date: "2026-11-06", url: "https://www.atlantanewsfirst.com/2026/11/06/fda-warns-risks-with-unapproved-compounded-weight-loss-drugs/", note: "FDA warns of risks with unapproved, compounded weight loss drugs"}
+- id: oral-glp1-patches
+  q: "'GLP-1 patches' and 'nature's Ozempic' supplements: scam or nah?"
+  cat: health_fitness
+  lean: scam
+  hook: "A sticker that does what a prescription drug does. Sure."
+  angle: "No approved GLP-1 patch; FDA warnings on misleading GLP-1 copycat claims."
+  research: "FDA warning letters on GLP-1 copycat claims (Bloomberg Law)."
+  exhibits: ["recreation of the ad", "FDA letter screenshot"]
+  fmt: short
+  kw: [glp-1 patch, nature's ozempic, berberine]
+- id: creatine-gummies
+  q: "Creatine gummies: scam or nah?"
+  cat: health_fitness
+  lean: sus
+  hook: "They tested the gummies. Some had almost no creatine. FEEL THE BURN... of being lied to."
+  angle: "Independent lab tests found some brands under-dosed."
+  research: "Independent lab testing reports on creatine gummies."
+  exhibits: ["chart redrawn from test results"]
+  fmt: both
+  kw: [creatine gummies, creatine]
+- id: cold-plunge
+  q: "$5,000 cold plunge tubs: scam or nah?"
+  cat: health_fitness
+  lean: sus
+  hook: "It's a bathtub. With ice. And financing."
+  angle: "Some evidence for mood/recovery claims, overhyped; CPSC recalls of plunge tubs."
+  research: "Studies on cold water immersion; CPSC recalls."
+  exhibits: ["press photo", "CPSC recall screenshot"]
+  fmt: short
+  kw: [cold plunge, ice bath]
+- id: mouth-taping
+  q: "Mouth taping for better sleep: scam or nah?"
+  cat: health_fitness
+  lean: sus
+  hook: "Tape your mouth shut. Science says... it's complicated."
+  angle: "Small evidence base; safety concerns for sleep apnea."
+  research: "Systematic reviews on mouth taping."
+  exhibits: ["Wikimedia CC photo of tape", "study chart"]
+  fmt: short
+  kw: [mouth taping, mouth tape]
+- id: red-light-hair
+  q: "Red light hair-growth helmets: scam or nah?"
+  cat: health_fitness
+  lean: sus
+  hook: "A helmet that grows hair. Kettlebello wants one for his... handle."
+  angle: "FDA-cleared low-level laser devices exist; modest results."
+  research: "FDA 510(k) database; dermatology reviews."
+  exhibits: ["FDA database screenshot"]
+  fmt: short
+  kw: [red light hair, laser cap, hair growth helmet]
+- id: detox-foot-pads
+  q: "Detox foot pads that turn black overnight: scam or nah?"
+  cat: health_fitness
+  lean: scam
+  hook: "The pad turns black. So does a wet tea bag."
+  angle: "Color change is sweat + wood vinegar; FTC actions."
+  research: "FTC cases on detox pads; demonstrations."
+  exhibits: ["Wikimedia CC photo", "original demo graphic"]
+  fmt: short
+  kw: [detox foot pads, detox]
+- id: biohacking-wearables
+  q: "Continuous glucose monitors for people without diabetes: scam or nah?"
+  cat: health_fitness
+  lean: sus
+  hook: "A needle in your arm to learn bananas have sugar."
+  angle: "OTC CGMs cleared in 2024; limited evidence for non-diabetics."
+  research: "FDA clearance; expert commentary."
+  exhibits: ["press kit photos"]
+  fmt: short
+  kw: [cgm, glucose monitor, stelo, lingo]
+- id: gym-contract-cancel
+  q: "Gym memberships you can only cancel by certified letter: scam or nah?"
+  cat: subscriptions
+  lean: sus
+  hook: "Joined online in 30 seconds. Cancel in person, on a full moon, with a notary."
+  angle: "Click-to-cancel rule status; state laws."
+  research: "FTC click-to-cancel rule status (court rulings 2025-2026); state auto-renewal laws."
+  exhibits: ["recreation of cancellation maze"]
+  fmt: both
+  kw: [gym cancel, click to cancel, cancellation]
+# ---------------------------------------------------------------- subscriptions and traps
+- id: free-trial-trap
+  q: "A 'free trial' that needs your card: scam or nah?"
+  cat: subscriptions
+  lean: sus
+  hook: "Free for 7 days. $89.99 on day 8. Forever."
+  angle: "Negative option marketing; virtual card numbers as the fix."
+  research: "FTC negative option rules; enforcement cases."
+  exhibits: ["recreation of fine print"]
+  fmt: short
+  kw: [free trial, negative option, auto-renew]
+- id: subscription-creep
+  q: "Streaming price hikes plus ads on paid plans: scam or nah?"
+  cat: subscriptions
+  lean: sus
+  hook: "You pay to skip ads. Now you pay to see fewer ads."
+  angle: "Legal, but the 'cable-ification' of streaming; price history chart."
+  research: "Official price announcements; price history."
+  exhibits: ["logos (nominative)", "price history chart (sourced, original)"]
+  fmt: long
+  kw: [streaming price, netflix price, ad tier]
+- id: printer-ink-subscriptions
+  q: "Printer ink subscriptions that brick your cartridges when you cancel: scam or nah?"
+  cat: subscriptions
+  lean: sus
+  hook: "Cancel your ink plan and your ink stops working. The ink you already have."
+  angle: "Dynamic security firmware, lawsuits."
+  research: "Lawsuits and reporting on printer firmware lockouts."
+  exhibits: ["press photo", "headlines under commentary"]
+  fmt: short
+  kw: [printer ink, instant ink, dynamic security]
+- id: car-feature-subscriptions
+  q: "Paying monthly for heated seats your car already has: scam or nah?"
+  cat: subscriptions
+  lean: sus
+  hook: "The heater is in the seat. The heat is in the app."
+  angle: "Feature-as-a-service in cars; reversals after backlash."
+  research: "Automaker announcements and reversals."
+  exhibits: ["press photos", "logos (nominative)"]
+  fmt: short
+  kw: [heated seats subscription, car subscription feature]
+- id: identity-theft-protection
+  q: "Paid identity theft protection: scam or nah?"
+  cat: subscriptions
+  lean: sus
+  hook: "They watch your credit. You could watch it for free."
+  angle: "Credit freezes are free; what paid services add."
+  research: "FTC/CFPB on credit freeze; service features."
+  exhibits: ["credit bureau freeze page screenshots"]
+  fmt: both
+  kw: [identity theft protection, credit freeze, lifelock, aura]
+# ---------------------------------------------------------------- travel
+- id: fake-booking-site
+  q: "A hotel booking site that looks official but isn't: scam or nah?"
+  cat: travel_tickets
+  lean: sus
+  hook: "You booked the hotel. The hotel has never heard of you."
+  angle: "Lookalike booking sites, third-party resellers, hidden fees."
+  research: "FTC hidden fee travel alert Nov 3 2026; AHLA warnings."
+  exhibits: ["recreation of lookalike site", "FTC alert screenshot"]
+  fmt: short
+  kw: [hotel booking scam, lookalike booking site]
+- id: booking-com-phishing
+  q: "A message from your hotel inside the booking app asking to 'verify your card': scam or nah?"
+  cat: travel_tickets
+  lean: scam
+  hook: "The message is in the real app. The sender isn't the real hotel."
+  angle: "Hotel accounts hacked, messages sent through legit platforms."
+  research: "Security reports on booking-platform phishing."
+  exhibits: ["recreation of the in-app message"]
+  fmt: short
+  kw: [booking.com scam, hotel message phishing]
+- id: airline-customer-service-number
+  q: "The airline customer service number you found on Google: scam or nah?"
+  cat: travel_tickets
+  lean: sus
+  hook: "Flight cancelled. You call the number on Google. The number is not the airline."
+  angle: "Fake support numbers in search ads and AI overviews."
+  research: "Reports of fake numbers in search/AI summaries."
+  exhibits: ["recreation of search result (defanged number)"]
+  fmt: short
+  kw: [fake customer service number, airline phone scam]
+- id: timeshare-exit
+  q: "Companies that promise to get you out of your timeshare: scam or nah?"
+  cat: travel_tickets
+  lean: sus
+  hook: "Escape the timeshare! For only one more timeshare's worth of fees."
+  angle: "Upfront-fee exit companies; FTC/AG cases."
+  research: "FTC/state AG actions against timeshare exit firms."
+  exhibits: ["FTC press release screenshot"]
+  fmt: short
+  kw: [timeshare exit, timeshare]
+- id: esim-travel
+  q: "Travel eSIM apps: scam or nah?"
+  cat: travel_tickets
+  lean: nah
+  hook: "No roaming bill. No tiny plastic SIM to lose. Actually good."
+  angle: "Mostly legit; watch for data-only limits and fake eSIM sellers."
+  research: "Reviews; carrier roaming prices."
+  exhibits: ["logos (nominative)", "price comparison chart (original)"]
+  fmt: short
+  kw: [esim, travel esim, roaming]
+# ---------------------------------------------------------------- gaming and social
+- id: free-robux
+  q: "'Free Robux' generator sites: scam or nah?"
+  cat: gaming_social
+  lean: scam
+  hook: "Free Robux! Just enter your password, your mom's card, and your soul."
+  angle: "Account theft, verification surveys; Roblox's own guidance."
+  research: "Roblox help pages; reports."
+  exhibits: ["Roblox help screenshot", "recreation of generator site (defanged)"]
+  fmt: short
+  kw: [free robux, robux generator, v-bucks generator]
+- id: steam-skin-trade
+  q: "'Hey, can you vote for my team? Log in with Steam here': scam or nah?"
+  cat: gaming_social
+  lean: scam
+  hook: "Your friend needs a vote. Your friend got hacked first."
+  angle: "Fake Steam login pages; skins as currency."
+  research: "Steam support pages on phishing; reports."
+  exhibits: ["Steam support screenshot", "recreation of message"]
+  fmt: short
+  kw: [steam scam, skin scam, cs2 skins]
+- id: loot-boxes
+  q: "Loot boxes and gacha pulls: scam or nah?"
+  cat: gaming_social
+  lean: sus
+  hook: "A 0.6% chance. The house always pulls."
+  angle: "Legal, but gambling-like; regulation around the world; FTC settlements."
+  research: "FTC Genshin settlement (Jan 2025); country rules."
+  exhibits: ["FTC press release screenshot", "odds chart"]
+  fmt: long
+  kw: [loot box, gacha, genshin]
+- id: verified-badge-dm
+  q: "'Your account will be deleted, appeal here' DM from 'Meta Support': scam or nah?"
+  cat: gaming_social
+  lean: scam
+  hook: "Meta does not DM you to save your account. Meta barely answers email."
+  angle: "Creator-targeted phishing; copyright strike phishing on YouTube."
+  research: "Meta / YouTube help on phishing."
+  exhibits: ["recreation of DM", "platform help screenshot"]
+  fmt: short
+  kw: [meta support dm, copyright strike phishing, account deleted]
+- id: buy-followers
+  q: "Buying 10,000 followers for $20: scam or nah?"
+  cat: gaming_social
+  lean: sus
+  hook: "Ten thousand fans. Zero of them blink."
+  angle: "Works literally, ruins engagement; platform policy and FTC fake-indicator rule."
+  research: "FTC rule on fake social indicators (2024); platform policies."
+  exhibits: ["recreation of engagement graph"]
+  fmt: short
+  kw: [buy followers, fake followers]
+- id: sextortion-warning
+  q: "A stranger threatening to share photos unless you pay: scam or nah?"
+  cat: gaming_social
+  lean: scam
+  hook: "(Handle with care: serious episode, no jokes at the victim's expense.)"
+  angle: "Do not pay, stop replying, report (NCMEC Take It Down for minors); how the extortion script works."
+  research: "FBI sextortion PSAs; NCMEC."
+  exhibits: ["FBI/NCMEC pages (public domain/official)"]
+  fmt: short
+  kw: [sextortion]
+# ---------------------------------------------------------------- home and life
+- id: solar-door-knock
+  q: "Door-to-door 'free solar panels': scam or nah?"
+  cat: home_life
+  lean: sus
+  hook: "Free solar. Twenty-five-year loan included."
+  angle: "Leases vs loans, tax credit changes, deceptive sales cases."
+  research: "State AG/FTC solar sales cases; current tax credit status."
+  exhibits: ["Wikimedia CC photo of rooftop solar"]
+  fmt: long
+  kw: [solar scam, free solar, solar loan]
+- id: utility-shutoff-call
+  q: "'Your power will be shut off in 30 minutes unless you pay' call: scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "Thirty minutes. Gift cards. Utilities don't do either."
+  angle: "Utility impersonation; Utilities United Against Scams."
+  research: "UUAS; local utility warnings."
+  exhibits: ["utility warning page screenshot"]
+  fmt: short
+  kw: [utility scam, power shut off, electric bill scam]
+- id: va-benefits
+  q: "Companies offering to boost your VA disability rating for a fee: scam or nah?"
+  cat: impersonation
+  lean: sus
+  hook: "Help that costs thousands, for benefits you can file free."
+  angle: "FTC Nov 16 2026: three new tactics; free accredited VSOs."
+  research: "FTC alert Nov 16 2026; VA accreditation search."
+  exhibits: ["FTC alert screenshot", "VA accreditation search screenshot (public domain)"]
+  fmt: short
+  kw: [va benefits scam, va claim, veterans scam]
+  fresh: {date: "2026-11-16", url: "https://consumer.ftc.gov/consumer-alerts/archive/202611", note: "FTC: three new tactics scammers use to go after VA benefits"}
+- id: smart-home-cameras
+  q: "Cheap $20 Wi-Fi security cameras: scam or nah?"
+  cat: home_life
+  lean: sus
+  hook: "It watches your house. Who's watching it?"
+  angle: "Insecure firmware, cloud leaks; FCC's 'Cyber Trust Mark'."
+  research: "Security research on cheap cameras; FCC Cyber Trust Mark status."
+  exhibits: ["FCC page screenshot", "logo of the mark (nominative)"]
+  fmt: short
+  kw: [security camera hack, cheap camera, cyber trust mark]
+- id: moving-company-hostage
+  q: "A moving company that quotes low then holds your stuff hostage: scam or nah?"
+  cat: home_life
+  lean: scam
+  hook: "Your couch is safe. For an extra $4,000."
+  angle: "FMCSA guidance, broker vs carrier."
+  research: "FMCSA 'Protect Your Move'."
+  exhibits: ["FMCSA page screenshot (public domain)"]
+  fmt: short
+  kw: [moving scam, rogue mover]
+- id: deed-theft
+  q: "Someone 'selling' your house without you: scam or nah?"
+  cat: home_life
+  lean: scam
+  hook: "Your house is for sale. You didn't list it."
+  angle: "Seller impersonation fraud on vacant land/homes; county alert services."
+  research: "NAR/ALTA warnings; county property fraud alert programs."
+  exhibits: ["county fraud alert page screenshot"]
+  fmt: short
+  kw: [deed theft, seller impersonation, title fraud]
+- id: hvac-duct-cleaning-99
+  q: "$99 whole-house duct cleaning: scam or nah?"
+  cat: home_life
+  lean: sus
+  hook: "Ninety-nine dollars to clean your ducts. Nine hundred to 'fix the mold' they find."
+  angle: "Bait-and-switch; EPA guidance on duct cleaning."
+  research: "EPA duct cleaning page; BBB."
+  exhibits: ["EPA page screenshot (public domain)"]
+  fmt: short
+  kw: [duct cleaning]
+# ---------------------------------------------------------------- batch 2: weirder, more NAH, more debate
+- id: costco-gold-bars
+  q: "Buying gold bars at a warehouse club: scam or nah?"
+  cat: crypto_money
+  lean: open
+  hook: "Gold. In bulk. Next to the rotisserie chickens."
+  angle: "Real product, real premiums; gold-IRA ads on TV are the sus cousin."
+  research: "Spot price vs retail premium; FTC/CFTC precious metals warnings."
+  exhibits: ["Wikimedia CC gold bar photo", "premium chart (original)"]
+  fmt: short
+  kw: [gold bars, gold ira, precious metals]
+- id: gold-ira-ads
+  q: "TV ads telling you to move your 401(k) into gold: scam or nah?"
+  cat: crypto_money
+  lean: sus
+  hook: "The dollar is collapsing! Buy our coins at a 30% markup!"
+  angle: "High markups and fear marketing; CFTC advisory."
+  research: "CFTC precious metals fraud advisory; markups data."
+  exhibits: ["recreation of the TV ad with fake brand"]
+  fmt: long
+  kw: [gold ira, precious metals ira]
+- id: penny-auction
+  q: "Penny auction sites selling iPhones for $12: scam or nah?"
+  cat: shopping
+  lean: scam
+  hook: "You won an iPhone for $12! After 600 bids at 60 cents each."
+  angle: "Every bid costs money; math of the house."
+  research: "FTC guidance on penny auctions."
+  exhibits: ["math graphic (original)"]
+  fmt: short
+  kw: [penny auction]
+- id: car-wrap-ad
+  q: "'Get paid $500 a week to wrap your car in an energy drink ad': scam or nah?"
+  cat: jobs_hustles
+  lean: scam
+  hook: "Free money to drive around. Here's a check. Send some back."
+  angle: "Classic fake check scheme using a real brand name."
+  research: "FTC car wrap scam alert."
+  exhibits: ["recreation of the text"]
+  fmt: short
+  kw: [car wrap scam]
+- id: tiny-house-kits
+  q: "$5,000 'Amazon tiny house' kits: scam or nah?"
+  cat: shopping
+  lean: sus
+  hook: "A house! From Amazon! Some assembly required. Also plumbing. Also land. Also permits."
+  angle: "Real products, wildly misleading total cost."
+  research: "Listings; zoning/permit explainers; buyer reports."
+  exhibits: ["listing screenshots under commentary"]
+  fmt: long
+  kw: [tiny house kit, amazon house]
+- id: vending-machine-hustle
+  q: "'Passive income' vending machine routes: scam or nah?"
+  cat: jobs_hustles
+  lean: sus
+  hook: "Snacks sell themselves. You restock them at 6 AM. Passively."
+  angle: "Real business, oversold; locator scams."
+  research: "FTC business opportunity rule; operator economics."
+  exhibits: ["Wikimedia CC vending machine photo"]
+  fmt: short
+  kw: [vending machine business, vending route]
+- id: lottery-courier-apps
+  q: "Apps that buy lottery tickets for you: scam or nah?"
+  cat: crypto_money
+  lean: open
+  hook: "Someone else buys your ticket. You trust them with the winning numbers?"
+  angle: "Legal in some states, banned in others; payout handling."
+  research: "State lottery rules on couriers."
+  exhibits: ["logos (nominative)"]
+  fmt: short
+  kw: [lottery courier, jackpocket]
+- id: sweepstakes-casinos
+  q: "'Sweepstakes casinos' you see on every podcast: scam or nah?"
+  cat: gaming_social
+  lean: sus
+  hook: "It's not gambling. It's 'sweeps coins'. Which you buy. To gamble."
+  angle: "Legal gray zone; states banning them."
+  research: "State bans/lawsuits 2025-2026."
+  exhibits: ["state map (original)", "logos (nominative)"]
+  fmt: long
+  kw: [sweepstakes casino, sweeps coins]
+- id: dog-dna-tests
+  q: "Dog DNA tests: scam or nah?"
+  cat: home_life
+  lean: sus
+  hook: "Your mutt is 12% wolf. Apparently."
+  angle: "Breed ancestry fairly reliable, health predictions less so."
+  research: "Studies on dog DNA health predictions."
+  exhibits: ["press photos", "Wikimedia CC dog photo"]
+  fmt: short
+  kw: [dog dna test, embark, wisdom panel]
+- id: ancestry-dna-privacy
+  q: "Spitting in a tube to find your ancestors: scam or nah?"
+  cat: ai_tech
+  lean: sus
+  hook: "Your DNA is now a line item in a bankruptcy."
+  angle: "23andMe bankruptcy and data sale; how to delete data."
+  research: "23andMe bankruptcy coverage; data deletion steps."
+  exhibits: ["logo (nominative)", "headline screenshots"]
+  fmt: long
+  kw: [23andme, dna data, genetic privacy]
+- id: water-filter-pitcher-tds
+  q: "The door-to-door salesman who tests your tap water and it turns brown: scam or nah?"
+  cat: home_life
+  lean: scam
+  hook: "He added a chemical. The water turned brown. The chemical did it."
+  angle: "Electrolysis/precipitation demos; real water tests are free from utilities."
+  research: "EPA consumer confidence reports; FTC water treatment cases."
+  exhibits: ["original demo graphic"]
+  fmt: short
+  kw: [water test salesman, water softener sales]
+- id: warranty-on-phone-screen
+  q: "$15/month phone insurance: scam or nah?"
+  cat: subscriptions
+  lean: sus
+  hook: "Two years of insurance costs more than the screen."
+  angle: "Math vs deductible; card benefits."
+  research: "Carrier plans pricing; repair costs."
+  exhibits: ["cost comparison chart"]
+  fmt: short
+  kw: [phone insurance, applecare, phone protection plan]
+- id: airpods-fakes
+  q: "AirPods for $29 on a marketplace: scam or nah?"
+  cat: shopping
+  lean: scam
+  hook: "They pop up on your iPhone and everything. Then they don't sound like anything."
+  angle: "Counterfeits spoof the pairing animation; customs seizures."
+  research: "CBP seizure releases (public domain); Apple guidance."
+  exhibits: ["CBP release photo (public domain)", "Apple logo (nominative)"]
+  fmt: short
+  kw: [fake airpods, counterfeit airpods]
+- id: rental-car-damage-ai
+  q: "AI scanners at car rental returns that bill you for dents: scam or nah?"
+  cat: travel_tickets
+  lean: open
+  hook: "A robot found a scratch. The robot wants $440."
+  angle: "AI damage detection rollouts and customer complaints."
+  research: "Reporting on rental AI scanners 2025-2026."
+  exhibits: ["press photos", "headline screenshots"]
+  fmt: short
+  kw: [rental car ai damage, uveye]
+- id: flight-compensation-apps
+  q: "Apps that claim your flight delay compensation for a cut: scam or nah?"
+  cat: travel_tickets
+  lean: nah
+  hook: "Your flight was late. Someone owes you money. Really."
+  angle: "Legit for EU261; you can claim free yourself; DOT refund rules."
+  research: "DOT automatic refund rule; EU261."
+  exhibits: ["DOT page screenshot (public domain)"]
+  fmt: short
+  kw: [flight delay compensation, airhelp, eu261]
+- id: hotel-resort-fees
+  q: "The $45 'resort fee' at a hotel with no resort: scam or nah?"
+  cat: travel_tickets
+  lean: sus
+  hook: "Resort fee. For a Holiday Inn by the highway."
+  angle: "FTC rule now requires total price upfront; what changed."
+  research: "FTC unfair or deceptive fees rule (2025)."
+  exhibits: ["FTC page screenshot"]
+  fmt: short
+  kw: [resort fee, hotel fees]
+- id: car-shipping-scam-craigslist
+  q: "A car for sale at half price, 'it's in eBay's shipping protection program': scam or nah?"
+  cat: shopping
+  lean: scam
+  hook: "eBay Motors has no such program. The car has no such existence."
+  angle: "Fake escrow, fake buyer protection."
+  research: "eBay vehicle purchase protection rules; FBI."
+  exhibits: ["recreation of the email"]
+  fmt: short
+  kw: [car escrow scam, ebay motors scam]
+- id: fake-antivirus-renewal
+  q: "'Your Norton subscription renewed for $499' email: scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "You don't have Norton. You do have a phone number to call. Don't."
+  angle: "Callback phishing; refund overpayment trick."
+  research: "Security research on callback phishing."
+  exhibits: ["recreation of the invoice email (blurred)"]
+  fmt: short
+  kw: [geek squad, norton renewal, invoice scam, callback phishing]
+- id: paypal-invoice-scam
+  q: "A real PayPal invoice you never asked for: scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "It's from PayPal. Really from PayPal. And it's still a scam."
+  angle: "Scammers abuse real invoicing features so emails pass filters."
+  research: "PayPal security pages; reports."
+  exhibits: ["recreation (blur)", "PayPal help screenshot"]
+  fmt: short
+  kw: [paypal invoice scam]
+- id: apple-pay-later-fake
+  q: "'Apple ID locked' text with a link: scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "Apple doesn't text links. Apple barely texts."
+  angle: "Account lock phishing; how to check in Settings instead."
+  research: "Apple phishing guidance."
+  exhibits: ["Apple support page screenshot"]
+  fmt: short
+  kw: [apple id locked, icloud phishing]
+- id: social-security-suspended
+  q: "'Your Social Security number has been suspended' call: scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "SSNs don't get suspended. Phone calls should."
+  angle: "SSA OIG warnings."
+  research: "SSA OIG scam page."
+  exhibits: ["SSA OIG page screenshot (public domain)"]
+  fmt: short
+  kw: [social security scam, ssn suspended]
+- id: real-id-scam
+  q: "'Pay now to get your REAL ID before you can't fly' text: scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "The REAL ID is real. The text is not."
+  angle: "DMV impersonation around deadlines."
+  research: "DHS/DMV warnings."
+  exhibits: ["DHS page screenshot (public domain)"]
+  fmt: short
+  kw: [real id scam, dmv text]
+- id: phone-carrier-upgrade
+  q: "A carrier rep calls offering a free phone upgrade: scam or nah?"
+  cat: impersonation
+  lean: scam
+  hook: "Free phone. Shipped to you. Then 'returned' to them."
+  angle: "Account takeover to order phones; SIM swap."
+  research: "Carrier fraud pages; FCC SIM swap rules."
+  exhibits: ["FCC page screenshot"]
+  fmt: short
+  kw: [sim swap, carrier upgrade scam, port out]
+- id: ai-song-streaming-fraud
+  q: "AI-generated bands racking up millions of streams: scam or nah?"
+  cat: ai_tech
+  lean: open
+  hook: "Top of the playlist. No band exists."
+  angle: "Disclosure, bot streams, the 2024 DOJ streaming fraud case."
+  research: "DOJ case; platform AI music policies."
+  exhibits: ["DOJ release screenshot", "logos (nominative)"]
+  fmt: long
+  kw: [ai band, streaming fraud, ai music]
+- id: ai-photo-apps-lensa
+  q: "Paying $8 for AI avatars of yourself: scam or nah?"
+  cat: ai_tech
+  lean: sus
+  hook: "You, but as a Viking. Plus your face, forever, in a training set."
+  angle: "Privacy terms vs fun; free alternatives."
+  research: "App privacy policies."
+  exhibits: ["app store screenshots"]
+  fmt: short
+  kw: [ai avatar app, ai photo app]
+- id: chatgpt-wrapper-apps
+  q: "$9.99/week 'AI chat' apps that are just ChatGPT: scam or nah?"
+  cat: ai_tech
+  lean: sus
+  hook: "Same AI. Different logo. Ten times the price."
+  angle: "Wrapper apps charging more than the free/official version."
+  research: "App store pricing comparisons."
+  exhibits: ["app store screenshots under commentary"]
+  fmt: short
+  kw: [ai chat app subscription, chatgpt clone app]
+- id: smart-glasses-privacy
+  q: "Camera smart glasses: scam or nah?"
+  cat: ai_tech
+  lean: open
+  hook: "They look like sunglasses. They record like a news crew."
+  angle: "Useful, privacy concerns, the face-search demo by students."
+  research: "Reporting on face-search demo; product privacy features."
+  exhibits: ["press kit photos", "logos (nominative)"]
+  fmt: long
+  kw: [smart glasses, ray-ban meta, camera glasses]
+- id: clicks-keyboard-phone
+  q: "A clip-on physical keyboard for your phone: scam or nah?"
+  cat: ai_tech
+  lean: open
+  hook: "BlackBerry called. It wants its personality back."
+  angle: "Viral 2026 gift; niche but real product."
+  research: "Reviews; on 2026 viral gift lists."
+  exhibits: ["press kit photos"]
+  fmt: short
+  kw: [clicks keyboard]
+  fresh: {date: "2026-11-24", url: "https://www.fox5atlanta.com/news/gift-guide-viral-gifts", note: "Clicks Power Keyboard on 2026 viral gift list"}
+- id: retro-handheld-roms
+  q: "$40 handhelds with '15,000 games preloaded': scam or nah?"
+  cat: gaming_social
+  lean: sus
+  hook: "Fifteen thousand games. Fourteen thousand of them are 'Super Mraio'."
+  angle: "Piracy legality, quality, and the legit emulation handheld market."
+  research: "Reviews; copyright context."
+  exhibits: ["recreation of listing", "original graphic"]
+  fmt: short
+  kw: [retro handheld, preloaded games]
+- id: nft-comeback
+  q: "NFTs in 2026: scam or nah?"
+  cat: crypto_money
+  lean: sus
+  hook: "Remember the monkeys? They remember your money."
+  angle: "Price collapse data; where NFTs actually do something (tickets)."
+  research: "Market data trackers; recent news."
+  exhibits: ["chart redrawn (sourced)"]
+  fmt: long
+  kw: [nft]
+- id: tipping-screens
+  q: "Tip screens asking for 25% at a self-checkout: scam or nah?"
+  cat: shopping
+  lean: sus
+  hook: "Tip 25% for... turning the iPad around."
+  angle: "Tipflation; who gets the tip; not illegal."
+  research: "Surveys on tipping fatigue; reporting."
+  exhibits: ["recreation of tip screen"]
+  fmt: short
+  kw: [tip screen, tipflation, tipping]
+- id: shrinkflation
+  q: "Same price, smaller bag: scam or nah?"
+  cat: shopping
+  lean: sus
+  hook: "The chips aren't getting cheaper. The air is getting more expensive."
+  angle: "Legal if labeled; BLS tracking; laws proposed."
+  research: "BLS shrinkflation data; examples with weights."
+  exhibits: ["own photos of packages", "chart"]
+  fmt: both
+  kw: [shrinkflation]
+- id: fake-sale-prices
+  q: "'Was $199, now $49!' prices: scam or nah?"
+  cat: shopping
+  lean: sus
+  hook: "It was never $199. Not once. Not on any day."
+  angle: "Fictitious reference pricing lawsuits; price history tools."
+  research: "Lawsuits on fake reference prices; price trackers."
+  exhibits: ["price history chart"]
+  fmt: short
+  kw: [fake discount, reference pricing, was price]
+- id: extended-car-loan-84
+  q: "84-month car loans: scam or nah?"
+  cat: crypto_money
+  lean: sus
+  hook: "Seven years of payments. The car lasts... about that."
+  angle: "Negative equity; legal but risky."
+  research: "Edmunds/CFPB data on loan terms."
+  exhibits: ["chart (sourced)"]
+  fmt: short
+  kw: [car loan, 84 month loan, negative equity]
+- id: rent-to-own-tires
+  q: "Rent-to-own TVs and tires: scam or nah?"
+  cat: crypto_money
+  lean: sus
+  hook: "A $600 TV. $2,100 later, it's yours."
+  angle: "Effective APRs; legal in most states."
+  research: "State disclosures; CFPB."
+  exhibits: ["math graphic"]
+  fmt: short
+  kw: [rent to own]
+- id: secured-credit-card
+  q: "Secured credit cards to build credit: scam or nah?"
+  cat: crypto_money
+  lean: nah
+  hook: "You give them $200 so they'll let you borrow $200. Weird. Works."
+  angle: "Genuinely useful; avoid fee-heavy ones."
+  research: "CFPB guidance."
+  exhibits: ["CFPB page screenshot (public domain)"]
+  fmt: short
+  kw: [secured credit card, build credit]
+- id: library-card-free-stuff
+  q: "Free movies, audiobooks and courses with a library card: scam or nah?"
+  cat: subscriptions
+  lean: nah
+  hook: "Free streaming. No ads. No catch. It's the library."
+  angle: "Libby, Kanopy, Hoopla; the rare 100% NAH."
+  research: "Service sites; library participation."
+  exhibits: ["logos (nominative)", "app screenshots"]
+  fmt: short
+  kw: [libby, kanopy, hoopla, library card]
+- id: freezing-credit-free
+  q: "Freezing your credit for free: scam or nah?"
+  cat: subscriptions
+  lean: nah
+  hook: "The single best free thing you'll do this year. Takes ten minutes."
+  angle: "Free by law since 2018; how to do all three bureaus."
+  research: "FTC credit freeze page."
+  exhibits: ["FTC page screenshot", "bureau pages"]
+  fmt: short
+  kw: [credit freeze]
+- id: 7726-spam-forwarding
+  q: "Forwarding spam texts to 7726: scam or nah?"
+  cat: texts_calls
+  lean: nah
+  hook: "Text them back. Not them. 7726."
+  angle: "Carrier spam reporting works; it spells SPAM."
+  research: "CTIA/carrier pages on 7726."
+  exhibits: ["carrier help page screenshot"]
+  fmt: short
+  kw: ["7726", report spam text]
+- id: unsubscribe-link-spam
+  q: "Clicking 'unsubscribe' in a spam email: scam or nah?"
+  cat: texts_calls
+  lean: sus
+  hook: "You asked to leave. They heard 'this inbox is alive'."
+  angle: "Legit senders honor it; spammers use it to confirm addresses."
+  research: "Security guidance; CAN-SPAM."
+  exhibits: ["recreation"]
+  fmt: short
+  kw: [unsubscribe link, spam email]

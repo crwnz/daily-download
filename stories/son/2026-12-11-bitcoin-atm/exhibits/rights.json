@@ -1,0 +1,88 @@
+[
+  {
+    "format": "long",
+    "scene": "k03",
+    "card": "stories/son/2026-12-11-bitcoin-atm/exhibits/long_k03.png",
+    "source": "wikimedia",
+    "basis": "license",
+    "local_path": "stories/son/2026-12-11-bitcoin-atm/exhibits/src/9be129d741314d7e.png",
+    "credit": "Bitcoin-atm-bayamon-pr.png by PuertoCrypto, CC0, via Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Bitcoin-atm-bayamon-pr.png",
+    "license": "CC0",
+    "author": "PuertoCrypto",
+    "notes": [],
+    "basis_text": "Licensed (see license)"
+  },
+  {
+    "format": "long",
+    "scene": "k05",
+    "card": "stories/son/2026-12-11-bitcoin-atm/exhibits/long_k05.png",
+    "source": "logo",
+    "basis": "nominative_trademark",
+    "local_path": "stories/son/2026-12-11-bitcoin-atm/exhibits/src/43c591ff978c771e.png",
+    "credit": "Bitcoin logo: Bitcoin logo Satoshi Nakamoto.svg by Wikideas1, CC0, via Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Bitcoin_logo_Satoshi_Nakamoto.svg",
+    "license": "CC0",
+    "author": "Wikideas1",
+    "notes": [
+      "Shown unaltered, for identification. Trademark belongs to its owner."
+    ],
+    "basis_text": "Trademark shown for identification only; no endorsement implied"
+  },
+  {
+    "format": "long",
+    "scene": "t05",
+    "card": "stories/son/2026-12-11-bitcoin-atm/exhibits/long_t05.png",
+    "source": "recreation",
+    "basis": "original_recreation",
+    "local_path": "stories/son/2026-12-11-bitcoin-atm/exhibits/src/rec-45a74c40d589.png",
+    "credit": "Recreation by Scam or Nah",
+    "url": "",
+    "license": "",
+    "author": "",
+    "notes": [],
+    "basis_text": "Original recreation by Scam or Nah"
+  },
+  {
+    "format": "long",
+    "scene": "t06",
+    "card": "stories/son/2026-12-11-bitcoin-atm/exhibits/long_t06.png",
+    "source": "screenshot",
+    "basis": "public_domain_us_gov",
+    "local_path": "stories/son/2026-12-11-bitcoin-atm/exhibits/src/shot-42b73dedee4b-24bc78.png",
+    "credit": "Screenshot: ic3.gov",
+    "url": "https://www.ic3.gov/PSA/2026/psa260917",
+    "license": "",
+    "author": "",
+    "notes": [],
+    "basis_text": "Public domain (US federal government work)"
+  },
+  {
+    "format": "long",
+    "scene": "p03",
+    "card": "stories/son/2026-12-11-bitcoin-atm/exhibits/long_p03.png",
+    "source": "screenshot",
+    "basis": "public_domain_us_gov",
+    "local_path": "stories/son/2026-12-11-bitcoin-atm/exhibits/src/shot-831a6a9f5821-24bc78.png",
+    "credit": "Screenshot: ic3.gov",
+    "url": "https://www.ic3.gov/PSA/2026/psa260720",
+    "license": "",
+    "author": "",
+    "notes": [],
+    "basis_text": "Public domain (US federal government work)"
+  },
+  {
+    "format": "short",
+    "scene": "h03",
+    "card": "stories/son/2026-12-11-bitcoin-atm/exhibits/short_h03.png",
+    "source": "recreation",
+    "basis": "original_recreation",
+    "local_path": "stories/son/2026-12-11-bitcoin-atm/exhibits/src/rec-73d37c12cf15.png",
+    "credit": "Recreation by Scam or Nah",
+    "url": "",
+    "license": "",
+    "author": "",
+    "notes": [],
+    "basis_text": "Original recreation by Scam or Nah"
+  }
+]

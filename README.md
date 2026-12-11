@@ -41,4 +41,19 @@ docs/          setup guide, writing-session instructions, adding sources
 tests/         `python -m pytest -q`
 ```
 
+## Scam or Nah
+
+The second channel runs on the same pipeline with its own writers' room:
+
+| Piece | Where |
+|---|---|
+| Show format, verdict rules, freshness + honesty rules | `config/scam_or_nah/show.yaml` |
+| The 13 hosts: job, joke engine, rules, "never" list | `config/scam_or_nah/writers_room.yaml` |
+| 148-topic backlog with hooks, angles, research leads | `config/scam_or_nah/backlog.yaml` |
+| Scout: fresh, dated cases from FTC, FBI/IC3, security press, Google News, Reddit (3x a day) | `python -m ddl.son.cli scout` → `state/son_shortlist.md` |
+| Writer's brief for a topic | `python -m ddl.son.cli brief <topic-id>` |
+| Pack validator (dated sources, punchy lines, honest verdicts) | `python -m ddl.son.cli validate <pack>` |
+| Real photos, logos, screenshots, recreated scam texts as exhibit cards | `python -m ddl.son.cli exhibits <pack>`, policy in [docs/SCAM_OR_NAH_VISUALS.md](docs/SCAM_OR_NAH_VISUALS.md) |
+| Writing session instructions | [docs/SCAM_OR_NAH_WRITING.md](docs/SCAM_OR_NAH_WRITING.md) |
+
 Start with **[docs/SETUP.md](docs/SETUP.md)**.
