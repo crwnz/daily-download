@@ -22,7 +22,15 @@ google_news:
   base: "https://news.google.com/rss/search"
   params: {hl: en-US, gl: US, ceid: "US:en"}
   credibility: 0.6
+  # Publishers whose "Is it legit? Review 2026" pages are affiliate SEO, not reporting.
+  skip_publishers: [CoinSpot, Bitcoin.com, CoinCentral, Techopedia, Coinpedia, CryptoNinjas, Captain Altcoin, GamingToday, Covers, Canarian Weekly]
   queries:
+    # Official alerts via Google News (results count as official; the scout still links the .gov page)
+    - "site:consumer.ftc.gov when:14d"
+    - "site:ftc.gov when:14d"
+    - "site:ic3.gov when:30d"
+    - "site:fda.gov warning when:14d"
+    - "site:cpsc.gov recall when:7d"
     - "scam warning when:7d"
     - "FTC alleges when:7d"
     - "attorney general consumer alert when:7d"
@@ -66,7 +74,7 @@ intrigue:
     billion: 3
     "new ": 1
     "is it": 3
-    legit: 3
+    legit: 1
     warning: 1
     alleges: 2
     lawsuit: 2
@@ -84,6 +92,11 @@ intrigue:
     roblox: 3
     influencer: 3
   minus:
+    "review 2026": -8
+    "review 2027": -8
+    "promo code": -8
+    "bonus code": -8
+    "price prediction": -8
     webinar: -4
     report to congress: -3
     comment period: -3
