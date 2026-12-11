@@ -1,78 +1,66 @@
-# Topic shortlist (2026-12-09T19:45:07+00:00)
+# Topic shortlist (2026-12-11T09:15:35+00:00)
 
 Score is 0-100. The writing session makes the final call.
 
-## 78 | Joint statement on transition to post-quantum cryptography  (topic 14, ai_tech)
-Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.
-- rss:OpenAI News: https://openai.com/index/joint-statement-post-quantum-cryptography
-- rss:The Verge: https://www.theverge.com/ai-artificial-intelligence/1052977/the-transition-to-post-quantum-cryptography-is-urgent-but-confusing
+## 82 | Who is Time Person of The Year Dario Amodei?  (topic 1531, ai_tech)
+It comes as advances made by AI are triggering increased concerns about the technology.
+- rss:BBC Technology: https://www.bbc.co.uk/news/articles/c6d71w0v1030o?at_medium=RSS&at_campaign=rss
+- rss:404 Media: https://www.404media.co/times-person-of-the-year-dario-amodei-is-a-piracy-kingpin/
+- wikipedia: https://en.wikipedia.org/wiki/Time_Person_of_the_Year
 
-## 78 | Anthropic tries to block Claude AI from being used to crack security systems  (topic 1185, ai_tech)
-Tech giants have urged organisations to beef up cyber-security measures over fears of AI attacks.
-- rss:BBC Technology: https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss
-- hn: https://www.bbc.com/news/articles/cmg46px4gee7o
+## 71 | Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal  (topic 1537, business)
+Huang's conduct has led to several investigations into Nvidia's operations.
+- rss:BBC Technology: https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss
+- rss:Wired: https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/
 
-## 77 | The state of enterprise AI  (topic 568, ai_tech)
-A data-driven look at enterprise AI adoption, showing how organizations move from experimentation to real productivity gains and new capabilities.
-- rss:OpenAI News: https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report
-- rss:OpenAI News: https://openai.com/index/the-state-of-enterprise-ai-2025-report
-- hn: https://openrouter.ai/state-of-ai/2026
+## 71 | The Real Questions About America’s Chip War With China Are Getting Lost in the Nvidia Spectacle  (topic 1601, ai_tech)
+Washington is outraged that advanced AI chips are being smuggled into China. But there’s far less debate happening about why keeping them out matters.
+- rss:Wired: https://www.wired.com/story/the-nvidia-scandal-is-derailing-the-debate-over-us-chip-controls-on-china/
 
-## 72 | An updated Model Spec for more capable and beneficial AI  (topic 110, ai_tech)
-OpenAI’s updated Model Spec outlines five core values to guide more capable AI toward sound judgment, human agency, and faithfulness to human intent.
-- rss:OpenAI News: https://openai.com/index/updated-model-spec
-- rss:OpenAI News: https://openai.com/index/updating-model-spec-with-teen-protections
+## 70 | The HomeView&#8217;s first big update lets you chat with AI assistants like ChatGPT and Claude  (topic 1565, ai_tech)
+Apple now lets HomeView users talk with third-party AI chatbots like ChatGPT, Gemini, and Claude thanks to HomeView Software Version 27.3, which launched today as the first major software update for the recently-released smart display, as reported by 9to5Mac. As part of the update, "Supported third-
+- rss:The Verge: https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants
 
-## 72 | Understanding neural networks through sparse circuits  (topic 607, ai_tech)
-OpenAI is exploring mechanistic interpretability to understand how neural networks reason. Our new sparse model approach could make AI systems more transparent and support safer, more reliable behavior.
-- rss:OpenAI News: https://openai.com/index/understanding-neural-networks-through-sparse-circuits
-- rss:OpenAI News: https://openai.com/index/learning-sparse-neural-networks-through-l0-regularization
+## 70 | Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling  (topic 1567, ai_tech)
+Nvidia CEO Jensen Huang says the company will adopt a new compliance policy in response to concerns about chip smuggling. In remarks prepared for a closed-door hearing before the US House Intelligence Committee, Huang says Nvidia will "retain ownership" of the computer systems it supplies to regiona
+- rss:The Verge: https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing
 
-## 71 | Bringing Nano Banana 3 to Google Flow  (topic 1176, ai_tech)
-Video promoting Nano Banana 3 in Google Flow
-- rss:Google Blog: https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/
-- hn: https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/
+## 69 | New updates to SynthID Detector  (topic 1516, ai_tech)
+Google updates SynthID Detector to check C2PA Content Credentials and launches the Verify AI API. See what's new.
+- rss:Google Blog: https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/
 
-## 71 | Tech Life  (topic 1194, ai_tech)
-AI is helping to provide essential government services to the people of Ukraine.
-- rss:BBC Technology: https://www.bbc.co.uk/sounds/play/w3ct8jyz?at_medium=RSS&at_campaign=rss
-- rss:BBC Technology: https://www.bbc.co.uk/sounds/play/w3ct8jyy?at_medium=RSS&at_campaign=rss
-- rss:BBC Technology: https://www.bbc.co.uk/sounds/play/w3ct8jyx?at_medium=RSS&at_campaign=rss
-- rss:BBC Technology: https://www.bbc.co.uk/sounds/play/w3ct8jyw?at_medium=RSS&at_campaign=rss
+## 69 | Honoring human rights defenders  (topic 1507, ai_tech)
+On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns.
+- rss:OpenAI News: https://openai.com/index/honoring-human-rights-defenders
 
-## 71 | Bringing a Google quantum computer to MIT’s campus  (topic 1167, ai_tech)
-four square images including a quantum computer, wires, a portion of a chip and water
-- rss:Google Blog: https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/
+## 69 | Additional privacy information for Australian users  (topic 1508, ai_tech)
+Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.
+- rss:OpenAI News: https://openai.com/policies/au-privacy-information
 
-## 71 | Managing frontier AI risk: From training to deployment  (topic 43, ai_tech)
-OpenAI explains how it manages frontier AI risk from training through deployment with model alignment, sandboxing, blocking safeguards, and monitoring.
-- rss:OpenAI News: https://openai.com/index/managing-frontier-ai-risk
-- rss:OpenAI News: https://openai.com/index/frontier-ai-regulation
+## 69 | How we’re supporting a quantum-ready workforce in Illinois.  (topic 1526, ai_tech)
+Google is investing $3 million to train over 18,000 Illinoisans for quantum and tech jobs at the new Illinois Quantum Park. Find out how.
+- rss:Google Blog: https://blog.google/company-news/outreach-and-initiatives/google-org/quantum-ready-workforce-illinois/
 
-## 71 | Advancing price-performance for developers with GPT‑5.6 in Kiro  (topic 259, ai_tech)
-GPT‑5.6 is now available in Kiro, helping developers plan, build, review, and test software with better price-performance.
-- rss:OpenAI News: https://openai.com/index/gpt-5-6-in-kiro
-- rss:OpenAI News: https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6
+## 68 | The Nvidia Scandal Is Reshaping the Chipmaker’s Business Model  (topic 1603, ai_tech)
+Jensen Huang told US lawmakers that Nvidia would stop selling advanced AI systems outright to certain customers, giving it unprecedented oversight of their operations.
+- rss:Wired: https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model/
 
-## 71 | How enterprises are scaling AI  (topic 409, ai_tech)
-How enterprises scale AI: from early experiments to compounding impact through trust, governance, workflow design, and quality at scale.
-- rss:OpenAI News: https://openai.com/business/guides-and-resources/how-enterprises-are-scaling-ai
-- rss:OpenAI News: https://openai.com/index/scaling-codex-to-enterprises-worldwide
+## 68 | Instinct brings its AI agent to Google Messages with RCS support  (topic 1583, ai_tech)
+The AI assistant is expanding its reach through a Google partnership that lets users interact with it via RCS, with no new app to download.
+- rss:TechCrunch: https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/
 
-## 71 | Inside our approach to the Model Spec  (topic 470, ai_tech)
-Learn how OpenAI’s Model Spec serves as a public framework for model behavior, balancing safety, user freedom, and accountability as AI systems advance.
-- rss:OpenAI News: https://openai.com/index/our-approach-to-the-model-spec
-- rss:OpenAI News: https://openai.com/index/introducing-the-model-spec
+## 68 | More kids on Instagram and TikTok than before Australia's social media ban, survey shows  (topic 1539, internet)
+More children reported using eight out of ten platforms than they did before the ban came into effect.
+- rss:BBC Technology: https://www.bbc.co.uk/news/articles/c64gn0jqnp09o?at_medium=RSS&at_campaign=rss
 
-## 71 | GPT-5 and the new era of work  (topic 693, ai_tech)
-GPT-5 is OpenAI’s most advanced model—transforming enterprise AI, automation, and workforce productivity in the new era of intelligent work.
-- rss:OpenAI News: https://openai.com/index/gpt-5-new-era-of-work
-- rss:OpenAI News: https://openai.com/business/learn/gpt-5-our-best-model-for-work
+## 68 | How Mazda and OpenAI are rethinking automotive design with Astra  (topic 1, ai_tech)
+Mazda and OpenAI explore AI agents for automotive design, using simulations to test crash components, improve aerodynamics, and inform future research.
+- rss:OpenAI News: https://openai.com/index/mazda-openai-automotive-design-astra
 
-## 71 | Rivian is bringing Claude, OpenAI Voice, and route-timed Starbucks orders to its EVs  (topic 1231, ai_tech)
-As automakers rush to add AI features to their vehicles, Rivian is bringing in some of the industry's biggest names: OpenAI and Anthropic. The company announced today that it is integrating both AI labs' models - OpenAI's GPT-Live voice model and Anthropic's Claude - into its Rivian Intelligence sof
-- rss:The Verge: https://www.theverge.com/transportation/1052679/rivian-openai-anthropic-ai-rap1-chip-production
+## 68 | A landmark report forecast AI doom by 2030. We checked if it’s on track  (topic 1216, ai_tech)
+In April 2025, a nonprofit research group called the AI Futures Project released an influential report called “AI 2027,” which attempted to predict, in extreme detail, exactly how AI might develop over the following months and years. Its lead author Daniel Kokotajlo was a former OpenAI researcher wh
+- rss:MIT Tech Review: https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/
 
-## 70 | As Google launches its AI agent ‘minis,’ Meta’s Muse comes to Messenger  (topic 1237, ai_tech)
-The expansion will put Muse in front of more people in a format that already feels familiar to them — a messaging app — rather than requiring them to download a separate application just to run the AI assistant.
-- rss:TechCrunch: https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/
+## 68 | The Download: AI maps the world, and reverse game theory  (topic 1218, ai_tech)
+This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. The creator of Pokémon Go has built an AI model that mirrors the real world Niantic Spatial has unveiled Vega, an AI model that can turn photos and se
+- rss:MIT Tech Review: https://www.technologyreview.com/2026/12/09/1151930/the-download-pokemon-go-ai-map-reverse-game-theory/

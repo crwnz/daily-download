@@ -1,460 +1,398 @@
 {
-  "generated": "2026-12-09T19:45:07+00:00",
+  "generated": "2026-12-11T09:15:35+00:00",
   "topics": [
     {
-      "id": 14,
-      "title": "Joint statement on transition to post-quantum cryptography",
+      "id": 1531,
+      "title": "Who is Time Person of The Year Dario Amodei?",
       "pillar": "ai_tech",
-      "score": 78.1,
+      "score": 82.4,
       "parts": {
-        "channel_fit": 1.0,
-        "velocity": 0.4,
-        "explainability": 0.75,
+        "channel_fit": 0.99,
+        "velocity": 0.805,
+        "explainability": 0.65,
         "credibility": 1.0,
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.978
-      },
-      "status": "new",
-      "sources": [
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
-          "published": "2026-12-02T08:00:00+00:00"
-        },
-        {
-          "source": "rss:The Verge",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1052977/the-transition-to-post-quantum-cryptography-is-urgent-but-confusing",
-          "published": "2026-12-09T17:34:17+00:00"
-        }
-      ],
-      "summary": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST\u2019s post-quantum cryptography standards.",
-      "gdelt_articles_24h": 0
-    },
-    {
-      "id": 1185,
-      "title": "Anthropic tries to block Claude AI from being used to crack security systems",
-      "pillar": "ai_tech",
-      "score": 77.6,
-      "parts": {
-        "channel_fit": 0.99,
-        "velocity": 0.579,
-        "explainability": 0.65,
-        "credibility": 0.9,
-        "visual_feasibility": 0.75,
-        "saturation_inverse": 0.5,
-        "advertiser_safety": 0.85,
-        "freshness": 0.973
+        "freshness": 0.953
       },
       "status": "new",
       "sources": [
         {
           "source": "rss:BBC Technology",
-          "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o?at_medium=RSS&at_campaign=rss",
-          "published": "2026-12-09T13:08:04+00:00"
+          "url": "https://www.bbc.co.uk/news/articles/c6d71w0v1030o?at_medium=RSS&at_campaign=rss",
+          "published": "2026-12-11T04:44:15+00:00"
         },
         {
-          "source": "hn",
-          "url": "https://www.bbc.com/news/articles/cmg46px4gee7o",
-          "published": "2026-12-09T17:06:21Z"
+          "source": "rss:404 Media",
+          "url": "https://www.404media.co/times-person-of-the-year-dario-amodei-is-a-piracy-kingpin/",
+          "published": "2026-12-10T18:56:49+00:00"
+        },
+        {
+          "source": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Time_Person_of_the_Year",
+          "published": "2026-12-10T09:14:51+00:00"
         }
       ],
-      "summary": "Tech giants have urged organisations to beef up cyber-security measures over fears of AI attacks.",
+      "summary": "It comes as advances made by AI are triggering increased concerns about the technology.",
       "gdelt_articles_24h": 0
     },
     {
-      "id": 568,
-      "title": "The state of enterprise AI",
-      "pillar": "ai_tech",
-      "score": 77.3,
+      "id": 1537,
+      "title": "Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal",
+      "pillar": "business",
+      "score": 71.2,
       "parts": {
         "channel_fit": 0.81,
-        "velocity": 0.631,
-        "explainability": 0.8,
-        "credibility": 1.0,
-        "visual_feasibility": 0.75,
-        "saturation_inverse": 0.5,
-        "advertiser_safety": 0.85,
-        "freshness": 0.722
-      },
-      "status": "new",
-      "sources": [
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report",
-          "published": "2025-12-17T00:00:00+00:00"
-        },
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/the-state-of-enterprise-ai-2025-report",
-          "published": "2025-12-08T04:00:00+00:00"
-        },
-        {
-          "source": "hn",
-          "url": "https://openrouter.ai/state-of-ai/2026",
-          "published": "2026-12-08T17:00:16Z"
-        }
-      ],
-      "summary": "A data-driven look at enterprise AI adoption, showing how organizations move from experimentation to real productivity gains and new capabilities.",
-      "gdelt_articles_24h": 14
-    },
-    {
-      "id": 110,
-      "title": "An updated Model Spec for more capable and beneficial AI",
-      "pillar": "ai_tech",
-      "score": 72.3,
-      "parts": {
-        "channel_fit": 0.99,
-        "velocity": 0.2,
-        "explainability": 0.9,
-        "credibility": 1.0,
-        "visual_feasibility": 0.75,
-        "saturation_inverse": 0.5,
-        "advertiser_safety": 0.85,
-        "freshness": 0.0
-      },
-      "status": "new",
-      "sources": [
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/updated-model-spec",
-          "published": "2026-10-29T17:00:00+00:00"
-        },
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/updating-model-spec-with-teen-protections",
-          "published": "2025-12-18T11:00:00+00:00"
-        }
-      ],
-      "summary": "OpenAI\u2019s updated Model Spec outlines five core values to guide more capable AI toward sound judgment, human agency, and faithfulness to human intent.",
-      "gdelt_articles_24h": 0
-    },
-    {
-      "id": 607,
-      "title": "Understanding neural networks through sparse circuits",
-      "pillar": "ai_tech",
-      "score": 72.3,
-      "parts": {
-        "channel_fit": 0.99,
-        "velocity": 0.2,
-        "explainability": 0.9,
-        "credibility": 1.0,
-        "visual_feasibility": 0.75,
-        "saturation_inverse": 0.5,
-        "advertiser_safety": 0.85,
-        "freshness": 0.0
-      },
-      "status": "new",
-      "sources": [
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/understanding-neural-networks-through-sparse-circuits",
-          "published": "2025-11-13T10:00:00+00:00"
-        },
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/learning-sparse-neural-networks-through-l0-regularization",
-          "published": "2017-12-04T08:00:00+00:00"
-        }
-      ],
-      "summary": "OpenAI is exploring mechanistic interpretability to understand how neural networks reason. Our new sparse model approach could make AI systems more transparent and support safer, more reliable behavior.",
-      "gdelt_articles_24h": 0
-    },
-    {
-      "id": 1176,
-      "title": "Bringing Nano Banana 3 to Google Flow",
-      "pillar": "ai_tech",
-      "score": 71.1,
-      "parts": {
-        "channel_fit": 0.63,
-        "velocity": 0.659,
+        "velocity": 0.4,
         "explainability": 0.65,
+        "credibility": 1.0,
+        "visual_feasibility": 0.7,
+        "saturation_inverse": 0.5,
+        "advertiser_safety": 0.85,
+        "freshness": 0.76
+      },
+      "status": "new",
+      "sources": [
+        {
+          "source": "rss:BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
+          "published": "2026-12-10T10:10:25+00:00"
+        },
+        {
+          "source": "rss:Wired",
+          "url": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/",
+          "published": "2026-12-09T22:45:59+00:00"
+        }
+      ],
+      "summary": "Huang's conduct has led to several investigations into Nvidia's operations.",
+      "gdelt_articles_24h": 0
+    },
+    {
+      "id": 1601,
+      "title": "The Real Questions About America\u2019s Chip War With China Are Getting Lost in the Nvidia Spectacle",
+      "pillar": "ai_tech",
+      "score": 70.8,
+      "parts": {
+        "channel_fit": 0.99,
+        "velocity": 0.2,
+        "explainability": 0.7,
+        "credibility": 0.8,
+        "visual_feasibility": 0.75,
+        "saturation_inverse": 0.5,
+        "advertiser_safety": 0.85,
+        "freshness": 0.904
+      },
+      "status": "new",
+      "sources": [
+        {
+          "source": "rss:Wired",
+          "url": "https://www.wired.com/story/the-nvidia-scandal-is-derailing-the-debate-over-us-chip-controls-on-china/",
+          "published": "2026-12-11T00:00:13+00:00"
+        }
+      ],
+      "summary": "Washington is outraged that advanced AI chips are being smuggled into China. But there\u2019s far less debate happening about why keeping them out matters.",
+      "gdelt_articles_24h": 0
+    },
+    {
+      "id": 1565,
+      "title": "The HomeView&#8217;s first big update lets you chat with AI assistants like ChatGPT and Claude",
+      "pillar": "ai_tech",
+      "score": 70.0,
+      "parts": {
+        "channel_fit": 0.99,
+        "velocity": 0.2,
+        "explainability": 0.65,
+        "credibility": 0.8,
+        "visual_feasibility": 0.75,
+        "saturation_inverse": 0.5,
+        "advertiser_safety": 0.85,
+        "freshness": 0.883
+      },
+      "status": "new",
+      "sources": [
+        {
+          "source": "rss:The Verge",
+          "url": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
+          "published": "2026-12-10T21:59:56+00:00"
+        }
+      ],
+      "summary": "Apple now lets HomeView users talk with third-party AI chatbots like ChatGPT, Gemini, and Claude thanks to HomeView Software Version 27.3, which launched today as the first major software update for the recently-released smart display, as reported by 9to5Mac. As part of the update, \"Supported third-party voice-based conversation apps automatically appear on HomeView when connected [&#8230;]"
+    },
+    {
+      "id": 1567,
+      "title": "Jensen Huang says Nvidia will \u2018retain ownership\u2019 of AI cloud systems to combat chip smuggling",
+      "pillar": "ai_tech",
+      "score": 69.9,
+      "parts": {
+        "channel_fit": 0.99,
+        "velocity": 0.2,
+        "explainability": 0.65,
+        "credibility": 0.8,
+        "visual_feasibility": 0.75,
+        "saturation_inverse": 0.5,
+        "advertiser_safety": 0.85,
+        "freshness": 0.877
+      },
+      "status": "new",
+      "sources": [
+        {
+          "source": "rss:The Verge",
+          "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
+          "published": "2026-12-10T21:28:16+00:00"
+        }
+      ],
+      "summary": "Nvidia CEO Jensen Huang says the company will adopt a new compliance policy in response to concerns about chip smuggling. In remarks prepared for a closed-door hearing before the US House Intelligence Committee, Huang says Nvidia will \"retain ownership\" of the computer systems it supplies to regional cloud providers, as reported earlier by Bloomberg. \"Had [&#8230;]"
+    },
+    {
+      "id": 1516,
+      "title": "New updates to SynthID Detector",
+      "pillar": "ai_tech",
+      "score": 69.1,
+      "parts": {
+        "channel_fit": 0.81,
+        "velocity": 0.2,
+        "explainability": 0.7,
         "credibility": 0.95,
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.722
+        "freshness": 0.831
       },
       "status": "new",
       "sources": [
         {
           "source": "rss:Google Blog",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/",
-          "published": "2026-12-08T17:00:00+00:00"
-        },
-        {
-          "source": "hn",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-          "published": "2026-12-08T17:03:55Z"
+          "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+          "published": "2026-12-10T17:00:00+00:00"
         }
       ],
-      "summary": "Video promoting Nano Banana 3 in Google Flow"
+      "summary": "Google updates SynthID Detector to check C2PA Content Credentials and launches the Verify AI API. See what's new."
     },
     {
-      "id": 1194,
-      "title": "Tech Life",
+      "id": 1507,
+      "title": "Honoring human rights defenders",
       "pillar": "ai_tech",
-      "score": 71.0,
+      "score": 68.9,
       "parts": {
         "channel_fit": 0.81,
         "velocity": 0.2,
-        "explainability": 0.8,
-        "credibility": 1.0,
+        "explainability": 0.7,
+        "credibility": 0.95,
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.763
+        "freshness": 0.8
       },
       "status": "new",
       "sources": [
         {
-          "source": "rss:BBC Technology",
-          "url": "https://www.bbc.co.uk/sounds/play/w3ct8jyz?at_medium=RSS&at_campaign=rss",
-          "published": "2026-12-08T21:00:00+00:00"
-        },
-        {
-          "source": "rss:BBC Technology",
-          "url": "https://www.bbc.co.uk/sounds/play/w3ct8jyy?at_medium=RSS&at_campaign=rss",
-          "published": "2026-12-01T20:30:00+00:00"
-        },
-        {
-          "source": "rss:BBC Technology",
-          "url": "https://www.bbc.co.uk/sounds/play/w3ct8jyx?at_medium=RSS&at_campaign=rss",
-          "published": "2026-11-24T21:00:00+00:00"
-        },
-        {
-          "source": "rss:BBC Technology",
-          "url": "https://www.bbc.co.uk/sounds/play/w3ct8jyw?at_medium=RSS&at_campaign=rss",
-          "published": "2026-11-17T20:30:00+00:00"
+          "source": "rss:OpenAI News",
+          "url": "https://openai.com/index/honoring-human-rights-defenders",
+          "published": "2026-12-10T14:00:00+00:00"
         }
       ],
-      "summary": "AI is helping to provide essential government services to the people of Ukraine."
+      "summary": "On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns."
     },
     {
-      "id": 1167,
-      "title": "Bringing a Google quantum computer to MIT\u2019s campus",
+      "id": 1508,
+      "title": "Additional privacy information for Australian users",
       "pillar": "ai_tech",
-      "score": 70.9,
+      "score": 68.8,
+      "parts": {
+        "channel_fit": 0.81,
+        "velocity": 0.2,
+        "explainability": 0.7,
+        "credibility": 0.95,
+        "visual_feasibility": 0.75,
+        "saturation_inverse": 0.5,
+        "advertiser_safety": 0.85,
+        "freshness": 0.779
+      },
+      "status": "new",
+      "sources": [
+        {
+          "source": "rss:OpenAI News",
+          "url": "https://openai.com/policies/au-privacy-information",
+          "published": "2026-12-10T12:00:00+00:00"
+        }
+      ],
+      "summary": "Learn what personal information OpenAI\u2019s computer programs may use to manage accounts and personalise services for Australian users."
+    },
+    {
+      "id": 1526,
+      "title": "How we\u2019re supporting a quantum-ready workforce in Illinois.",
+      "pillar": "ai_tech",
+      "score": 68.8,
+      "parts": {
+        "channel_fit": 0.81,
+        "velocity": 0.2,
+        "explainability": 0.7,
+        "credibility": 0.95,
+        "visual_feasibility": 0.75,
+        "saturation_inverse": 0.5,
+        "advertiser_safety": 0.85,
+        "freshness": 0.779
+      },
+      "status": "new",
+      "sources": [
+        {
+          "source": "rss:Google Blog",
+          "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/quantum-ready-workforce-illinois/",
+          "published": "2026-12-10T12:00:00+00:00"
+        }
+      ],
+      "summary": "Google is investing $3 million to train over 18,000 Illinoisans for quantum and tech jobs at the new Illinois Quantum Park. Find out how."
+    },
+    {
+      "id": 1603,
+      "title": "The Nvidia Scandal Is Reshaping the Chipmaker\u2019s Business Model",
+      "pillar": "ai_tech",
+      "score": 68.4,
       "parts": {
         "channel_fit": 0.99,
         "velocity": 0.2,
         "explainability": 0.55,
-        "credibility": 0.95,
-        "visual_feasibility": 0.75,
-        "saturation_inverse": 0.5,
-        "advertiser_safety": 0.85,
-        "freshness": 0.914
-      },
-      "status": "new",
-      "sources": [
-        {
-          "source": "rss:Google Blog",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
-          "published": "2026-12-09T11:30:00+00:00"
-        }
-      ],
-      "summary": "four square images including a quantum computer, wires, a portion of a chip and water"
-    },
-    {
-      "id": 43,
-      "title": "Managing frontier AI risk: From training to deployment",
-      "pillar": "ai_tech",
-      "score": 70.8,
-      "parts": {
-        "channel_fit": 0.99,
-        "velocity": 0.2,
-        "explainability": 0.8,
-        "credibility": 1.0,
-        "visual_feasibility": 0.75,
-        "saturation_inverse": 0.5,
-        "advertiser_safety": 0.85,
-        "freshness": 0.0
-      },
-      "status": "new",
-      "sources": [
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/managing-frontier-ai-risk",
-          "published": "2026-11-18T06:00:00+00:00"
-        },
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/frontier-ai-regulation",
-          "published": "2023-07-06T07:00:00+00:00"
-        }
-      ],
-      "summary": "OpenAI explains how it manages frontier AI risk from training through deployment with model alignment, sandboxing, blocking safeguards, and monitoring."
-    },
-    {
-      "id": 259,
-      "title": "Advancing price-performance for developers with GPT\u20115.6 in Kiro",
-      "pillar": "ai_tech",
-      "score": 70.8,
-      "parts": {
-        "channel_fit": 0.99,
-        "velocity": 0.2,
-        "explainability": 0.8,
-        "credibility": 1.0,
-        "visual_feasibility": 0.75,
-        "saturation_inverse": 0.5,
-        "advertiser_safety": 0.85,
-        "freshness": 0.0
-      },
-      "status": "new",
-      "sources": [
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/gpt-5-6-in-kiro",
-          "published": "2026-08-24T12:00:00+00:00"
-        },
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6",
-          "published": "2026-07-30T10:00:00+00:00"
-        }
-      ],
-      "summary": "GPT\u20115.6 is now available in Kiro, helping developers plan, build, review, and test software with better price-performance."
-    },
-    {
-      "id": 409,
-      "title": "How enterprises are scaling AI",
-      "pillar": "ai_tech",
-      "score": 70.8,
-      "parts": {
-        "channel_fit": 0.99,
-        "velocity": 0.2,
-        "explainability": 0.8,
-        "credibility": 1.0,
-        "visual_feasibility": 0.75,
-        "saturation_inverse": 0.5,
-        "advertiser_safety": 0.85,
-        "freshness": 0.0
-      },
-      "status": "new",
-      "sources": [
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/business/guides-and-resources/how-enterprises-are-scaling-ai",
-          "published": "2026-05-11T10:00:00+00:00"
-        },
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/scaling-codex-to-enterprises-worldwide",
-          "published": "2026-04-21T00:00:00+00:00"
-        }
-      ],
-      "summary": "How enterprises scale AI: from early experiments to compounding impact through trust, governance, workflow design, and quality at scale."
-    },
-    {
-      "id": 470,
-      "title": "Inside our approach to the Model Spec",
-      "pillar": "ai_tech",
-      "score": 70.8,
-      "parts": {
-        "channel_fit": 0.99,
-        "velocity": 0.2,
-        "explainability": 0.8,
-        "credibility": 1.0,
-        "visual_feasibility": 0.75,
-        "saturation_inverse": 0.5,
-        "advertiser_safety": 0.85,
-        "freshness": 0.0
-      },
-      "status": "new",
-      "sources": [
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/our-approach-to-the-model-spec",
-          "published": "2026-03-25T10:00:00+00:00"
-        },
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/introducing-the-model-spec",
-          "published": "2024-05-08T00:00:00+00:00"
-        }
-      ],
-      "summary": "Learn how OpenAI\u2019s Model Spec serves as a public framework for model behavior, balancing safety, user freedom, and accountability as AI systems advance."
-    },
-    {
-      "id": 693,
-      "title": "GPT-5 and the new era of work",
-      "pillar": "ai_tech",
-      "score": 70.8,
-      "parts": {
-        "channel_fit": 0.99,
-        "velocity": 0.2,
-        "explainability": 0.8,
-        "credibility": 1.0,
-        "visual_feasibility": 0.75,
-        "saturation_inverse": 0.5,
-        "advertiser_safety": 0.85,
-        "freshness": 0.0
-      },
-      "status": "new",
-      "sources": [
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/index/gpt-5-new-era-of-work",
-          "published": "2025-08-07T10:00:00+00:00"
-        },
-        {
-          "source": "rss:OpenAI News",
-          "url": "https://openai.com/business/learn/gpt-5-our-best-model-for-work",
-          "published": "2025-08-07T00:00:00+00:00"
-        }
-      ],
-      "summary": "GPT-5 is OpenAI\u2019s most advanced model\u2014transforming enterprise AI, automation, and workforce productivity in the new era of intelligent work."
-    },
-    {
-      "id": 1231,
-      "title": "Rivian is bringing Claude, OpenAI Voice, and route-timed Starbucks orders to its EVs",
-      "pillar": "ai_tech",
-      "score": 70.7,
-      "parts": {
-        "channel_fit": 1.0,
-        "velocity": 0.2,
-        "explainability": 0.65,
         "credibility": 0.8,
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.985
+        "freshness": 0.867
       },
       "status": "new",
       "sources": [
         {
-          "source": "rss:The Verge",
-          "url": "https://www.theverge.com/transportation/1052679/rivian-openai-anthropic-ai-rap1-chip-production",
-          "published": "2026-12-09T18:15:00+00:00"
+          "source": "rss:Wired",
+          "url": "https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model/",
+          "published": "2026-12-10T20:31:32+00:00"
         }
       ],
-      "summary": "As automakers rush to add AI features to their vehicles, Rivian is bringing in some of the industry's biggest names: OpenAI and Anthropic. The company announced today that it is integrating both AI labs' models - OpenAI's GPT-Live voice model and Anthropic's Claude - into its Rivian Intelligence software platform. Drivers will be able to [&#8230;]"
+      "summary": "Jensen Huang told US lawmakers that Nvidia would stop selling advanced AI systems outright to certain customers, giving it unprecedented oversight of their operations."
     },
     {
-      "id": 1237,
-      "title": "As Google launches its AI agent \u2018minis,\u2019 Meta\u2019s Muse comes to Messenger",
+      "id": 1583,
+      "title": "Instinct brings its AI agent to Google Messages with RCS support",
       "pillar": "ai_tech",
-      "score": 70.5,
+      "score": 68.2,
       "parts": {
         "channel_fit": 0.99,
         "velocity": 0.2,
-        "explainability": 0.65,
+        "explainability": 0.55,
         "credibility": 0.8,
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.98
+        "freshness": 0.827
       },
       "status": "new",
       "sources": [
         {
           "source": "rss:TechCrunch",
-          "url": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/",
-          "published": "2026-12-09T17:50:19+00:00"
+          "url": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
+          "published": "2026-12-10T16:39:55+00:00"
         }
       ],
-      "summary": "The expansion will put Muse in front of more people in a format that already feels familiar to them \u2014 a messaging app \u2014 rather than requiring them to download a separate application just to run the AI assistant."
+      "summary": "The AI assistant is expanding its reach through a Google partnership that lets users interact with it via RCS, with no new app to download."
+    },
+    {
+      "id": 1539,
+      "title": "More kids on Instagram and TikTok than before Australia's social media ban, survey shows",
+      "pillar": "internet",
+      "score": 68.0,
+      "parts": {
+        "channel_fit": 0.99,
+        "velocity": 0.2,
+        "explainability": 0.55,
+        "credibility": 0.9,
+        "visual_feasibility": 0.65,
+        "saturation_inverse": 0.5,
+        "advertiser_safety": 0.85,
+        "freshness": 0.686
+      },
+      "status": "new",
+      "sources": [
+        {
+          "source": "rss:BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/c64gn0jqnp09o?at_medium=RSS&at_campaign=rss",
+          "published": "2026-12-10T03:04:24+00:00"
+        }
+      ],
+      "summary": "More children reported using eight out of ten platforms than they did before the ban came into effect."
+    },
+    {
+      "id": 1,
+      "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+      "pillar": "ai_tech",
+      "score": 67.8,
+      "parts": {
+        "channel_fit": 0.81,
+        "velocity": 0.2,
+        "explainability": 0.7,
+        "credibility": 0.95,
+        "visual_feasibility": 0.75,
+        "saturation_inverse": 0.5,
+        "advertiser_safety": 0.85,
+        "freshness": 0.57
+      },
+      "status": "new",
+      "sources": [
+        {
+          "source": "rss:OpenAI News",
+          "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+          "published": "2026-12-09T16:00:00+00:00"
+        }
+      ],
+      "summary": "Mazda and OpenAI explore AI agents for automotive design, using simulations to test crash components, improve aerodynamics, and inform future research."
+    },
+    {
+      "id": 1216,
+      "title": "A landmark report forecast AI doom by 2030. We checked if it\u2019s on track",
+      "pillar": "ai_tech",
+      "score": 67.7,
+      "parts": {
+        "channel_fit": 0.81,
+        "velocity": 0.2,
+        "explainability": 0.8,
+        "credibility": 0.85,
+        "visual_feasibility": 0.75,
+        "saturation_inverse": 0.5,
+        "advertiser_safety": 0.85,
+        "freshness": 0.559
+      },
+      "status": "new",
+      "sources": [
+        {
+          "source": "rss:MIT Tech Review",
+          "url": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/",
+          "published": "2026-12-09T14:54:05+00:00"
+        }
+      ],
+      "summary": "In April 2025, a nonprofit research group called the AI Futures Project released an influential report called \u201cAI 2027,\u201d which attempted to predict, in extreme detail, exactly how AI might develop over the following months and years. Its lead author Daniel Kokotajlo was a former OpenAI researcher whose previous attempt at prediction, \u201cWhat 2026 Looks&#8230;"
+    },
+    {
+      "id": 1218,
+      "title": "The Download: AI maps the world, and reverse game theory",
+      "pillar": "ai_tech",
+      "score": 67.7,
+      "parts": {
+        "channel_fit": 0.81,
+        "velocity": 0.2,
+        "explainability": 0.8,
+        "credibility": 0.85,
+        "visual_feasibility": 0.75,
+        "saturation_inverse": 0.5,
+        "advertiser_safety": 0.85,
+        "freshness": 0.541
+      },
+      "status": "new",
+      "sources": [
+        {
+          "source": "rss:MIT Tech Review",
+          "url": "https://www.technologyreview.com/2026/12/09/1151930/the-download-pokemon-go-ai-map-reverse-game-theory/",
+          "published": "2026-12-09T13:10:00+00:00"
+        }
+      ],
+      "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. The creator of Pok\u00e9mon Go has built an AI model that mirrors the real world Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into&#8230;"
     }
   ]
 }
