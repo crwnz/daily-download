@@ -1,0 +1,208 @@
+{
+  "id": "2026-12-11-time-person-of-year-amodei",
+  "series": "sixty_second",
+  "pillar": "ai_tech",
+  "topic": "Time names Anthropic co-founder and CEO Dario Amodei its 2026 Person of the Year",
+  "why_now": "Time announced the pick on Dec 10, 2026.",
+  "angle": "For the second year running, Time's biggest honor went to AI, this time to one person, a CEO who warns about AI's risks while racing to build it.",
+  "confidence": "high",
+  "unresolved": [
+    "Conflict of interest: Anthropic makes the AI model that drafted this script. Script sticks to Time's stated reasons and plain facts, and mentions the Pentagon dispute."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://abcnews.com/US/anthropics-dario-amodei-named-times-2026-person-year/story?id=138815382",
+      "publisher": "ABC News",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "s2",
+      "url": "https://www.mediaite.com/media/news/time-names-anthropic-ceo-dario-amodei-its-2026-person-of-the-year/",
+      "publisher": "Mediaite",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "s3",
+      "url": "https://www.bbc.co.uk/news/articles/c6d71w0v1030o",
+      "publisher": "BBC",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "s4",
+      "url": "https://techcrunch.com/2025/12/11/time-names-architects-of-ai-its-person-of-the-year",
+      "publisher": "TechCrunch",
+      "published": "2025-12-11"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Time named Dario Amodei, Anthropic co-founder and CEO, its 2026 Person of the Year on Dec 10, 2026.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "Time editor-in-chief Sam Jacobs called Amodei 'the author of this dizzying moment'.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Anthropic and the Pentagon clashed in February over military uses of its technology.",
+      "status": "confirmed",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "text": "Anthropic went public, beginning trading on the Nasdaq on Nov 19, 2026.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Time's 2025 Person of the Year was the 'Architects of AI', a group that included Amodei.",
+      "status": "confirmed",
+      "sources": [
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "text": "Amodei is a former OpenAI researcher who left to co-found Anthropic.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "pronunciations": {
+    "Amodei": "ah-mo-DAY",
+    "Anthropic": "an-THROP-ick"
+  },
+  "ai_disclosure": {
+    "contains_synthetic_media": false,
+    "reason": "Synthetic narration and animated hosts only; no realistic depictions of people or events."
+  },
+  "formats": {
+    "short": {
+      "title_options": [
+        "Time's 2026 Person of the Year is an AI CEO",
+        "Why Time picked Anthropic's Dario Amodei for Person of the Year",
+        "For the second year in a row, Time's Person of the Year is about AI"
+      ],
+      "description": "Time named Anthropic co-founder and CEO Dario Amodei its 2026 Person of the Year. Sources: ABC News, Mediaite, BBC, TechCrunch. Disclosure: this script was drafted with Claude, which Anthropic makes.",
+      "tags": [
+        "Time Person of the Year",
+        "Dario Amodei",
+        "Anthropic",
+        "AI",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "id": "m01",
+          "host": "max",
+          "narration": "Time's Person of the Year isn't a politician or a pop star. It's an AI boss.",
+          "sources": [
+            "s1"
+          ],
+          "visual": {
+            "type": "title",
+            "headline": "Person of the Year: an AI CEO"
+          }
+        },
+        {
+          "id": "m02",
+          "host": "max",
+          "narration": "Time picked Dario Amodei, the co-founder and CEO of Anthropic, the company that makes Claude. He used to be a researcher at OpenAI.",
+          "sources": [
+            "s1",
+            "s2"
+          ],
+          "visual": {
+            "type": "stock",
+            "query": "magazine covers on newsstand rack",
+            "fallback_queries": [
+              "printing press magazine",
+              "person reading magazine"
+            ]
+          }
+        },
+        {
+          "id": "m03",
+          "host": "max",
+          "narration": "Editor in chief Sam Jacobs called him the author of this dizzying moment.",
+          "sources": [
+            "s1",
+            "s2"
+          ],
+          "visual": {
+            "type": "quote",
+            "quote": "The author of this dizzying moment",
+            "attribution": "Sam Jacobs, Time editor-in-chief"
+          }
+        },
+        {
+          "id": "m04",
+          "host": "max",
+          "narration": "It's been a wild year for him. In February, Anthropic clashed with the Pentagon over military uses of its AI. In November, it went public.",
+          "sources": [
+            "s1",
+            "s2"
+          ],
+          "visual": {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Feb",
+                "text": "Clash with the Pentagon"
+              },
+              {
+                "date": "Nov 19",
+                "text": "Anthropic starts trading on Nasdaq"
+              },
+              {
+                "date": "Dec 10",
+                "text": "Time's Person of the Year"
+              }
+            ]
+          }
+        },
+        {
+          "id": "m05",
+          "host": "max",
+          "narration": "And this is the second year in a row Time's pick is about AI. Last year it was the architects of AI, and Amodei was one of them. Now the people building AI aren't just covering the news. They are the news.",
+          "sources": [
+            "s2",
+            "s4"
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "2025",
+              "points": [
+                "The Architects of AI"
+              ]
+            },
+            "right": {
+              "title": "2026",
+              "points": [
+                "Dario Amodei"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
