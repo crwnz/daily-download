@@ -1,0 +1,955 @@
+{
+  "id": "2026-12-11-nvidia-keeps-ownership",
+  "series": "the_download",
+  "pillar": "business",
+  "topic": "After Jensen Huang's scandal, $1 salary and a Megaspeed smuggling indictment, Nvidia says it will keep ownership of some AI systems it supplies abroad",
+  "why_now": "Nvidia's delayed 10-Q and pay filing (Dec 9), the Megaspeed indictment (Dec 8) and Huang's House Intelligence testimony (Dec 10) all landed this week.",
+  "angle": "The personal scandal is the headline, but the lasting change is to Nvidia's business model: for some customers it stops selling chips and starts owning them, to make export controls enforceable.",
+  "confidence": "medium",
+  "unresolved": [
+    "Resignation date differs by source (Nov 11 per Fortune, Nov 12 announcement per ABC); script avoids an exact date and the timeline says 'Mid Nov'.",
+    "Spy allegations about Alice Huang come from anonymous officials via NYT/WSJ; script labels them allegations, notes China's denial and that she is not charged.",
+    "Which customers the ownership policy covers is not disclosed; script says 'some'.",
+    "Gartner $5-7B estimate is from a single report (Time News); labelled as an estimate.",
+    "The Verge and Wired pages could not be fetched (site blocked); claims citing them rely on their headlines/summaries in the shortlist and are cross-checked against Time News and investingLive.",
+    "Conflict note: Anthropic (maker of the model that drafted this) is not involved in this story."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://fortune.com/2026/12/09/nvidia-10-q-filing-jensen-huang-investigation",
+      "publisher": "Fortune",
+      "published": "2026-12-09"
+    },
+    {
+      "id": "s2",
+      "url": "https://www.aljazeera.com/economy/2026/12/10/nvidia-cuts-jensen-huangs-pay-to-1-warns-of-material-penalties-risk",
+      "publisher": "Al Jazeera",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "s3",
+      "url": "https://finance.yahoo.com/technology/articles/nvidia-cuts-jensen-huangs-salary-225509652.html",
+      "publisher": "BBC (via Yahoo Finance)",
+      "published": "2026-12-09"
+    },
+    {
+      "id": "s4",
+      "url": "https://time.news/nvidia-ceo-huang-retains-ownership-of-ai-systems-to-stop-chip-diversion/",
+      "publisher": "Time News",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "s5",
+      "url": "https://investinglive.com/stocks/nvidia-to-keep-ownership-of-some-exported-ai-chips-as-lawmakers-criticism-continues/",
+      "publisher": "investingLive",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "s6",
+      "url": "https://abcnews.com/Business/timeline-stunning-fall-powerful-nvidia-ceo-jensen-huang/story?id=138041659",
+      "publisher": "ABC News",
+      "published": "2026-11-23"
+    },
+    {
+      "id": "s7",
+      "url": "https://www.adn.com/business-economy/2026/12/08/chinese-ceo-working-on-behalf-of-megaspeed-diverted-nvidia-ai-chips-to-china-us-indictment-alleges/",
+      "publisher": "Associated Press (via Anchorage Daily News)",
+      "published": "2026-12-08"
+    },
+    {
+      "id": "s8",
+      "url": "https://siliconangle.com/2026/12/08/doj-links-megaspeed-to-multibillion-dollar-nvidia-chip-smuggling-scheme/",
+      "publisher": "SiliconANGLE",
+      "published": "2026-12-08"
+    },
+    {
+      "id": "s9",
+      "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
+      "publisher": "The Verge",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "s10",
+      "url": "https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model/",
+      "publisher": "Wired",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "s11",
+      "url": "https://www.wired.com/story/the-nvidia-scandal-is-derailing-the-debate-over-us-chip-controls-on-china/",
+      "publisher": "Wired",
+      "published": "2026-12-10"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Nvidia cut Jensen Huang's base salary from $1.5 million to $1 after reinstating him, with no new cash incentives or equity awards through fiscal 2028.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "Huang forfeited unvested equity awards worth about $189 million.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "In late October 2026 the New York Times reported a close relationship between Huang and Alice Huang (no relation), a former Megaspeed executive.",
+      "status": "reported",
+      "sources": [
+        "s6",
+        "s1"
+      ]
+    },
+    {
+      "text": "The Wall Street Journal reported that US, Singaporean and Taiwanese intelligence officials had reason to believe Alice Huang might be a Chinese spy; China called the claim groundless; she has not been charged.",
+      "status": "alleged",
+      "sources": [
+        "s6",
+        "s8"
+      ]
+    },
+    {
+      "text": "Huang admitted in a memo that he had been unfaithful to his wife and took full responsibility; the board opened an independent investigation; he resigned and CFO Colette Kress became interim CEO.",
+      "status": "confirmed",
+      "sources": [
+        "s6",
+        "s1"
+      ]
+    },
+    {
+      "text": "The board reinstated Huang less than two weeks later, after Trump publicly said he hoped Huang would be rehired; Nvidia's filing says senior White House staff assured the board the government had no evidence Huang broke any laws.",
+      "status": "confirmed",
+      "sources": [
+        "s6",
+        "s1",
+        "s7"
+      ]
+    },
+    {
+      "text": "Nvidia's filing says senior management 'failed to set an appropriate tone at the top' and that it will appoint a chief compliance officer.",
+      "status": "confirmed",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "The Commerce Department opened an investigation in 2024 and Nvidia placed Megaspeed on its no-sell list in June 2025.",
+      "status": "confirmed",
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "text": "On Dec 8, 2026 the Justice Department unsealed an indictment accusing Shuwei 'Sam' Shao of working on Megaspeed's behalf to divert servers with Nvidia chips to China; he is believed to be in China.",
+      "status": "alleged",
+      "sources": [
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "text": "Prosecutors allege the scheme used non-working dummy servers to pass inspections and a pass-through company to hide customers; the wider case involves about $2.5 billion of servers.",
+      "status": "alleged",
+      "sources": [
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "text": "According to The Information, Megaspeed moved at least $7.5 billion of Nvidia chips through its network.",
+      "status": "reported",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "Megaspeed says its business is legitimate and lawful.",
+      "status": "confirmed",
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "text": "Rep. Jim Himes called the episode a 'counterintelligence catastrophe' after Huang's closed-door House Intelligence hearing on Dec 10.",
+      "status": "confirmed",
+      "sources": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "text": "In prepared remarks Huang called the affair a 'serious personal mistake' that also reflected poor judgment about security.",
+      "status": "reported",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "text": "Attorney General Todd Blanche said the Justice Department has no evidence Huang broke the law.",
+      "status": "reported",
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "text": "Nvidia will stop selling chips to some regional/foreign cloud providers that build their own servers, supply complete systems instead and retain ownership of them for their useful life.",
+      "status": "confirmed",
+      "sources": [
+        "s4",
+        "s5",
+        "s9"
+      ]
+    },
+    {
+      "text": "Huang said the model gives Nvidia 'visibility into where every system is and who is using it' and that a cloud provider cannot resell systems it does not own.",
+      "status": "confirmed",
+      "sources": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "text": "Nvidia will require end-user disclosure, use location/tracking software with non-US cloud partners and share intelligence with Washington.",
+      "status": "reported",
+      "sources": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "text": "A Gartner analyst estimated the shift could affect $5 billion to $7 billion of Nvidia revenue.",
+      "status": "estimate",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "text": "Nvidia reported $115.8 billion in revenue for the quarter ended Oct 25, 2026.",
+      "status": "confirmed",
+      "sources": [
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "text": "Wired says the change gives Nvidia unprecedented oversight of those customers' operations.",
+      "status": "opinion",
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "text": "Wired argues the scandal is crowding out debate over why keeping chips out of China matters.",
+      "status": "opinion",
+      "sources": [
+        "s11"
+      ]
+    },
+    {
+      "text": "Nvidia says export-control fines are 'reasonably possible and could be material' and it is reviewing certain Taiwan deliveries involving one customer, and will self-report violations.",
+      "status": "confirmed",
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "The SEC, Justice and Commerce departments and multiple state authorities are investigating; the board's own investigation has no timeline.",
+      "status": "confirmed",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "Nvidia shares have fallen more than 40% from their peak; quarterly profit was $65.3 billion.",
+      "status": "confirmed",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "text": "A Super Micro co-founder charged in March has pleaded not guilty; Super Micro says it is cooperating.",
+      "status": "confirmed",
+      "sources": [
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "text": "Huang told a Senate Banking hearing Megaspeed resisted an inspection by Nvidia's compliance team, and said he did not believe Megaspeed diverted chips.",
+      "status": "reported",
+      "sources": [
+        "s1",
+        "s7"
+      ]
+    },
+    {
+      "text": "At least eight shareholder suits have been filed since Nov 9.",
+      "status": "confirmed",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "Congress is weighing tighter export rules in a defense package.",
+      "status": "reported",
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "pronunciations": {
+    "Huang": "hwahng",
+    "Nvidia": "en-VID-ee-uh",
+    "Megaspeed": "MEG-uh-speed",
+    "Kress": "kress",
+    "Himes": "himes",
+    "Shuwei Shao": "SHOO-way SHOW",
+    "Gartner": "GART-ner"
+  },
+  "ai_disclosure": {
+    "contains_synthetic_media": false,
+    "reason": "Synthetic narration and animated hosts only; no realistic depictions of people or events."
+  },
+  "formats": {
+    "long": {
+      "title_options": [
+        "Nvidia's $1 CEO and the end of selling AI chips outright",
+        "Why Nvidia will now keep owning some of the AI systems it sells",
+        "The Nvidia scandal is changing how AI chips are sold"
+      ],
+      "description": "Nvidia cut Jensen Huang's pay to $1 after reinstating him, warned of possible export-control fines, and told Congress it will keep ownership of some AI systems it supplies abroad. Here's how a personal scandal and a smuggling case are reshaping the company behind the AI boom, and why it matters for chip export controls. Allegations are labelled as allegations. Sources: Fortune, Al Jazeera, BBC, ABC News, AP, SiliconANGLE, The Verge, Wired, investingLive, Time News.",
+      "tags": [
+        "Nvidia",
+        "Jensen Huang",
+        "export controls",
+        "AI chips",
+        "China",
+        "Megaspeed",
+        "semiconductors",
+        "business"
+      ],
+      "thumbnail": {
+        "text": "Nvidia stops selling, starts owning"
+      },
+      "scenes": [
+        {
+          "id": "l01",
+          "chapter": "The one dollar CEO",
+          "host": "ava",
+          "narration": "The man who runs the company behind most of the AI boom is now paid one dollar a year. And that's not even the biggest change at Nvidia this week.",
+          "sources": [
+            "s1",
+            "s3"
+          ],
+          "visual": {
+            "type": "desk",
+            "shot": "single",
+            "screen": "Nvidia's $1 CEO"
+          }
+        },
+        {
+          "id": "l02",
+          "host": "max",
+          "narration": "This week, Jensen Huang told Congress that Nvidia will stop simply selling some of its most powerful AI systems abroad. For some customers, Nvidia will keep owning them.",
+          "sources": [
+            "s4",
+            "s5"
+          ],
+          "visual": {
+            "type": "title",
+            "headline": "Nvidia stops selling, starts owning",
+            "caption": "December 2026"
+          }
+        },
+        {
+          "id": "l03",
+          "host": "ava",
+          "narration": "For a chip company, that's a big deal. To see why it's happening, you need two stories at once: a personal scandal and a smuggling case. Let's take them one at a time.",
+          "visual": {
+            "type": "desk",
+            "shot": "two"
+          }
+        },
+        {
+          "id": "l04",
+          "chapter": "How we got here",
+          "host": "max",
+          "narration": "The short version. In late October, the New York Times reported a close relationship between Huang and Alice Huang, no relation, a former executive at a Singapore cloud company called Megaspeed.",
+          "sources": [
+            "s6",
+            "s1"
+          ],
+          "visual": {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Oct 29",
+                "text": "NYT reports the relationship"
+              },
+              {
+                "date": "Oct 31",
+                "text": "WSJ reports spy concerns"
+              },
+              {
+                "date": "Mid Nov",
+                "text": "Huang resigns"
+              },
+              {
+                "date": "Nov 23",
+                "text": "Board reinstates him"
+              }
+            ]
+          }
+        },
+        {
+          "id": "l05",
+          "host": "ava",
+          "narration": "Days later, the Wall Street Journal reported that American, Singaporean and Taiwanese intelligence officials had reason to believe she might be a Chinese spy. That's an allegation. China called it groundless, and she hasn't been charged with any crime.",
+          "sources": [
+            "s6",
+            "s8"
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "Reported",
+              "points": [
+                "Intelligence officials suspected",
+                "she might be a Chinese spy"
+              ]
+            },
+            "right": {
+              "title": "Response",
+              "points": [
+                "China: groundless",
+                "Not charged with any crime"
+              ]
+            }
+          }
+        },
+        {
+          "id": "l06",
+          "host": "max",
+          "narration": "In a memo to colleagues, Huang admitted he'd been unfaithful to his wife and took full responsibility. The board opened an independent investigation, and within days he resigned. Chief financial officer Colette Kress stepped in as interim CEO.",
+          "sources": [
+            "s6",
+            "s1"
+          ],
+          "visual": {
+            "type": "stock",
+            "query": "empty corporate boardroom long table",
+            "fallback_queries": [
+              "office meeting room chairs",
+              "glass office building exterior"
+            ]
+          }
+        },
+        {
+          "id": "l07",
+          "host": "ava",
+          "narration": "Then, less than two weeks later, the board reversed course and brought him back, after President Trump said publicly he hoped Huang would be rehired. Nvidia's filing says senior White House staff assured the board the government had no evidence Huang broke any laws.",
+          "sources": [
+            "s6",
+            "s1",
+            "s7"
+          ],
+          "visual": {
+            "type": "desk",
+            "shot": "single",
+            "screen": "Out, then back in"
+          }
+        },
+        {
+          "id": "l08",
+          "chapter": "The one dollar deal",
+          "host": "max",
+          "narration": "This week's delayed quarterly filing showed the price of that comeback. Huang's base salary drops from one and a half million dollars to one dollar a year, with no new bonuses or stock awards until twenty twenty eight.",
+          "sources": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "visual": {
+            "type": "stat",
+            "value": "$1",
+            "label": "Jensen Huang's new base salary (was $1.5 million)"
+          }
+        },
+        {
+          "id": "l09",
+          "host": "ava",
+          "narration": "He also gave up unvested stock awards worth about one hundred eighty nine million dollars. A business law professor told Al Jazeera the one dollar salary is a signal. Huang is still a huge Nvidia shareholder, so his fortune rides on the stock price.",
+          "sources": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "visual": {
+            "type": "stat",
+            "value": "$189M",
+            "label": "unvested stock awards Huang forfeited"
+          }
+        },
+        {
+          "id": "l09b",
+          "host": "max",
+          "narration": "Investors have noticed. Nvidia's shares have fallen more than forty percent from their peak, even though the business is still growing fast. In the quarter that ended in late October, Nvidia made sixty five billion dollars in profit on almost one hundred sixteen billion in revenue.",
+          "sources": [
+            "s2"
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "The stock",
+              "points": [
+                "Down 40%+ from its peak"
+              ]
+            },
+            "right": {
+              "title": "The business",
+              "points": [
+                "$115.8B quarterly revenue",
+                "$65.3B profit"
+              ]
+            }
+          }
+        },
+        {
+          "id": "l10",
+          "host": "ava",
+          "narration": "The filing was hard on the company, too. It says senior management failed to set an appropriate tone at the top, and Nvidia says it will appoint a chief compliance officer.",
+          "sources": [
+            "s1"
+          ],
+          "visual": {
+            "type": "quote",
+            "quote": "Failed to set an appropriate tone at the top",
+            "attribution": "Nvidia quarterly filing, December 2026"
+          }
+        },
+        {
+          "id": "l11",
+          "chapter": "Follow the chips",
+          "host": "max",
+          "narration": "Okay, but what does a CEO's private life have to do with how Nvidia sells chips? One word: Megaspeed.",
+          "visual": {
+            "type": "desk",
+            "shot": "two"
+          }
+        },
+        {
+          "id": "l12",
+          "host": "ava",
+          "narration": "The US blocks sales of Nvidia's most advanced AI chips to China. Investigators have been asking whether Megaspeed helped get them there anyway. Commerce opened a probe in twenty twenty four, and Nvidia put Megaspeed on its no sell list in June twenty twenty five.",
+          "sources": [
+            "s7"
+          ],
+          "visual": {
+            "type": "stock",
+            "query": "cargo containers stacked at shipping port",
+            "fallback_queries": [
+              "container ship loading cranes",
+              "warehouse server boxes forklift"
+            ]
+          }
+        },
+        {
+          "id": "l13",
+          "host": "max",
+          "narration": "On Tuesday, the Justice Department unsealed an indictment against a Chinese executive, Shuwei Shao, accusing him of working on Megaspeed's behalf to divert servers full of Nvidia chips to China. He's believed to be in China. These are charges, not convictions.",
+          "sources": [
+            "s7",
+            "s8"
+          ],
+          "visual": {
+            "type": "title",
+            "headline": "Indictment: chips diverted to China",
+            "caption": "Allegations, not convictions"
+          }
+        },
+        {
+          "id": "l14",
+          "host": "ava",
+          "narration": "Prosecutors say the scheme used non working dummy servers to pass inspections and a pass through company to hide the real customers. The wider case involves about two and a half billion dollars' worth of servers.",
+          "sources": [
+            "s7",
+            "s8"
+          ],
+          "visual": {
+            "type": "list",
+            "headline": "What prosecutors allege",
+            "items": [
+              "Dummy servers to pass inspections",
+              "A pass-through company to hide buyers",
+              "About $2.5 billion in servers"
+            ]
+          }
+        },
+        {
+          "id": "l14b",
+          "host": "max",
+          "narration": "The earlier part of this case, charged in March, involves a co-founder of server maker Super Micro, who has pleaded not guilty. Super Micro says it's cooperating fully.",
+          "sources": [
+            "s7",
+            "s8"
+          ],
+          "visual": {
+            "type": "stock",
+            "query": "technician assembling server rack hardware",
+            "fallback_queries": [
+              "server motherboard close up",
+              "data center technician"
+            ]
+          }
+        },
+        {
+          "id": "l15",
+          "host": "ava",
+          "narration": "And according to The Information, Megaspeed moved at least seven and a half billion dollars of Nvidia chips through its network. Megaspeed says its business is legitimate and lawful.",
+          "sources": [
+            "s1",
+            "s7"
+          ],
+          "visual": {
+            "type": "stat",
+            "value": "$7.5B+",
+            "label": "Nvidia chips through Megaspeed's network, per The Information"
+          }
+        },
+        {
+          "id": "l15b",
+          "host": "max",
+          "narration": "At a public Senate hearing, Huang said Megaspeed had resisted an inspection by Nvidia's compliance team. He also said he didn't believe Megaspeed diverted chips, but wanted to get to the bottom of it.",
+          "sources": [
+            "s1",
+            "s7"
+          ],
+          "visual": {
+            "type": "desk",
+            "shot": "single",
+            "screen": "\"Get to the bottom of it\""
+          }
+        },
+        {
+          "id": "l16",
+          "host": "ava",
+          "narration": "That's the backdrop to Thursday's closed door hearing at the House Intelligence Committee. The committee's top Democrat, Jim Himes, called the whole episode a counterintelligence catastrophe.",
+          "sources": [
+            "s4",
+            "s5"
+          ],
+          "visual": {
+            "type": "quote",
+            "quote": "A counterintelligence catastrophe",
+            "attribution": "Rep. Jim Himes, House Intelligence Committee"
+          }
+        },
+        {
+          "id": "l17",
+          "host": "max",
+          "narration": "In prepared remarks Nvidia shared, Huang called the affair a serious personal mistake that also showed poor judgment about security. And the attorney general has said the Justice Department has no evidence Huang broke the law.",
+          "sources": [
+            "s4",
+            "s7"
+          ],
+          "visual": {
+            "type": "desk",
+            "shot": "single",
+            "screen": "\"A serious personal mistake\""
+          }
+        },
+        {
+          "id": "l18",
+          "chapter": "Renting the AI boom",
+          "host": "ava",
+          "narration": "Which brings us to the fix. Until now, regional cloud companies could buy Nvidia chips and build them into their own servers. Under the new policy, Nvidia supplies complete systems and keeps ownership of them for their entire useful life.",
+          "sources": [
+            "s4",
+            "s5",
+            "s9"
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "Before",
+              "points": [
+                "Cloud firms buy the chips",
+                "Build their own servers",
+                "Can resell"
+              ]
+            },
+            "right": {
+              "title": "Now, for some customers",
+              "points": [
+                "Nvidia supplies whole systems",
+                "Nvidia keeps ownership",
+                "Nvidia sees where they are"
+              ]
+            }
+          }
+        },
+        {
+          "id": "l19",
+          "host": "max",
+          "narration": "Huang's pitch is simple. A cloud company can't resell a system it doesn't own. And owning it gives Nvidia, in his words, visibility into where every system is and who is using it.",
+          "sources": [
+            "s4",
+            "s5"
+          ],
+          "visual": {
+            "type": "quote",
+            "quote": "Visibility into where every system is and who is using it",
+            "attribution": "Jensen Huang, prepared remarks to the House Intelligence Committee"
+          }
+        },
+        {
+          "id": "l20",
+          "host": "ava",
+          "narration": "It comes with extras. Customers have to disclose who's actually using the systems, foreign cloud partners run Nvidia's location tracking software, and Nvidia says it will share intelligence with Washington.",
+          "sources": [
+            "s4",
+            "s5"
+          ],
+          "visual": {
+            "type": "list",
+            "headline": "The new rules",
+            "items": [
+              "Disclose the real end users",
+              "Location-tracking software abroad",
+              "Share intelligence with Washington"
+            ]
+          }
+        },
+        {
+          "id": "l21",
+          "host": "max",
+          "narration": "One Gartner analyst estimated the change could touch five to seven billion dollars of revenue. Sounds huge, but Nvidia just reported almost one hundred sixteen billion dollars in a single quarter.",
+          "sources": [
+            "s4",
+            "s2"
+          ],
+          "visual": {
+            "type": "stat",
+            "value": "$5-7B",
+            "label": "revenue the change could affect, a Gartner analyst's estimate"
+          }
+        },
+        {
+          "id": "l22",
+          "host": "ava",
+          "narration": "So for some customers, Nvidia basically becomes a landlord. Wired called it unprecedented oversight of those customers' operations.",
+          "sources": [
+            "s10"
+          ],
+          "visual": {
+            "type": "desk",
+            "shot": "two"
+          }
+        },
+        {
+          "id": "l23",
+          "chapter": "Why it matters",
+          "host": "max",
+          "narration": "Here's why this matters beyond one company. Export controls only work if chips stay where they were sold. This case shows how hardware can allegedly be routed through front companies and third countries.",
+          "sources": [
+            "s7",
+            "s8"
+          ],
+          "visual": {
+            "type": "stock",
+            "query": "data center GPU server racks",
+            "fallback_queries": [
+              "server room blinking lights",
+              "network cables data center"
+            ]
+          }
+        },
+        {
+          "id": "l23b",
+          "host": "ava",
+          "narration": "There's a cost, too. The plan could change how Nvidia records sales and manages its hardware abroad. And it turns a chip seller into something closer to a compliance department, watching what its own customers do.",
+          "sources": [
+            "s5"
+          ],
+          "visual": {
+            "type": "stock",
+            "query": "financial spreadsheet on laptop screen",
+            "fallback_queries": [
+              "accountant reviewing reports",
+              "security camera monitoring room"
+            ]
+          }
+        },
+        {
+          "id": "l24",
+          "host": "max",
+          "narration": "And Wired argues the spectacle is drowning out the real question: why keeping advanced chips out of China matters in the first place, and whether it's working.",
+          "sources": [
+            "s11"
+          ],
+          "visual": {
+            "type": "title",
+            "headline": "The debate getting lost"
+          }
+        },
+        {
+          "id": "l25",
+          "host": "ava",
+          "narration": "Meanwhile, Nvidia warned that export control fines are reasonably possible and could be material. It's reviewing certain deliveries in Taiwan involving one customer, and says it will self report any violations.",
+          "sources": [
+            "s2",
+            "s3"
+          ],
+          "visual": {
+            "type": "quote",
+            "quote": "Reasonably possible and could be material",
+            "attribution": "Nvidia, on potential export-control penalties"
+          }
+        },
+        {
+          "id": "l26",
+          "host": "max",
+          "narration": "What's next? The SEC, the Justice and Commerce Departments and several states are investigating. Nvidia's own board investigation has no end date. And Congress is weighing tighter export rules. Shareholders have filed at least eight lawsuits since early November.",
+          "sources": [
+            "s1",
+            "s5"
+          ],
+          "visual": {
+            "type": "timeline",
+            "events": [
+              {
+                "date": "Now",
+                "text": "SEC, Justice, Commerce and state probes"
+              },
+              {
+                "date": "Open-ended",
+                "text": "Nvidia board investigation"
+              },
+              {
+                "date": "Pending",
+                "text": "Tighter export rules in Congress"
+              }
+            ]
+          }
+        },
+        {
+          "id": "l27",
+          "host": "ava",
+          "narration": "For years, the question about AI chips was who could make enough of them. Now it's who gets to own them, and who's watching where they go. For some of its customers, Nvidia just answered: Nvidia does.",
+          "visual": {
+            "type": "desk",
+            "shot": "two"
+          }
+        }
+      ]
+    },
+    "short": {
+      "title_options": [
+        "Nvidia's CEO now makes $1 a year, and that's not the big change",
+        "Nvidia will keep owning some of the AI chips it supplies",
+        "From $1 salary to chip landlord: Nvidia's week"
+      ],
+      "description": "Jensen Huang is back as Nvidia CEO on a $1 salary, and Nvidia says it will keep ownership of some AI systems it supplies abroad to stop smuggling. Sources in the full video's description.",
+      "tags": [
+        "Nvidia",
+        "Jensen Huang",
+        "AI chips",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "id": "m01",
+          "host": "ava",
+          "narration": "Nvidia's CEO now earns one dollar a year.",
+          "sources": [
+            "s1",
+            "s3"
+          ],
+          "visual": {
+            "type": "title",
+            "headline": "Nvidia's $1 CEO"
+          }
+        },
+        {
+          "id": "m02",
+          "host": "ava",
+          "narration": "Jensen Huang resigned in November after reports about his relationship with a former Megaspeed executive, a woman US officials reportedly suspected of spying for China. China denies it, and she hasn't been charged.",
+          "sources": [
+            "s6",
+            "s8"
+          ],
+          "visual": {
+            "type": "stock",
+            "query": "modern glass office tower at night",
+            "fallback_queries": [
+              "corporate headquarters exterior",
+              "city skyline night"
+            ]
+          }
+        },
+        {
+          "id": "m03",
+          "host": "ava",
+          "narration": "Less than two weeks later, the board brought him back. The price: a one dollar salary, and about one hundred eighty nine million dollars in stock awards gone.",
+          "sources": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "visual": {
+            "type": "stat",
+            "value": "$189M",
+            "label": "stock awards Huang forfeited"
+          }
+        },
+        {
+          "id": "m04",
+          "host": "ava",
+          "narration": "Now the bigger change. To stop chip smuggling, Nvidia says it will keep owning some of the AI systems it supplies to foreign cloud companies, so they can't resell them.",
+          "sources": [
+            "s4",
+            "s5",
+            "s9"
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "Before",
+              "points": [
+                "Buy the chips"
+              ]
+            },
+            "right": {
+              "title": "Now",
+              "points": [
+                "Nvidia keeps ownership"
+              ]
+            }
+          }
+        },
+        {
+          "id": "m05",
+          "host": "ava",
+          "narration": "The world's top AI chip seller is turning into a landlord.",
+          "sources": [
+            "s10"
+          ],
+          "visual": {
+            "type": "title",
+            "headline": "From seller to landlord"
+          }
+        }
+      ]
+    }
+  }
+}
