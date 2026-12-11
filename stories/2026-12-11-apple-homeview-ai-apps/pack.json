@@ -1,0 +1,203 @@
+{
+  "id": "2026-12-11-apple-homeview-ai-apps",
+  "series": "sixty_second",
+  "pillar": "ai_tech",
+  "topic": "Apple's HomeView 27.3 update lets ChatGPT, Claude, Gemini and other AI apps run on its smart display",
+  "why_now": "Apple released HomeView software 27.3 on Dec 10, 2026, the first major update since the hub launched on Nov 13.",
+  "angle": "Apple is letting rival AI assistants onto its own home device, but without a wake word, so Siri keeps the front door.",
+  "confidence": "high",
+  "unresolved": [
+    "Apple published no release notes at launch; feature details come from MacRumors and 9to5Mac hands-on reporting.",
+    "Conflict of interest: Claude (made by Anthropic, which makes the model that drafted this script) is one of several apps named; script lists it alongside others."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://www.macrumors.com/2026/12/10/homeview-27-3-features/",
+      "publisher": "MacRumors",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "s2",
+      "url": "https://9to5mac.com/2026/12/10/apple-releases-homeview-27-3-software-update/",
+      "publisher": "9to5Mac",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "s3",
+      "url": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
+      "publisher": "The Verge",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "s4",
+      "url": "https://macrumors.com/2026/12/07/homeview-ai-apps",
+      "publisher": "MacRumors",
+      "published": "2026-12-07"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Apple released HomeView software 27.3 on Dec 10, 2026, adding support for AI apps such as ChatGPT, Claude and Gemini.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "It is the first major software update for HomeView, which launched Nov 13, 2026.",
+      "status": "confirmed",
+      "sources": [
+        "s3",
+        "s1"
+      ]
+    },
+    {
+      "text": "AI apps use the CarPlay interface; any app that supports CarPlay should work, including ChatGPT, Gemini, Grok, Claude, Copilot, Meta's Muse and Perplexity.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "text": "It requires an iPhone on iOS 27.3; there is no wake word, so you must open the app first.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "text": "HomeView has a 7-inch square display.",
+      "status": "confirmed",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "text": "The update also adds a Soundscapes app and fixes Siri control of HomeKit door locks and garage doors.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "pronunciations": {
+    "HomeView": "home view",
+    "Gemini": "JEM-in-eye"
+  },
+  "ai_disclosure": {
+    "contains_synthetic_media": false,
+    "reason": "Synthetic narration and animated hosts only; no realistic depictions of people or events."
+  },
+  "formats": {
+    "short": {
+      "title_options": [
+        "Apple's HomeView now lets you talk to ChatGPT, Claude and Gemini",
+        "Apple just let rival AI assistants onto its smart display",
+        "HomeView 27.3: AI chatbots arrive, with one catch"
+      ],
+      "description": "Apple's HomeView 27.3 update brings AI apps like ChatGPT, Claude and Gemini to the smart display, using the CarPlay interface. Sources: MacRumors, 9to5Mac, The Verge.",
+      "tags": [
+        "Apple",
+        "HomeView",
+        "ChatGPT",
+        "Gemini",
+        "Claude",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "id": "m01",
+          "host": "ava",
+          "narration": "Apple's new smart display now lets you talk to ChatGPT, Claude and Gemini.",
+          "sources": [
+            "s1",
+            "s3"
+          ],
+          "visual": {
+            "type": "title",
+            "headline": "Rival AI on Apple's home screen"
+          }
+        },
+        {
+          "id": "m02",
+          "host": "ava",
+          "narration": "HomeView, the seven inch home hub Apple launched last month, got its first big update on December tenth.",
+          "sources": [
+            "s3",
+            "s1",
+            "s4"
+          ],
+          "visual": {
+            "type": "stock",
+            "query": "smart home display on kitchen counter",
+            "fallback_queries": [
+              "tablet on kitchen counter",
+              "modern kitchen interior"
+            ]
+          }
+        },
+        {
+          "id": "m03",
+          "host": "ava",
+          "narration": "It lets AI apps on your iPhone show up on the HomeView, the same way they already work in CarPlay. That means ChatGPT, Gemini, Claude, Copilot, Perplexity and more.",
+          "sources": [
+            "s1",
+            "s4"
+          ],
+          "visual": {
+            "type": "list",
+            "headline": "AI apps that should work",
+            "items": [
+              "ChatGPT",
+              "Gemini",
+              "Claude",
+              "Copilot",
+              "Perplexity"
+            ]
+          }
+        },
+        {
+          "id": "m04",
+          "host": "ava",
+          "narration": "The catch? There's no wake word. You have to open the app before you can talk to it, so Siri is still the one listening by default.",
+          "sources": [
+            "s1",
+            "s4"
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "Siri",
+              "points": [
+                "Wake word",
+                "Default assistant"
+              ]
+            },
+            "right": {
+              "title": "Other AI apps",
+              "points": [
+                "Open the app first",
+                "Voice chat once open"
+              ]
+            }
+          }
+        },
+        {
+          "id": "m05",
+          "host": "ava",
+          "narration": "Still, Apple just made room for its rivals on its own home screen. Your kitchen is the next AI battleground.",
+          "visual": {
+            "type": "title",
+            "headline": "The next AI battleground: your kitchen"
+          }
+        }
+      ]
+    }
+  }
+}
