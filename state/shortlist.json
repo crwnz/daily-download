@@ -1,20 +1,20 @@
 {
-  "generated": "2026-12-11T09:15:35+00:00",
+  "generated": "2026-12-12T05:52:48+00:00",
   "topics": [
     {
       "id": 1531,
       "title": "Who is Time Person of The Year Dario Amodei?",
       "pillar": "ai_tech",
-      "score": 82.4,
+      "score": 81.3,
       "parts": {
         "channel_fit": 0.99,
-        "velocity": 0.805,
+        "velocity": 0.798,
         "explainability": 0.65,
         "credibility": 1.0,
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.953
+        "freshness": 0.75
       },
       "status": "new",
       "sources": [
@@ -31,48 +31,43 @@
         {
           "source": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Time_Person_of_the_Year",
-          "published": "2026-12-10T09:14:51+00:00"
+          "published": "2026-12-11T05:52:21+00:00"
         }
       ],
       "summary": "It comes as advances made by AI are triggering increased concerns about the technology.",
       "gdelt_articles_24h": 0
     },
     {
-      "id": 1537,
-      "title": "Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal",
-      "pillar": "business",
-      "score": 71.2,
+      "id": 1776,
+      "title": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
+      "pillar": "ai_tech",
+      "score": 70.0,
       "parts": {
-        "channel_fit": 0.81,
-        "velocity": 0.4,
+        "channel_fit": 0.99,
+        "velocity": 0.2,
         "explainability": 0.65,
-        "credibility": 1.0,
-        "visual_feasibility": 0.7,
+        "credibility": 0.8,
+        "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.76
+        "freshness": 0.887
       },
       "status": "new",
       "sources": [
         {
-          "source": "rss:BBC Technology",
-          "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
-          "published": "2026-12-10T10:10:25+00:00"
-        },
-        {
-          "source": "rss:Wired",
-          "url": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/",
-          "published": "2026-12-09T22:45:59+00:00"
+          "source": "rss:The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+          "published": "2026-12-11T19:00:00+00:00"
         }
       ],
-      "summary": "Huang's conduct has led to several investigations into Nvidia's operations.",
+      "summary": "OpenAI is rolling out GPT-6.3 Astra, its new, more efficient flagship AI model that the company says can perceive audio and video natively for the first time. Now, instead of using tools that broke motion and sound into still images and text transcripts first, GPT-6.3 Astra can process this information directly. The result is major [&#8230;]",
       "gdelt_articles_24h": 0
     },
     {
       "id": 1601,
       "title": "The Real Questions About America\u2019s Chip War With China Are Getting Lost in the Nvidia Spectacle",
       "pillar": "ai_tech",
-      "score": 70.8,
+      "score": 69.7,
       "parts": {
         "channel_fit": 0.99,
         "velocity": 0.2,
@@ -81,7 +76,7 @@
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.904
+        "freshness": 0.689
       },
       "status": "new",
       "sources": [
@@ -95,60 +90,85 @@
       "gdelt_articles_24h": 0
     },
     {
-      "id": 1565,
-      "title": "The HomeView&#8217;s first big update lets you chat with AI assistants like ChatGPT and Claude",
+      "id": 1751,
+      "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
       "pillar": "ai_tech",
-      "score": 70.0,
+      "score": 69.6,
       "parts": {
         "channel_fit": 0.99,
         "velocity": 0.2,
-        "explainability": 0.65,
-        "credibility": 0.8,
+        "explainability": 0.55,
+        "credibility": 0.9,
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.883
+        "freshness": 0.806
       },
       "status": "new",
       "sources": [
         {
-          "source": "rss:The Verge",
-          "url": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
-          "published": "2026-12-10T21:59:56+00:00"
+          "source": "rss:BBC Technology",
+          "url": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
+          "published": "2026-12-11T11:15:53+00:00"
         }
       ],
-      "summary": "Apple now lets HomeView users talk with third-party AI chatbots like ChatGPT, Gemini, and Claude thanks to HomeView Software Version 27.3, which launched today as the first major software update for the recently-released smart display, as reported by 9to5Mac. As part of the update, \"Supported third-party voice-based conversation apps automatically appear on HomeView when connected [&#8230;]"
+      "summary": "Huang's remarks to US lawmakers come just days after he admitted that the firm's AI chips were smuggled into China, fuelling concerns over national security."
     },
     {
-      "id": 1567,
-      "title": "Jensen Huang says Nvidia will \u2018retain ownership\u2019 of AI cloud systems to combat chip smuggling",
+      "id": 1766,
+      "title": "The Download: AI\u2019s IVF gamble and Nvidia\u2019s anti-smuggling plan",
       "pillar": "ai_tech",
-      "score": 69.9,
+      "score": 69.1,
       "parts": {
-        "channel_fit": 0.99,
+        "channel_fit": 0.81,
         "velocity": 0.2,
-        "explainability": 0.65,
+        "explainability": 0.8,
+        "credibility": 0.85,
+        "visual_feasibility": 0.75,
+        "saturation_inverse": 0.5,
+        "advertiser_safety": 0.85,
+        "freshness": 0.826
+      },
+      "status": "new",
+      "sources": [
+        {
+          "source": "rss:MIT Tech Review",
+          "url": "https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling/",
+          "published": "2026-12-11T13:10:00+00:00"
+        }
+      ],
+      "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. AI is infiltrating IVF. We don\u2019t know if it\u2019s actually helping. Artificial intelligence is rapidly infiltrating medicine\u2014and it might even be able to help people have babies.&#160; That\u2019s the hope of&#8230;"
+    },
+    {
+      "id": 1769,
+      "title": "Google\u2019s SynthID Detector is checking for C2PA metadata now",
+      "pillar": "ai_tech",
+      "score": 68.9,
+      "parts": {
+        "channel_fit": 0.81,
+        "velocity": 0.2,
+        "explainability": 0.8,
         "credibility": 0.8,
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.877
+        "freshness": 0.931
       },
       "status": "new",
       "sources": [
         {
           "source": "rss:The Verge",
-          "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
-          "published": "2026-12-10T21:28:16+00:00"
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+          "published": "2026-12-11T23:13:05+00:00"
         }
       ],
-      "summary": "Nvidia CEO Jensen Huang says the company will adopt a new compliance policy in response to concerns about chip smuggling. In remarks prepared for a closed-door hearing before the US House Intelligence Committee, Huang says Nvidia will \"retain ownership\" of the computer systems it supplies to regional cloud providers, as reported earlier by Bloomberg. \"Had [&#8230;]"
+      "summary": "Now Google's SynthID Detector can also spot C2PA content credentials, to flag more instances of AI-generated or AI-edited media, and give background on how it was made. SynthID is a Google-developed watermarking approach that can indicate if an upload was made or edited with AI, but it's only supported by a few companies currently, including [&#8230;]"
     },
     {
       "id": 1516,
       "title": "New updates to SynthID Detector",
       "pillar": "ai_tech",
-      "score": 69.1,
+      "score": 68.0,
       "parts": {
         "channel_fit": 0.81,
         "velocity": 0.2,
@@ -157,7 +177,7 @@
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.831
+        "freshness": 0.616
       },
       "status": "new",
       "sources": [
@@ -173,7 +193,7 @@
       "id": 1507,
       "title": "Honoring human rights defenders",
       "pillar": "ai_tech",
-      "score": 68.9,
+      "score": 67.9,
       "parts": {
         "channel_fit": 0.81,
         "velocity": 0.2,
@@ -182,7 +202,7 @@
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.8
+        "freshness": 0.585
       },
       "status": "new",
       "sources": [
@@ -198,7 +218,7 @@
       "id": 1508,
       "title": "Additional privacy information for Australian users",
       "pillar": "ai_tech",
-      "score": 68.8,
+      "score": 67.8,
       "parts": {
         "channel_fit": 0.81,
         "velocity": 0.2,
@@ -207,7 +227,7 @@
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.779
+        "freshness": 0.564
       },
       "status": "new",
       "sources": [
@@ -223,7 +243,7 @@
       "id": 1526,
       "title": "How we\u2019re supporting a quantum-ready workforce in Illinois.",
       "pillar": "ai_tech",
-      "score": 68.8,
+      "score": 67.8,
       "parts": {
         "channel_fit": 0.81,
         "velocity": 0.2,
@@ -232,7 +252,7 @@
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.779
+        "freshness": 0.564
       },
       "status": "new",
       "sources": [
@@ -248,7 +268,7 @@
       "id": 1603,
       "title": "The Nvidia Scandal Is Reshaping the Chipmaker\u2019s Business Model",
       "pillar": "ai_tech",
-      "score": 68.4,
+      "score": 67.3,
       "parts": {
         "channel_fit": 0.99,
         "velocity": 0.2,
@@ -257,7 +277,7 @@
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.867
+        "freshness": 0.653
       },
       "status": "new",
       "sources": [
@@ -270,60 +290,10 @@
       "summary": "Jensen Huang told US lawmakers that Nvidia would stop selling advanced AI systems outright to certain customers, giving it unprecedented oversight of their operations."
     },
     {
-      "id": 1583,
-      "title": "Instinct brings its AI agent to Google Messages with RCS support",
-      "pillar": "ai_tech",
-      "score": 68.2,
-      "parts": {
-        "channel_fit": 0.99,
-        "velocity": 0.2,
-        "explainability": 0.55,
-        "credibility": 0.8,
-        "visual_feasibility": 0.75,
-        "saturation_inverse": 0.5,
-        "advertiser_safety": 0.85,
-        "freshness": 0.827
-      },
-      "status": "new",
-      "sources": [
-        {
-          "source": "rss:TechCrunch",
-          "url": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
-          "published": "2026-12-10T16:39:55+00:00"
-        }
-      ],
-      "summary": "The AI assistant is expanding its reach through a Google partnership that lets users interact with it via RCS, with no new app to download."
-    },
-    {
-      "id": 1539,
-      "title": "More kids on Instagram and TikTok than before Australia's social media ban, survey shows",
-      "pillar": "internet",
-      "score": 68.0,
-      "parts": {
-        "channel_fit": 0.99,
-        "velocity": 0.2,
-        "explainability": 0.55,
-        "credibility": 0.9,
-        "visual_feasibility": 0.65,
-        "saturation_inverse": 0.5,
-        "advertiser_safety": 0.85,
-        "freshness": 0.686
-      },
-      "status": "new",
-      "sources": [
-        {
-          "source": "rss:BBC Technology",
-          "url": "https://www.bbc.co.uk/news/articles/c64gn0jqnp09o?at_medium=RSS&at_campaign=rss",
-          "published": "2026-12-10T03:04:24+00:00"
-        }
-      ],
-      "summary": "More children reported using eight out of ten platforms than they did before the ban came into effect."
-    },
-    {
       "id": 1,
       "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
       "pillar": "ai_tech",
-      "score": 67.8,
+      "score": 66.7,
       "parts": {
         "channel_fit": 0.81,
         "velocity": 0.2,
@@ -332,7 +302,7 @@
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.57
+        "freshness": 0.355
       },
       "status": "new",
       "sources": [
@@ -348,7 +318,7 @@
       "id": 1216,
       "title": "A landmark report forecast AI doom by 2030. We checked if it\u2019s on track",
       "pillar": "ai_tech",
-      "score": 67.7,
+      "score": 66.7,
       "parts": {
         "channel_fit": 0.81,
         "velocity": 0.2,
@@ -357,7 +327,7 @@
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.559
+        "freshness": 0.344
       },
       "status": "new",
       "sources": [
@@ -373,7 +343,7 @@
       "id": 1218,
       "title": "The Download: AI maps the world, and reverse game theory",
       "pillar": "ai_tech",
-      "score": 67.7,
+      "score": 66.6,
       "parts": {
         "channel_fit": 0.81,
         "velocity": 0.2,
@@ -382,7 +352,7 @@
         "visual_feasibility": 0.75,
         "saturation_inverse": 0.5,
         "advertiser_safety": 0.85,
-        "freshness": 0.541
+        "freshness": 0.326
       },
       "status": "new",
       "sources": [
@@ -393,6 +363,31 @@
         }
       ],
       "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. The creator of Pok\u00e9mon Go has built an AI model that mirrors the real world Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into&#8230;"
+    },
+    {
+      "id": 1529,
+      "title": "Try your Google AI Ultra plan in eligible coding agents",
+      "pillar": "ai_tech",
+      "score": 66.3,
+      "parts": {
+        "channel_fit": 0.81,
+        "velocity": 0.2,
+        "explainability": 0.65,
+        "credibility": 0.95,
+        "visual_feasibility": 0.75,
+        "saturation_inverse": 0.5,
+        "advertiser_safety": 0.85,
+        "freshness": 0.423
+      },
+      "status": "new",
+      "sources": [
+        {
+          "source": "rss:Google Blog",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+          "published": "2026-12-09T22:30:00+00:00"
+        }
+      ],
+      "summary": "Minimal editorial banner showing the Gemini spark alongside Google AI Ultra, the line Use Gemini 4 directly in participating coding agents, and chips for Amp Code, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi."
     }
   ]
 }
