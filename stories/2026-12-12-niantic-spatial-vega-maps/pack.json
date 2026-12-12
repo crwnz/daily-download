@@ -1,0 +1,193 @@
+{
+  "id": "2026-12-12-niantic-spatial-vega-maps",
+  "series": "sixty_second",
+  "pillar": "ai_tech",
+  "topic": "Niantic Spatial, the Pokémon Go maker's mapping spinout, launches Vega, an AI model that turns video into 3D maps for robots",
+  "why_now": "Niantic Spatial unveiled Vega on Dec 8, 2026, with early-access customers now and a wider rollout planned for January.",
+  "angle": "The team that mapped the world for a phone game is now building maps for machines, and the pitch is precision: within 17 centimeters from a single photo.",
+  "confidence": "high",
+  "unresolved": [
+    "Whether Pokémon Go player scans trained Vega is not confirmed; Niantic Spatial says Pokémon Go data is no longer shared with it since Scopely bought the game. The script does not claim it.",
+    "Performance figures are company claims reported by MIT Technology Review and Pokémon GO Hub."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world",
+      "publisher": "MIT Technology Review",
+      "published": "2026-12-08"
+    },
+    {
+      "id": "s2",
+      "url": "https://pokemongohub.net/post/news/niantic-spatial-turns-years-of-3d-mapping-into-vega-an-ai-model-for-robotics-and-defense/",
+      "publisher": "Pokémon GO Hub",
+      "published": "2026-12-08"
+    }
+  ],
+  "claims": [
+    {
+      "text": "Niantic Spatial, spun out of Pokémon Go maker Niantic, unveiled the Vega AI model on Dec 8, 2026.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Vega turns photos, 360-degree video, drone footage and scans into 3D 'neural maps'.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Once a map exists, Vega can locate where a photo was taken to within about 17 cm on average, including at night, across seasons or years later.",
+      "status": "reported",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Vega reconstructed San Francisco in 3D over a weekend.",
+      "status": "reported",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Mapped sites can be searched in plain text, e.g. 'fire extinguisher', without manual labels.",
+      "status": "reported",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Uses include robots, delivery robots (Coco Robotics pilot), industrial sites, and defense navigation without GPS.",
+      "status": "reported",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Early-access customers use it via API, with a wider rollout planned for January.",
+      "status": "reported",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "Scopely bought Pokémon Go; Niantic Spatial says Pokémon Go data is not shared with it.",
+      "status": "confirmed",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "pronunciations": {
+    "Niantic": "nye-AN-tick",
+    "Vega": "VAY-guh",
+    "Pokémon": "POH-keh-mon",
+    "Scopely": "SCOPE-lee"
+  },
+  "ai_disclosure": {
+    "contains_synthetic_media": false,
+    "reason": "Synthetic narration and animated hosts only; no realistic depictions of people or events."
+  },
+  "formats": {
+    "short": {
+      "title_options": [
+        "The Pokémon Go mapping team is now building maps for robots",
+        "Niantic Spatial's Vega turns a video into a 3D map",
+        "This AI can tell where a photo was taken to within 17 cm"
+      ],
+      "description": "Niantic Spatial, the mapping spinout from Pokémon Go's original maker, launched Vega, an AI model that turns video and photos into 3D maps machines can navigate. Sources: MIT Technology Review, Pokémon GO Hub.",
+      "tags": [
+        "Niantic Spatial",
+        "Vega",
+        "Pokémon Go",
+        "robots",
+        "3D mapping",
+        "AI",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "id": "m01",
+          "host": "max",
+          "narration": "The company that put Pokémon on your street is now building maps for robots.",
+          "sources": [
+            "s1"
+          ],
+          "visual": {
+            "type": "title",
+            "headline": "From Pokémon to robots"
+          }
+        },
+        {
+          "id": "m02",
+          "host": "max",
+          "narration": "Niantic Spatial, the mapping spinout from Pokémon Go's original maker, just launched an AI model called Vega. Feed it a quick video of a place and it builds a 3D map in minutes.",
+          "sources": [
+            "s1",
+            "s2"
+          ],
+          "visual": {
+            "type": "stock",
+            "query": "drone flying over city streets",
+            "fallback_queries": [
+              "360 degree camera on tripod",
+              "aerial view of downtown buildings"
+            ]
+          }
+        },
+        {
+          "id": "m03",
+          "host": "max",
+          "narration": "Then, from a single photo, it can tell where you were standing to within about seventeen centimeters. Even at night, or years later.",
+          "sources": [
+            "s1",
+            "s2"
+          ],
+          "visual": {
+            "type": "stat",
+            "value": "17 cm",
+            "label": "average location error from one photo (company claim)"
+          }
+        },
+        {
+          "id": "m04",
+          "host": "max",
+          "narration": "It reportedly mapped all of San Francisco in a weekend. Delivery robots, factories and even the military want it, because it works where GPS doesn't.",
+          "sources": [
+            "s1",
+            "s2"
+          ],
+          "visual": {
+            "type": "list",
+            "headline": "Who wants it",
+            "items": [
+              "Delivery robots",
+              "Factories and refineries",
+              "Cities",
+              "Defense"
+            ]
+          }
+        },
+        {
+          "id": "m05",
+          "host": "max",
+          "narration": "The game was about catching monsters. The real prize may have been the map.",
+          "visual": {
+            "type": "title",
+            "headline": "The real prize was the map"
+          }
+        }
+      ]
+    }
+  }
+}
