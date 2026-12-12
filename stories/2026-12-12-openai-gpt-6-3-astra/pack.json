@@ -1,0 +1,212 @@
+{
+  "id": "2026-12-12-openai-gpt-6-3-astra",
+  "series": "sixty_second",
+  "pillar": "ai_tech",
+  "topic": "OpenAI releases GPT-6.3 Astra, its first flagship that perceives audio and video directly",
+  "why_now": "OpenAI launched GPT-6.3 Astra on Dec 11, 2026, a month after GPT-6.2 Astra got a mixed reception.",
+  "angle": "The headline feature is that the AI can now hear and watch, not just read transcripts and still frames, and paying users get triple the usage at the same API price.",
+  "confidence": "high",
+  "unresolved": [
+    "OpenAI's benchmark table compares against Anthropic's Claude models (Anthropic makes the model that drafted this script); the script avoids benchmark comparisons for that reason.",
+    "Fortune describes audio and the user's computer actions as context but does not use the phrase native video; OpenAI's developer post and MacRumors do."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732",
+      "publisher": "OpenAI Developer Community",
+      "published": "2026-12-11",
+      "primary": true
+    },
+    {
+      "id": "s2",
+      "url": "https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/",
+      "publisher": "MacRumors",
+      "published": "2026-12-11"
+    },
+    {
+      "id": "s3",
+      "url": "https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/",
+      "publisher": "Fortune",
+      "published": "2026-12-11"
+    },
+    {
+      "id": "s4",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+      "publisher": "The Verge",
+      "published": "2026-12-11"
+    }
+  ],
+  "claims": [
+    {
+      "text": "OpenAI released GPT-6.3 Astra on Dec 11, 2026, rolling out in ChatGPT and Codex to Plus, Pro, Business, Edu and Enterprise users.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "OpenAI says it is the first time Astra can perceive motion and sound directly rather than relying on transcripts or individual frames.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Sound is processed as tokens, so the model can pick up tone and background sounds.",
+      "status": "reported",
+      "sources": [
+        "s2",
+        "s1"
+      ]
+    },
+    {
+      "text": "Plus, Pro and Business users get three times the usage they had with GPT-6.2 Astra.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "API pricing is unchanged: $8 per million input tokens and $40 per million output tokens.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "text": "A persistent mode in Codex and the Responses API lets the model work on hard problems for hours, sometimes more than a day.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "text": "Sam Altman said: 'Clearly, there was stuff people didn't like about 6.2.'",
+      "status": "confirmed",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "pronunciations": {
+    "Astra": "AS-truh",
+    "Codex": "KOH-dex"
+  },
+  "ai_disclosure": {
+    "contains_synthetic_media": false,
+    "reason": "Synthetic narration and animated hosts only; no realistic depictions of people or events."
+  },
+  "formats": {
+    "short": {
+      "title_options": [
+        "OpenAI's new GPT-6.3 Astra can actually hear and watch",
+        "GPT-6.3 Astra: ChatGPT now understands video and sound directly",
+        "What changed in OpenAI's GPT-6.3 Astra"
+      ],
+      "description": "OpenAI's GPT-6.3 Astra is the first Astra model that perceives audio and video directly, and paid ChatGPT users get three times the usage. Sources: OpenAI, MacRumors, Fortune.",
+      "tags": [
+        "OpenAI",
+        "ChatGPT",
+        "GPT-6.3 Astra",
+        "AI",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "id": "m01",
+          "host": "max",
+          "narration": "ChatGPT's newest brain can finally hear and watch, instead of reading about what it heard.",
+          "sources": [
+            "s1",
+            "s2"
+          ],
+          "visual": {
+            "type": "title",
+            "headline": "GPT-6.3 Astra can hear and watch"
+          }
+        },
+        {
+          "id": "m02",
+          "host": "max",
+          "narration": "OpenAI launched GPT-6.3 Astra on Friday. Until now, Astra handled video by chopping it into still frames and turning sound into a transcript.",
+          "sources": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "Before",
+              "points": [
+                "Still frames",
+                "Text transcripts"
+              ]
+            },
+            "right": {
+              "title": "GPT-6.3 Astra",
+              "points": [
+                "Sees motion",
+                "Hears sound directly"
+              ]
+            }
+          }
+        },
+        {
+          "id": "m03",
+          "host": "max",
+          "narration": "Now it takes in motion and sound directly, so it can catch tone of voice, background noise, and what's happening on screen at the same moment.",
+          "sources": [
+            "s1",
+            "s2"
+          ],
+          "visual": {
+            "type": "stock",
+            "query": "person recording video on smartphone at busy street",
+            "fallback_queries": [
+              "video editing timeline on laptop screen",
+              "audio waveform on computer monitor"
+            ]
+          }
+        },
+        {
+          "id": "m04",
+          "host": "max",
+          "narration": "Paying users get three times the usage they had with the last version, and developers pay the same price as before.",
+          "sources": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "visual": {
+            "type": "stat",
+            "value": "3x",
+            "label": "more Astra usage on Plus, Pro and Business"
+          }
+        },
+        {
+          "id": "m05",
+          "host": "max",
+          "narration": "That's a quick reset after last month's model got a mixed reaction. Even Sam Altman admitted people didn't like parts of it.",
+          "sources": [
+            "s3"
+          ],
+          "visual": {
+            "type": "quote",
+            "quote": "Clearly, there was stuff people didn't like about 6.2.",
+            "attribution": "Sam Altman, OpenAI CEO, to Fortune"
+          }
+        }
+      ]
+    }
+  }
+}
