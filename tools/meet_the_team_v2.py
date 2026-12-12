@@ -145,7 +145,7 @@ def build(fmt: str, out: Path, limit: int | None = None):
         w = align.estimate(spoken(CAST[k][part]), dur)
         segs.append({"key": k, "start": t, "end": t + dur + GAP, "lv": levels(a), "actor": Actor(cam, k, i)})
         narr.append((t, a))
-        words += [{**x, "start": x["start"] + t, "end": x["end"] + t} for x in w]
+        words += [{**x, "start": x["start"] + t, "end": x["end"] + t, "scene": i} for x in w]
         t += dur + GAP
     total = t + outro_len
     n = int(total * FPS)
@@ -175,6 +175,8 @@ def build(fmt: str, out: Path, limit: int | None = None):
     write_captions(words, ass, fmt, brand.YELLOW)
     if not portrait:      # lift captions above the ticker
         ass.write_text(ass.read_text().replace(",330,330,64,1", ",330,330,96,1"))
+    else:                 # Shorts: sit on the desk top, under the host's face, above the name card
+        ass.write_text(ass.read_text().replace(",5,60,60,0,1", ",2,60,60,600,1"))
 
     logo = brand.logo(int(size[0] * (0.8 if portrait else 0.48)))
     title_f = font(int(size[0] * (0.11 if portrait else 0.072)), "black")
