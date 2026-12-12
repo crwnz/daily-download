@@ -3,7 +3,7 @@
  "gavelini": {
   "name": "Giudice Gavelini",
   "role": "judge, delivers the verdict",
-  "look": "chunky wooden gavel head, huge white mustache, curly judge wig, tiny round glasses, black robe",
+  "look": "his head is a big wooden gavel barrel with his face on it, small curly white judge wig, huge white mustache, round glasses, black judge robe",
   "voice": "Booming, theatrical old judge. Big and fast when angry, rolls his R's, slams words like a gavel.",
   "catchphrase": "ORDER!",
   "intro": "[shouts] ORDER! Giudice Gavelini, forty years on the bench, and not ONE scam walked free. You lie to my viewers? [slams] Guilty!",
@@ -21,7 +21,7 @@
  "velvetto": {
   "name": "Velvetto Microfoni",
   "role": "lead anchor, opens the show",
-  "look": "chrome vintage microphone head, enormous poofy feathered 70s hair, thick bushy mustache, burgundy three-piece suit, wide lapels",
+  "look": "goofy, overconfident 1970s TV news anchor: thick brown hair with a neat side part, thick bushy mustache, serious self-important face, dark suit, white shirt, loud colorful 70s tie, holds a vintage microphone",
   "voice": "Booming, pompous 1970s TV anchorman. Rich and smooth, totally in love with himself, sudden bursts of shouting, then calm again like nothing happened.",
   "catchphrase": "I'm kind of a big scam-buster.",
   "intro": "Good evening, I'm Velvetto Microfoni, and this hair has its own insurance policy. Thirty years in news. Eleven awards. Nine of them real. I'm kind of a big scam-buster.",
@@ -39,7 +39,7 @@
  "perla": {
   "name": "Perla Glamourina",
   "role": "rich sass, unimpressed",
-  "look": "glossy pink pearl with a big blonde blowout, diamond earrings, pink tweed suit",
+  "look": "a round glossy pink pearl creature with a big blonde blowout, long lashes, diamond earrings, pink tweed jacket, tiny legs",
   "voice": "Posh, bored rich girl. Drawn-out vowels on key words, quick otherwise, maximum attitude.",
   "catchphrase": "Ew. Tacky.",
   "intro": "Hi, I'm Perla. Like, the pearl. Obviously. Daddy has three yachts and none of them ever clicked a fake link. Scams are just so... tacky. Ew.",
