@@ -176,7 +176,7 @@ def build(fmt: str, out: Path, limit: int | None = None):
     if not portrait:      # lift captions above the ticker
         ass.write_text(ass.read_text().replace(",330,330,64,1", ",330,330,96,1"))
     else:                 # Shorts: sit on the desk top, under the host's face, above the name card
-        ass.write_text(ass.read_text().replace(",5,60,60,0,1", ",2,60,60,600,1"))
+        ass.write_text(ass.read_text().replace(f"\\pos({size[0] // 2},{size[1] // 2})", f"\\pos({size[0] // 2},1265)"))
 
     logo = brand.logo(int(size[0] * (0.8 if portrait else 0.48)))
     title_f = font(int(size[0] * (0.11 if portrait else 0.072)), "black")
