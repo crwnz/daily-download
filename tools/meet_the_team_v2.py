@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from ddl import align, music, music_library  # noqa: E402
 from ddl.render import brand  # noqa: E402
 from ddl.render.compose import write_captions  # noqa: E402
+from ddl.render.studio_fx import StudioFX, StudioState  # noqa: E402
 from ddl.render.style import FPS, SIZES, font  # noqa: E402
 from meet_the_team import LowerThird, ease, ken_burns, load_audio, spotlight, whip  # noqa: E402
 
@@ -36,6 +37,10 @@ CAST = {k: v for k, v in json.loads((ROOT / "voices" / "cast_v2.json").read_text
 ORDER = ["velvetto", "gavelini", "tonno", "perla", "flamingotti", "phishino", "vaultazzo", "firewallo",
          "bitcoino", "bananino", "unicornio", "patatino", "kettlebello"]
 VIBE = {"tonno": "mob", "phishino": "sneaky", "patatino": "sneaky"}
+# how sus the studio thinks each host is (the meter climbs and the alert fires for the ex-scammer)
+SUS = {"phishino": 0.97, "bitcoino": 0.78, "patatino": 0.62, "unicornio": 0.45, "bananino": 0.38, "tonno": 0.5,
+       "velvetto": 0.25, "gavelini": 0.05, "vaultazzo": 0.08, "firewallo": 0.06, "perla": 0.3, "flamingotti": 0.12,
+       "kettlebello": 0.1}
 ART = ROOT / "assets" / "3d" / "v2"
 SR = music.SR
 GAP = 0.4
@@ -127,7 +132,10 @@ def build(fmt: str, out: Path, limit: int | None = None):
     part = "short" if portrait else "intro"
     keys = ORDER[:limit] if limit else ORDER
     plate = Image.open(ART / cam / "plate.jpg").convert("RGB").resize(size)
-    group = Image.open(ART / ("p_group" if portrait else "group") / "group.jpg").convert("RGB")
+    gdir = ART / ("p_group" if portrait else "group")
+    group = Image.open(gdir / "group.jpg").convert("RGB").resize(size)
+    fx_solo = StudioFX(ART / cam, size)
+    fx_group = StudioFX(gdir, size, cast_mask=Image.open(gdir / "cast.webp"), seed=1)
 
     intro_len, outro_len = (2.6, 3.0) if portrait else (4.6, 5.5)
     segs, narr, words, t = [], [], [], intro_len
@@ -165,6 +173,8 @@ def build(fmt: str, out: Path, limit: int | None = None):
     music.write_wav(work / "fx.wav", fx[: int(total * SR)])
     ass = work / "captions.ass"
     write_captions(words, ass, fmt, brand.YELLOW)
+    if not portrait:      # lift captions above the ticker
+        ass.write_text(ass.read_text().replace(",330,330,64,1", ",330,330,96,1"))
 
     logo = brand.logo(int(size[0] * (0.8 if portrait else 0.48)))
     title_f = font(int(size[0] * (0.11 if portrait else 0.072)), "black")
@@ -181,7 +191,10 @@ def build(fmt: str, out: Path, limit: int | None = None):
         local = tt - seg["start"]
         fi = int(local * FPS)
         lv = float(seg["lv"][fi]) if fi < len(seg["lv"]) else 0.0
-        frame = ken_burns(plate, size, min(1, local / 6), 1.0, 1.04, (0, 0)).convert("RGBA")
+        sus = SUS.get(seg["key"], 0.2) if local > 0.8 else 0.15
+        st = StudioState(sus=sus, alert=sus > 0.9, mode="breaking" if sus > 0.9 and local > 1.2 else "name",
+                         name=CAST[seg["key"]]["name"], role=CAST[seg["key"]]["role"])
+        frame = fx_solo.draw(plate.copy(), tt, st)
         layer, pos = seg["actor"].frame(local, lv)
         frame.alpha_composite(layer, pos)
         frame = spotlight(frame, pos[0] + layer.width / 2, 0.35)
@@ -204,7 +217,8 @@ def build(fmt: str, out: Path, limit: int | None = None):
         tt = f / FPS
         seg = next((s for s in segs if s["start"] <= tt < s["end"]), None)
         if tt < intro_len:
-            frame = ken_burns(group, size, tt / intro_len, 1.12, 1.0)
+            frame = ken_burns(fx_group.draw(group.copy(), tt, StudioState(sus=0.15), ticker=False).convert("RGB"),
+                              size, tt / intro_len, 1.12, 1.0)
             p = ease((tt - 0.3) / 0.5)
             if p > 0:
                 frame.paste(logo, ((size[0] - logo.width) // 2, int(size[1] * 0.08 - (1 - p) * 60)), logo)
@@ -213,7 +227,9 @@ def build(fmt: str, out: Path, limit: int | None = None):
             frame = solo(seg, tt)
         else:
             local = tt - segs[-1]["end"]
-            frame = ken_burns(group, size, local / outro_len, 1.0, 1.06, (0.03, -0.03))
+            g = fx_group.draw(group.copy(), tt, StudioState(sus=min(1, local / outro_len * 1.3), alert=local > 2.5,
+                                                             mode="breaking" if local > 2.5 else "logo"), ticker=False)
+            frame = ken_burns(g.convert("RGB"), size, local / outro_len, 1.0, 1.06, (0.03, -0.03))
             if ease((local - 0.4) / 0.6) > 0:
                 y = title(frame, [f"{len(segs)} HOSTS.", "ONE QUESTION:"], size[1] * (0.12 if portrait else 0.08))
                 frame.paste(logo, ((size[0] - logo.width) // 2, int(y + 16)), logo)

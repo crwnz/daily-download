@@ -164,6 +164,35 @@ def _camera(name, sc):
     return cam, res
 
 
+SURFACES = ["screen_main_img", "screen_l_img", "screen_r_img"] + [f"desk_panel{i}" for i in range(9)]
+
+
+def _quad(obj):
+    """World corners TL, TR, BR, BL of a screen plane or a desk panel's front face (local -Y)."""
+    bb = [Vector(c) for c in obj.bound_box]
+    mn = Vector((min(v.x for v in bb), min(v.y for v in bb), min(v.z for v in bb)))
+    mx = Vector((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb)))
+    if mx.z - mn.z < 1e-4:          # kit.plane: lies in local XY, stood up by its rotation
+        loc = [(mn.x, mx.y, 0), (mx.x, mx.y, 0), (mx.x, mn.y, 0), (mn.x, mn.y, 0)]
+    elif mx.y - mn.y < 1e-4:
+        loc = [(mn.x, 0, mx.z), (mx.x, 0, mx.z), (mx.x, 0, mn.z), (mn.x, 0, mn.z)]
+    else:
+        loc = [(mn.x, mn.y, mx.z), (mx.x, mn.y, mx.z), (mx.x, mn.y, mn.z), (mn.x, mn.y, mn.z)]
+    return [obj.matrix_world @ Vector(c) for c in loc]
+
+
+def surfaces(cam, res):
+    """Every animatable surface (screens, desk front panels) as 4 pixel corners in this camera."""
+    bpy.context.view_layer.update()
+    out = {}
+    for name in SURFACES:
+        o = bpy.data.objects.get(name)
+        if o is None:
+            continue
+        out[name.replace("_img", "")] = [[round(v, 1) for v in p] for p in _project(cam, _quad(o), res)]
+    return out
+
+
 def plates(out: Path, samples: int):
     sc, sets, set_objs = _setup(samples)
     for name in ("solo", "p_solo"):
@@ -172,6 +201,7 @@ def plates(out: Path, samples: int):
         _border(None, res)
         (out / name).mkdir(parents=True, exist_ok=True)
         _render(out / name / "plate.jpg", "jpg")
+        (out / name / "surfaces.json").write_text(json.dumps(surfaces(cam, res)))
         print("[glbcast] plate", name, flush=True)
 
 
@@ -217,14 +247,24 @@ def group(models: Path, out: Path, samples: int):
         x = [-9.5, -6.2, 6.2, 9.5, 0.0][i]
         y = -1.0 if x else 1.6
         spots.append((k, x, y, 3.2 if x else 2.4, -x * 2.0))
+    cast_objs = []
     for k, x, y, top, turn in spots:
-        place(models / f"{k}.glb", k, x=x, y=y, turn=turn, top=top, height=4.6)
+        root, meshes, _ = place(models / f"{k}.glb", k, x=x, y=y, turn=turn, top=top, height=4.6)
+        cast_objs += meshes
     for name in ("group", "p_group"):
         cam, res = _camera(name, sc)
-        sc.render.film_transparent = False
         _border(None, res)
         (out / name).mkdir(parents=True, exist_ok=True)
+        sc.render.film_transparent = False
         _render(out / name / "group.jpg", "jpg")
+        # cast-only layer: its alpha masks the animated screens so they stay behind the cast
+        sc.render.film_transparent = True
+        _vis(set_objs, camera=False)
+        _vis(sets["desk"], camera=True, holdout=True)
+        _render(out / name / "cast.webp", "webp")
+        _vis(set_objs, camera=True)
+        _vis(sets["desk"], camera=True, holdout=False)
+        (out / name / "surfaces.json").write_text(json.dumps(surfaces(cam, res)))
         print("[glbcast] group", name, flush=True)
 
 
