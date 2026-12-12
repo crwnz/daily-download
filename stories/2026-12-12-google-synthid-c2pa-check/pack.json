@@ -1,0 +1,200 @@
+{
+  "id": "2026-12-12-google-synthid-c2pa-check",
+  "series": "sixty_second",
+  "pillar": "ai_tech",
+  "topic": "Google's SynthID Detector now also checks C2PA Content Credentials, and Google Cloud opens a Verify AI API for images",
+  "why_now": "Google announced the update on Dec 10, 2026.",
+  "angle": "Google's AI checker used to only spot its own watermark; now it reads the industry-wide 'nutrition label' too, which makes it useful for far more fakes.",
+  "confidence": "high",
+  "unresolved": [
+    "A figure of 180 billion watermarked items appears only in one secondary source, so it is left out.",
+    "The Verify AI API is images only for now."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+      "publisher": "Google",
+      "published": "2026-12-10",
+      "primary": true
+    },
+    {
+      "id": "s2",
+      "url": "https://androidauthority.com/google-synthid-detector-c2pa-update-3745435",
+      "publisher": "Android Authority",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "s3",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+      "publisher": "The Verge",
+      "published": "2026-12-10"
+    },
+    {
+      "id": "s4",
+      "url": "https://cryptobriefing.com/google-synthid-detector-c2pa-verify-ai-api",
+      "publisher": "Crypto Briefing",
+      "published": "2026-12-10"
+    }
+  ],
+  "claims": [
+    {
+      "text": "SynthID Detector now checks uploaded images, video and audio for C2PA Content Credentials, alongside SynthID watermarks.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "text": "C2PA Content Credentials are metadata showing where a file came from, how it was made and how it was edited.",
+      "status": "confirmed",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "text": "SynthID watermarks from Google partners OpenAI, NVIDIA, Kakao and Apple are recognized, and HeyGen is a new partner.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "text": "Google Cloud made the Verify AI API generally available for images, combining C2PA checks with AI image detection.",
+      "status": "confirmed",
+      "sources": [
+        "s1",
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "text": "SynthID only covers content from Google and its partners.",
+      "status": "reported",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "pronunciations": {
+    "SynthID": "SINTH-eye-dee",
+    "C2PA": "C two P A",
+    "HeyGen": "HAY-jen",
+    "Kakao": "kah-KOW"
+  },
+  "ai_disclosure": {
+    "contains_synthetic_media": false,
+    "reason": "Synthetic narration and animated hosts only; no realistic depictions of people or events."
+  },
+  "formats": {
+    "short": {
+      "title_options": [
+        "Google's AI detector can now read content credentials too",
+        "Google's SynthID Detector just got much better at spotting AI fakes",
+        "Google's AI checker now reads the label other companies use"
+      ],
+      "description": "Google's SynthID Detector now checks images, video and audio for C2PA Content Credentials as well as SynthID watermarks, and Google Cloud opened a Verify AI API for images. Sources: Google, Android Authority, The Verge.",
+      "tags": [
+        "Google",
+        "SynthID",
+        "C2PA",
+        "AI detection",
+        "deepfakes",
+        "shorts"
+      ],
+      "scenes": [
+        {
+          "id": "m01",
+          "host": "ava",
+          "narration": "Google's AI fake detector just learned to read a label it used to ignore.",
+          "sources": [
+            "s1"
+          ],
+          "visual": {
+            "type": "title",
+            "headline": "Google's AI detector reads a new label"
+          }
+        },
+        {
+          "id": "m02",
+          "host": "ava",
+          "narration": "SynthID Detector looks for an invisible watermark that Google and a few partners, like OpenAI, Nvidia and Apple, bake into their AI images, video and audio. Anything without it slipped through.",
+          "sources": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "visual": {
+            "type": "list",
+            "headline": "SynthID watermark partners",
+            "items": [
+              "Google",
+              "OpenAI",
+              "NVIDIA",
+              "Kakao",
+              "Apple",
+              "HeyGen (new)"
+            ]
+          }
+        },
+        {
+          "id": "m03",
+          "host": "ava",
+          "narration": "Now it also checks for C2PA Content Credentials. That's an industry standard tag that records where a file came from and how it was edited.",
+          "sources": [
+            "s1",
+            "s2"
+          ],
+          "visual": {
+            "type": "stock",
+            "query": "photo editing software on computer screen",
+            "fallback_queries": [
+              "camera taking photo close up",
+              "person scrolling photos on phone"
+            ]
+          }
+        },
+        {
+          "id": "m04",
+          "host": "ava",
+          "narration": "Google Cloud also opened a Verify AI tool so apps can run these checks on images automatically.",
+          "sources": [
+            "s1",
+            "s2",
+            "s4"
+          ],
+          "visual": {
+            "type": "compare",
+            "left": {
+              "title": "Before",
+              "points": [
+                "Google-style watermark only"
+              ]
+            },
+            "right": {
+              "title": "Now",
+              "points": [
+                "Watermark",
+                "C2PA credentials",
+                "Verify AI API for images"
+              ]
+            }
+          }
+        },
+        {
+          "id": "m05",
+          "host": "ava",
+          "narration": "One catch: a fake with no watermark and no label can still get past. So check the source, not just the scanner.",
+          "visual": {
+            "type": "title",
+            "headline": "Check the source, not just the scanner"
+          }
+        }
+      ]
+    }
+  }
+}
